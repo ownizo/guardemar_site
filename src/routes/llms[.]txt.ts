@@ -16,6 +16,7 @@ const keyPages: Array<[string, string, string]> = [
   ['/storm-property-checks-algarve/', 'Storm property checks', 'Visual checks after significant weather, subject to safe access.'],
   ['/property-handover-algarve/', 'Property handover', 'Documented handover inspections.'],
   ['/plans/', 'Plans and prices', 'Monthly plans, prices including VAT.'],
+  ['/hosting/', 'GUARDEMAR HOSTING', 'Holiday-letting management for three to five luxury villas and rural quintas a year between Lagos and Sagres; minimum three bedrooms; in-person check-in and check-out; fees by proposal; acceptance after an on-site survey and commercial assessment.'],
   ['/services/', 'Optional services', 'Add-on services such as emergency call-out, vehicle care and deep clean coordination.'],
   ['/how-it-works/', 'How it works', 'From assessment to regular reporting.'],
   ['/inspection-checklist/', 'Inspection checklist', 'What a Guardemar inspection covers.'],
@@ -36,7 +37,7 @@ export function buildLlmsTxt() {
   lines.push('- GUARDEMAR carries out visual observation, authorised access and coordination. It does not carry out plumbing, electrical, building, pool or garden work itself; qualified contractors do, and remain responsible for their work.')
   lines.push('- It is not a security company, does not monitor alarms and is not a 24-hour emergency service. It is not an insurer and does not give legal, tax or insurance advice.')
   lines.push(`- Contact: ${business.email}, ${business.phone} (WhatsApp available).`)
-  lines.push(`- Plans: ${plans.map((plan) => `${plan.name} ${formatEuro(plan.grossPrice)}/month (${plan.visits.toLowerCase()})`).join(', ')}; GUARDEMAR PRIVATE ESTATE by proposal. ${vatNote} 12-month service agreements, billed monthly or annually in advance (annual billing saves 10%).`)
+  lines.push(`- Plans: ${plans.map((plan) => `${plan.name} ${formatEuro(plan.grossPrice)}/month (${plan.visits.toLowerCase()})`).join(', ')}; GUARDEMAR PRIVATE ESTATE by proposal; GUARDEMAR HOSTING (holiday letting of luxury villas and quintas between Lagos and Sagres) by proposal, subject to acceptance after an on-site survey and commercial assessment. ${vatNote} 12-month service agreements, billed monthly or annually in advance (annual billing saves 10%).`)
   lines.push('')
   lines.push('## Key pages')
   lines.push('')

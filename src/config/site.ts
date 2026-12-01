@@ -56,7 +56,7 @@ export const business = {
   addressLines: operationalContact.address.addressLines,
   territory: 'Western Algarve — from Carvoeiro to Sagres.',
   schema: { '@context': 'https://schema.org', '@graph': [
-    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Private estate care for villas and second homes in the Western Algarve, Portugal: documented inspections, controlled key holding and oversight of contractors and household staff. Not a rental manager.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', priceRange: '€100–€300 per month incl. VAT; private estates by proposal', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
+    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Private estate care for villas and second homes in the Western Algarve, Portugal: documented inspections, controlled key holding and oversight of contractors and household staff; GUARDEMAR HOSTING manages holiday letting for a small number of luxury villas and quintas between Lagos and Sagres.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', priceRange: '€100–€300 per month incl. VAT; private estates and hosting by proposal', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
     { '@type': 'WebSite', '@id': 'https://guardemar.com/#website', url: 'https://guardemar.com', name: 'GUARDEMAR', publisher: { '@id': 'https://guardemar.com/#business' }, inLanguage: 'en-GB' },
   ] },
 }
@@ -90,6 +90,7 @@ export const navigation = [
 
 export const footerLinks = [
   ...navigation,
+  { label: 'Hosting', href: '/hosting/' },
   { label: 'Insights', href: '/blog/' },
   { label: 'Services', href: '/services/' },
   { label: 'About', href: '/about/' },
@@ -120,12 +121,29 @@ export const privateEstate = {
   highlights: ['Bespoke visit schedule, including several visits a week', 'Coordination of household staff, gardeners and pool teams', 'Independent, dated records of renovation works', 'Annual preventive maintenance plan for every system', 'A complete evidence file of every visit', 'Quarterly condition review'],
 } as const
 
+// GUARDEMAR HOSTING: managed holiday letting for a small number of luxury
+// villas and rural quintas between Lagos and Sagres. No published price:
+// every property is quoted case by case, and only after Guardemar has
+// accepted it following an on-site survey and a commercial assessment.
+export const hosting = {
+  name: 'GUARDEMAR HOSTING',
+  path: '/hosting/',
+  territory: 'Between Lagos and Sagres',
+  pricing: 'Fees set case by case, by private proposal',
+  capacity: 'Three to five new properties a year',
+  acceptance: 'Every property is subject to acceptance by Guardemar following an on-site survey and a commercial assessment of the property.',
+  description: 'Full holiday-letting management for a small number of luxury villas and rural quintas between Lagos and Sagres, run to the same standard as our private care.',
+  criteria: ['Luxury detached villa or rural quinta', 'Minimum of three bedrooms', 'Private pool and well-kept outdoor areas', 'Located between Lagos and Sagres, including the rural interior', 'Valid Alojamento Local registration, or a clear route to obtaining one', 'Finished and equipped to a high standard, or an owner willing to bring it there'],
+  highlights: ['Preparation, styling advice and professional photography', 'Listings, direct enquiries, pricing and calendar', 'Guest screening before every confirmed stay', 'In-person check-in and check-out, every time', 'Hotel-standard housekeeping and linen', 'Inspection and dated photo report after every stay', 'Maintenance and contractor coordination', 'Monthly owner statement and annual review'],
+  notIncluded: ['Apartments, townhouses and semi-detached homes', 'Properties outside the Lagos to Sagres area', 'Regulated technical work, which stays with licensed trades', 'Fiscal representation, tax returns or legal advice', 'Hosting without an on-site survey first'],
+} as const
+
 export const services = [
   'Additional property visit', 'Emergency call-out', 'Contractor access', 'Waiting for tradespeople', 'Delivery attendance', 'Pre-arrival preparation', 'Post-departure check', 'Storm inspection', 'Key holding', 'Mail handling', 'Meter readings', 'Property handover inspection', 'Inventory photography', 'Cleaning coordination', 'Gardening coordination', 'Pool maintenance coordination', 'Air-conditioning servicing coordination', 'Plumbing coordination', 'Electrical contractor coordination', 'Pest-control coordination', 'Painting coordination', 'Pressure washing coordination', 'Solar-panel cleaning coordination',
 ]
 
 export const faqs = [
-  ['Is Guardemar a property management company?', 'Yes — for second homes you use yourself. We look after the house while you are away: scheduled inspections, key holding, a written photo report after every visit, and coordination of the pool, garden or cleaning companies you already use. Holiday lets are a different business, and we leave them to rental managers.'],
+  ['Is Guardemar a property management company?', 'Yes — for second homes you use yourself. We look after the house while you are away: scheduled inspections, key holding, a written photo report after every visit, and coordination of the pool, garden or cleaning companies you already use. Holiday letting is handled separately, through GUARDEMAR HOSTING, for a small number of luxury villas and quintas between Lagos and Sagres.'],
   ['What is a home watch visit?', 'It is the scheduled inspection at the heart of every plan: a walk-through of the property, photographs and a written status of good, attention or urgent for each area.'],
   ['How often do you visit?', 'Each plan has a fixed visit frequency: CARE includes one documented visit per month, CARE+ two per month and COMPLETE a minimum of one per week. After the initial assessment we confirm which plan suits the house. Estates and properties with household staff receive a Private Estate proposal.'],
   ['What happens if you find a leak?', 'We photograph it, tell you straight away, take the reasonable first steps you have agreed to limit the damage and, with your approval, bring in a qualified plumber.'],
@@ -142,7 +160,7 @@ export const faqs = [
   ['Can you work with my existing gardener or pool company?', 'Yes, and we encourage it. We coordinate access and communication with the people who already know the house.'],
   ['What happens in an emergency?', 'We attend to see what is happening, contact you and call the right emergency or specialist service with your authorisation. We are a small local team, so emergency attendance depends on availability rather than a 24/7 guarantee.'],
   ['Is there a minimum contract term?', 'Yes. Plans run on a 12-month service agreement. You can pay monthly, or annually in advance with a 10% discount. Renewal and ending terms are set out in the Service Order and General Terms.'],
-  ['Do you manage holiday rentals?', 'No. If the home is mainly let to guests, a rental manager is the better fit. Guardemar is for homes in private use.'],
+  ['Do you manage holiday rentals?', 'Only through GUARDEMAR HOSTING, a separate and deliberately small service for luxury villas and rural quintas with at least three bedrooms between Lagos and Sagres. Each property is accepted only after an on-site survey and a commercial assessment, and fees are set case by case. Our CARE, CARE+, COMPLETE and Private Estate plans remain for homes in private use.'],
 ] as const
 
 export const planFaqs = [

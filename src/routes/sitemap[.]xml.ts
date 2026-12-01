@@ -7,7 +7,7 @@ const siteUrl = 'https://guardemar.com'
 
 // Date the static service pages were last materially revised. Bump it when
 // commercial pages change so search engines re-crawl them.
-const pagesLastReviewed = '2026-10-02'
+const pagesLastReviewed = '2026-12-01'
 
 const staticPages = [
   '/',
@@ -15,6 +15,7 @@ const staticPages = [
   '/home-watch-algarve/',
   '/key-holding-algarve/',
   '/plans/',
+  '/hosting/',
   '/services/',
   '/property-handover-algarve/',
   '/arrival-preparation-algarve/',

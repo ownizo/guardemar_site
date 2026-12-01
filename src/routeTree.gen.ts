@@ -28,6 +28,7 @@ import { Route as KeyHoldingAlgarveRouteImport } from './routes/key-holding-alga
 import { Route as InspectionChecklistRouteImport } from './routes/inspection-checklist'
 import { Route as IRouteImport } from './routes/i'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as HostingRouteImport } from './routes/hosting'
 import { Route as HomeWatchAlgarveRouteImport } from './routes/home-watch-algarve'
 import { Route as HomeWatchRouteImport } from './routes/home-watch'
 import { Route as HolidayHomeChecksAlgarveRouteImport } from './routes/holiday-home-checks-algarve'
@@ -179,6 +180,11 @@ const IRoute = IRouteImport.update({
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HostingRoute = HostingRouteImport.update({
+  id: '/hosting',
+  path: '/hosting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeWatchAlgarveRoute = HomeWatchAlgarveRouteImport.update({
@@ -472,6 +478,7 @@ export interface FileRoutesByFullPath {
   '/holiday-home-checks-algarve': typeof HolidayHomeChecksAlgarveRoute
   '/home-watch': typeof HomeWatchRoute
   '/home-watch-algarve': typeof HomeWatchAlgarveRoute
+  '/hosting': typeof HostingRoute
   '/how-it-works': typeof HowItWorksRoute
   '/i': typeof IRoute
   '/inspection-checklist': typeof InspectionChecklistRoute
@@ -546,6 +553,7 @@ export interface FileRoutesByTo {
   '/holiday-home-checks-algarve': typeof HolidayHomeChecksAlgarveRoute
   '/home-watch': typeof HomeWatchRoute
   '/home-watch-algarve': typeof HomeWatchAlgarveRoute
+  '/hosting': typeof HostingRoute
   '/how-it-works': typeof HowItWorksRoute
   '/i': typeof IRoute
   '/inspection-checklist': typeof InspectionChecklistRoute
@@ -621,6 +629,7 @@ export interface FileRoutesById {
   '/holiday-home-checks-algarve': typeof HolidayHomeChecksAlgarveRoute
   '/home-watch': typeof HomeWatchRoute
   '/home-watch-algarve': typeof HomeWatchAlgarveRoute
+  '/hosting': typeof HostingRoute
   '/how-it-works': typeof HowItWorksRoute
   '/i': typeof IRoute
   '/inspection-checklist': typeof InspectionChecklistRoute
@@ -698,6 +707,7 @@ export interface FileRouteTypes {
     | '/holiday-home-checks-algarve'
     | '/home-watch'
     | '/home-watch-algarve'
+    | '/hosting'
     | '/how-it-works'
     | '/i'
     | '/inspection-checklist'
@@ -772,6 +782,7 @@ export interface FileRouteTypes {
     | '/holiday-home-checks-algarve'
     | '/home-watch'
     | '/home-watch-algarve'
+    | '/hosting'
     | '/how-it-works'
     | '/i'
     | '/inspection-checklist'
@@ -846,6 +857,7 @@ export interface FileRouteTypes {
     | '/holiday-home-checks-algarve'
     | '/home-watch'
     | '/home-watch-algarve'
+    | '/hosting'
     | '/how-it-works'
     | '/i'
     | '/inspection-checklist'
@@ -922,6 +934,7 @@ export interface RootRouteChildren {
   HolidayHomeChecksAlgarveRoute: typeof HolidayHomeChecksAlgarveRoute
   HomeWatchRoute: typeof HomeWatchRoute
   HomeWatchAlgarveRoute: typeof HomeWatchAlgarveRoute
+  HostingRoute: typeof HostingRoute
   HowItWorksRoute: typeof HowItWorksRoute
   IRoute: typeof IRoute
   InspectionChecklistRoute: typeof InspectionChecklistRoute
@@ -1085,6 +1098,13 @@ declare module '@tanstack/react-router' {
       path: '/how-it-works'
       fullPath: '/how-it-works'
       preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hosting': {
+      id: '/hosting'
+      path: '/hosting'
+      fullPath: '/hosting'
+      preLoaderRoute: typeof HostingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home-watch-algarve': {
@@ -1580,6 +1600,7 @@ const rootRouteChildren: RootRouteChildren = {
   HolidayHomeChecksAlgarveRoute: HolidayHomeChecksAlgarveRoute,
   HomeWatchRoute: HomeWatchRoute,
   HomeWatchAlgarveRoute: HomeWatchAlgarveRoute,
+  HostingRoute: HostingRoute,
   HowItWorksRoute: HowItWorksRoute,
   IRoute: IRoute,
   InspectionChecklistRoute: InspectionChecklistRoute,

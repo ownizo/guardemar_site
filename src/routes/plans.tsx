@@ -38,6 +38,7 @@ function PlansPage() {
           <p>Pool maintenance, gardening and regulated professional repairs are not included, but appropriate third-party work can be coordinated with advance approval.</p>
           <p>Monthly Billing is a 12-month service agreement billed monthly in advance. Annual Billing is a 12-month service agreement billed annually in advance and includes a 10% discount compared with twelve monthly payments.</p>
           <p><strong>VAT:</strong> {vatNote} The net fee is shown alongside each price.</p>
+          <p>Letting a luxury villa or quinta between Lagos and Sagres? <a href="/hosting/">See GUARDEMAR HOSTING</a>, by private proposal.</p>
           <p><a href="/property-management-algarve/">Read what second-home management includes</a>, <a href="/home-watch-algarve/">see the inspection itself</a>, or read <a href="/blog/property-management-cost-algarve/">how property management is priced in the Algarve</a>.</p>
         </div>
       </section>

@@ -47,7 +47,7 @@ function ForAgentsPage() {
           </div>
           <div>
             <p>Send the buyer this page, or introduce them to info@guardemar.com with the property address and completion date. We arrange the first visit with them directly.</p>
-            <p>There is no referral fee and no obligation. If the home is going to be let full-time, say so and we will tell them they need a rental manager instead.</p>
+            <p>There is no referral fee and no obligation. If the home is going to be let, say so: luxury villas and quintas with three or more bedrooms between Lagos and Sagres may suit <a href="/hosting/">GUARDEMAR HOSTING</a>, subject to an on-site survey and our acceptance; otherwise we will tell them they need a rental manager instead.</p>
             <div className="button-row">
               <ButtonLink to="/contact/" event="assessment_form_start">Introduce a property</ButtonLink>
               <ButtonLink to="/property-management-algarve/" variant="outline">Read the owner explanation</ButtonLink>
