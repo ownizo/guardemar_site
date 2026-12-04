@@ -2,7 +2,9 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Check, Minus } from 'lucide-react'
 
 import { Breadcrumbs, ButtonLink, FAQSection, PageHero, SectionHeading } from '@/components/site'
+import BlogPosts from '@/components/blog-posts'
 import { business, hosting } from '@/config/site'
+import { listedPosts } from '@/lib/posts'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/hosting')({
@@ -32,6 +34,19 @@ const process = [
   ['Acceptance and proposal', 'If we accept the property, you receive a written proposal with the scope and fees for that house.'],
   ['Preparation and launch', 'Photography, listings, house manual and our own checklists, before the first guest arrives.'],
 ] as const
+
+// Owner guides for investors considering holiday letting, shown in order.
+const ownerGuideSlugs = [
+  'villa-holiday-letting-returns-western-algarve',
+  'let-or-keep-private-villa-algarve',
+  'alojamento-local-villa-lagos-vila-do-bispo',
+  'holiday-letting-tax-non-resident-owners-portugal',
+  'insurance-holiday-let-villa-portugal',
+  'preparing-luxury-villa-holiday-letting',
+  'protecting-villa-from-guest-wear',
+  'choosing-villa-letting-manager-algarve',
+]
+const ownerGuides = ownerGuideSlugs.flatMap((slug) => listedPosts.filter((post) => post.slug === slug))
 
 const hostingFaqs = [
   ['Which properties do you accept?', 'Luxury detached villas and rural quintas between Lagos and Sagres, with a minimum of three bedrooms. We do not take apartments, townhouses or semi-detached homes.'],
@@ -98,6 +113,11 @@ function HostingPage() {
             <p>When the house is not let, or when you are in residence, it can move to a <a href="/plans/">CARE plan</a> with the same team, so nobody new needs to learn the property.</p>
           </div>
         </div>
+      </section>
+      <section className="section shell">
+        <SectionHeading eyebrow="Owner guides" title="Before you let a villa in the western Algarve." />
+        <p>Returns, Alojamento Local rules, tax, insurance and how to protect the house: practical reading for owners weighing whether their villa or quinta should earn while they are away.</p>
+        <BlogPosts posts={ownerGuides} />
       </section>
       <FAQSection items={hostingFaqs} withSchema />
       <section className="assessment-cta">

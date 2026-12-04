@@ -54,6 +54,13 @@ There is no published price list. Fees are set case by case, because a four-bedr
 
 Few owners want their home let all year. When you are in residence, or outside the letting periods, the house can move to one of our [CARE plans](/plans/) with the same team. Nobody new needs to learn the property, and the record of its condition continues without a gap.
 
+## Further reading for owners
+
+- [What really drives the return on a holiday-let villa](/blog/villa-holiday-letting-returns-western-algarve/)
+- [Alojamento Local for a villa in Lagos or Vila do Bispo](/blog/alojamento-local-villa-lagos-vila-do-bispo/)
+- [Tax basics for non-resident owners](/blog/holiday-letting-tax-non-resident-owners-portugal/)
+- [Choosing a holiday-letting manager: 12 questions to ask](/blog/choosing-villa-letting-manager-algarve/)
+
 ## Next step
 
 If you own a villa or quinta between Lagos and Sagres and would like to know whether it is a fit, [read about GUARDEMAR HOSTING](/hosting/) or [request a hosting assessment](/contact/). Tell us the location, the number of bedrooms and how you use the house today, and we will arrange the survey.
