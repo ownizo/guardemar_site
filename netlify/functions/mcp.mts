@@ -38,7 +38,8 @@ const isGuestTool = (tool: AgentTool) => tool.audience === 'guest'
 export const toolsFor = (endpoint: Endpoint) => {
   if (endpoint === 'owners') return agentTools.filter(isOwnerTool)
   if (endpoint === 'guests') return agentTools.filter((tool) => isGuestTool(tool) || tool.name === 'get_emergency_contacts')
-  if (endpoint === 'public') return agentTools.filter((tool) => tool.audience === 'public')
+  // The directory listing takes no reference, email or code that looks up a record.
+  if (endpoint === 'public') return agentTools.filter((tool) => tool.audience === 'public' && tool.name !== 'get_request_status')
   return agentTools.filter((tool) => !isGuestTool(tool))
 }
 

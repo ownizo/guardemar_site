@@ -37,6 +37,7 @@ test('listed endpoints never take booking codes; guest tools only on /mcp/guests
     }
   }
   assert.ok(toolList('public').every((tool) => !tool.name.startsWith('owner_')))
+  assert.deepEqual(toolList('public').map((tool) => tool.name).sort(), ['check_service_area', 'get_emergency_contacts', 'get_guardemar_services', 'get_guest_stay_link', 'request_proposal'])
 })
 
 test('guest tools always require the access code and surname', () => {
