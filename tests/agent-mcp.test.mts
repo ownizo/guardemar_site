@@ -26,7 +26,7 @@ test('every tool has an object input schema, annotations and a unique name', () 
     assert.equal(typeof tool.annotations.readOnlyHint, 'boolean')
     assert.ok(tool.description.length > 40, tool.name)
   }
-  for (const name of ['get_guardemar_services', 'check_service_area', 'request_proposal', 'owner_sign_in', 'owner_get_visit_reports', 'guest_verify_stay', 'guest_report_problem']) assert.ok(tools.some((tool) => tool.name === name), name)
+  for (const name of ['get_guardemar_services', 'check_service_area', 'request_proposal', 'owner_list_properties', 'owner_get_visit_reports', 'guest_verify_stay', 'guest_report_problem']) assert.ok(tools.some((tool) => tool.name === name), name)
 })
 
 test('guest tools always require the access code and surname', () => {
@@ -36,11 +36,24 @@ test('guest tools always require the access code and surname', () => {
   }
 })
 
-test('owner data tools always require an owner token', () => {
-  for (const tool of agentTools.filter((item) => item.audience === 'owner' && !['owner_sign_in', 'owner_verify_code'].includes(item.name))) {
-    const schema: any = toolList().find((item) => item.name === tool.name)!.inputSchema
-    assert.ok(schema.required?.includes('owner_token'), tool.name)
+test('owner tools use OAuth security schemes and are the only tools on /mcp/owners', () => {
+  for (const tool of toolList('main')) {
+    const owner = tool.name.startsWith('owner_')
+    assert.deepEqual(tool.securitySchemes, owner ? [{ type: 'oauth2', scopes: ['owner'] }] : [{ type: 'noauth' }], tool.name)
+    assert.ok(!JSON.stringify(tool.inputSchema).includes('owner_token'), tool.name)
   }
+  const owners = toolList('owners')
+  assert.ok(owners.length > 0 && owners.every((tool) => tool.name.startsWith('owner_')))
+  assert.ok(!toolList('main').some((tool) => tool.name === 'owner_sign_in' || tool.name === 'owner_verify_code'))
+})
+
+test('an owner tool called without sign-in asks the client to link the account', async () => {
+  const reply: any = await handleRpc({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'owner_list_properties', arguments: {} } }, () => ({ database: null as never, ownerUserId: null }))
+  assert.equal(reply.result.isError, true)
+  const challenge = reply.result._meta['mcp/www_authenticate'][0]
+  assert.match(challenge, /^Bearer resource_metadata="https:\/\/guardemar\.com\/\.well-known\/oauth-protected-resource"/)
+  assert.match(challenge, /error="insufficient_scope"/)
+  assert.match(challenge, /error_description="/)
 })
 
 test('invalid tool arguments are reported as tool errors, not protocol errors', async () => {

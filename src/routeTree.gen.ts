@@ -56,6 +56,7 @@ import { Route as PortalInspectionsRouteImport } from './routes/portal.inspectio
 import { Route as PortalForgotPasswordRouteImport } from './routes/portal.forgot-password'
 import { Route as PortalAddOnPaymentReturnRouteImport } from './routes/portal.add-on-payment-return'
 import { Route as PortalAccountRouteImport } from './routes/portal.account'
+import { Route as OauthAuthorizeRouteImport } from './routes/oauth.authorize'
 import { Route as ContactThankYouRouteImport } from './routes/contact.thank-you'
 import { Route as ContactPropertyAssessmentRouteImport } from './routes/contact.property-assessment'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -331,6 +332,11 @@ const PortalAccountRoute = PortalAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => PortalRoute,
 } as any)
+const OauthAuthorizeRoute = OauthAuthorizeRouteImport.update({
+  id: '/oauth/authorize',
+  path: '/oauth/authorize',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactThankYouRoute = ContactThankYouRouteImport.update({
   id: '/thank-you',
   path: '/thank-you',
@@ -554,6 +560,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/contact/property-assessment': typeof ContactPropertyAssessmentRoute
   '/contact/thank-you': typeof ContactThankYouRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
   '/portal/account': typeof PortalAccountRoute
   '/portal/add-on-payment-return': typeof PortalAddOnPaymentReturnRoute
   '/portal/forgot-password': typeof PortalForgotPasswordRoute
@@ -634,6 +641,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/contact/property-assessment': typeof ContactPropertyAssessmentRoute
   '/contact/thank-you': typeof ContactThankYouRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
   '/portal/account': typeof PortalAccountRoute
   '/portal/add-on-payment-return': typeof PortalAddOnPaymentReturnRoute
   '/portal/forgot-password': typeof PortalForgotPasswordRoute
@@ -717,6 +725,7 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/contact/property-assessment': typeof ContactPropertyAssessmentRoute
   '/contact/thank-you': typeof ContactThankYouRoute
+  '/oauth/authorize': typeof OauthAuthorizeRoute
   '/portal/account': typeof PortalAccountRoute
   '/portal/add-on-payment-return': typeof PortalAddOnPaymentReturnRoute
   '/portal/forgot-password': typeof PortalForgotPasswordRoute
@@ -801,6 +810,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/contact/property-assessment'
     | '/contact/thank-you'
+    | '/oauth/authorize'
     | '/portal/account'
     | '/portal/add-on-payment-return'
     | '/portal/forgot-password'
@@ -881,6 +891,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/contact/property-assessment'
     | '/contact/thank-you'
+    | '/oauth/authorize'
     | '/portal/account'
     | '/portal/add-on-payment-return'
     | '/portal/forgot-password'
@@ -963,6 +974,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/contact/property-assessment'
     | '/contact/thank-you'
+    | '/oauth/authorize'
     | '/portal/account'
     | '/portal/add-on-payment-return'
     | '/portal/forgot-password'
@@ -1032,6 +1044,7 @@ export interface RootRouteChildren {
   AreasAreaRoute: typeof AreasAreaRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  OauthAuthorizeRoute: typeof OauthAuthorizeRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
   AreasIndexRoute: typeof AreasIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -1368,6 +1381,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/portal/account'
       preLoaderRoute: typeof PortalAccountRouteImport
       parentRoute: typeof PortalRoute
+    }
+    '/oauth/authorize': {
+      id: '/oauth/authorize'
+      path: '/oauth/authorize'
+      fullPath: '/oauth/authorize'
+      preLoaderRoute: typeof OauthAuthorizeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/contact/thank-you': {
       id: '/contact/thank-you'
@@ -1751,6 +1771,7 @@ const rootRouteChildren: RootRouteChildren = {
   AreasAreaRoute: AreasAreaRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   BlogSlugRoute: BlogSlugRoute,
+  OauthAuthorizeRoute: OauthAuthorizeRoute,
   LocaleIndexRoute: LocaleIndexRoute,
   AreasIndexRoute: AreasIndexRoute,
   BlogIndexRoute: BlogIndexRoute,

@@ -1,25 +1,24 @@
 // GUARDEMAR agent — tools exposed through the MCP server (netlify/functions/mcp.mts).
 // Three audiences:
 //   * public  — prospects (services, area check, proposal requests);
-//   * owners  — sign in with a one-time email code, then use an owner token;
+//   * owners  — OAuth 2.1 sign-in with their Guardemar portal account (see oauth.mts);
 //   * guests  — identify with the booking's guest access code and their surname.
 // Everything an agent returns is treated as leaving Guardemar's systems: no door or
 // alarm codes, no other guests' data, no owner data to guests.
-import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
-
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 
 import { addonServiceCatalogue } from '../../src/config/optional-services.ts'
 import { business, documentedVisitDefinition, hosting, plans, privateEstate } from '../../src/config/site.ts'
 import { subscriptionTerms } from '../../src/config/subscriptions.ts'
-import { notifyStaff, sendClientEmail } from './_hosting-shared.mts'
-import { environment } from './_subscription-shared.mts'
+import { notifyStaff } from './_hosting-shared.mts'
 
 type Database = SupabaseClient
-export type ToolContext = { database: Database }
+export type ToolContext = { database: Database; ownerUserId?: string | null }
 export type ToolResult = { text: string; data?: Record<string, unknown> }
 export class AgentError extends Error {}
+/** Raised when an owner tool is called without a valid OAuth access token. */
+export class AuthRequiredError extends AgentError {}
 
 type Audience = 'public' | 'owner' | 'guest'
 export type AgentTool = {
@@ -49,13 +48,6 @@ function must(result: { data: any; error: { message: string } | null }, stage: s
   return result.data
 }
 
-function secret() {
-  const value = environment('AGENT_TOKEN_SECRET') || environment('SUPABASE_SERVICE_ROLE_KEY')
-  if (!value) throw new AgentError('The Guardemar agent is not configured.')
-  return value
-}
-export const hashSecret = (value: string) => createHmac('sha256', secret()).update(value).digest('hex')
-function sameHash(a: string, b: string) { return a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b)) }
 
 async function recordRequest(database: Database, row: Record<string, unknown>) {
   return must(await database.from('agent_requests').insert(row).select('id,reference').single(), 'agent request')
@@ -79,18 +71,18 @@ export function serviceAreaFor(locality: string) {
 // ---------------------------------------------------------------------------
 // Owner authentication
 // ---------------------------------------------------------------------------
-async function requireOwner(database: Database, token: string) {
-  const session = must(await database.from('owner_agent_sessions').select('id,client_id,token_expires_at,clients(id,first_name,last_name,email,active)').eq('token_hash', hashSecret(token.trim())).maybeSingle(), 'owner session')
-  const client = one(session?.clients) as any
-  if (!session || !client?.active || !session.token_expires_at || Date.parse(session.token_expires_at) < Date.now()) throw new AgentError('This owner token is not valid or has expired. Use owner_sign_in to receive a new code by email.')
-  await database.from('owner_agent_sessions').update({ last_used_at: new Date().toISOString() }).eq('id', session.id)
-  return client as { id: string; first_name: string; last_name: string; email: string }
+async function requireOwner(context: ToolContext) {
+  if (!context.ownerUserId) throw new AuthRequiredError('Sign in to Guardemar to use the owner tools. Owners sign in with their Guardemar client portal account.')
+  const links = must(await context.database.from('client_users').select('clients!inner(id,first_name,last_name,email,active)').eq('user_id', context.ownerUserId).eq('clients.active', true), 'owner clients') ?? []
+  const clients = links.map((link: any) => one(link.clients)).filter(Boolean) as { id: string; first_name: string; last_name: string; email: string }[]
+  if (!clients.length) throw new AgentError('This Guardemar account is not linked to a customer record. Please contact Guardemar.')
+  return { ids: clients.map((client) => client.id), first_name: clients[0].first_name, last_name: clients[0].last_name, email: clients[0].email, id: clients[0].id }
 }
 
-async function requireOwnerProperty(database: Database, clientId: string, propertyId: string) {
-  const property = must(await database.from('properties').select('id,display_name,locality').eq('id', propertyId).eq('client_id', clientId).maybeSingle(), 'owner property')
+async function requireOwnerProperty(database: Database, clientIds: string[], propertyId: string) {
+  const property = must(await database.from('properties').select('id,display_name,locality,client_id').eq('id', propertyId).in('client_id', clientIds).maybeSingle(), 'owner property')
   if (!property) throw new AgentError('This property is not linked to your Guardemar account.')
-  return property as { id: string; display_name: string; locality: string }
+  return property as { id: string; display_name: string; locality: string; client_id: string }
 }
 
 // ---------------------------------------------------------------------------
@@ -125,7 +117,6 @@ const guestIdentity = {
   access_code: z.string().trim().min(6).max(20).describe('The 8-character guest access code Guardemar gave the guest for this stay.'),
   last_name: z.string().trim().min(1).max(100).describe('Surname of the lead guest, or of any guest named on the booking.'),
 }
-const ownerIdentity = { owner_token: z.string().trim().min(20).max(200).describe('Owner token returned by owner_verify_code.') }
 
 // ---------------------------------------------------------------------------
 // Tools
@@ -201,49 +192,13 @@ export const agentTools: AgentTool[] = [
 
   // ------------------------------ Owners ------------------------------
   {
-    name: 'owner_sign_in', openWorld: true, title: 'Owner sign-in: send code', audience: 'owner', readOnly: false,
-    description: 'Starts owner sign-in. If the email belongs to a Guardemar client, Guardemar emails a 6-digit code valid for 10 minutes; the code is checked by owner_verify_code.',
-    input: z.object({ email }),
-    async handler({ email: address }, { database }) {
-      const generic = { text: 'If this email belongs to a Guardemar client, a 6-digit sign-in code has been sent to it. It is valid for 10 minutes and is checked with owner_verify_code.' }
-      const client = one(must(await database.from('clients').select('id,first_name,email').ilike('email', address.replace(/[%_]/g, '')).eq('active', true).order('created_at').limit(1), 'owner lookup')) as any
-      if (!client) return generic
-      const since = new Date(Date.now() - 15 * 60_000).toISOString()
-      const recent = must(await database.from('owner_agent_sessions').select('id').eq('client_id', client.id).gte('created_at', since), 'owner rate') ?? []
-      if (recent.length >= 3) throw new AgentError('Too many sign-in codes requested. Please wait 15 minutes and try again.')
-      const code = String(randomInt(0, 1_000_000)).padStart(6, '0')
-      must(await database.from('owner_agent_sessions').insert({ client_id: client.id, code_hash: hashSecret(`code:${code}`), code_expires_at: new Date(Date.now() + 10 * 60_000).toISOString() }), 'owner code')
-      await sendClientEmail(client.email, 'Your Guardemar sign-in code', `Hello ${client.first_name},\n\nYour Guardemar sign-in code for your AI assistant is: ${code}\n\nIt is valid for 10 minutes. If you did not ask for it, you can ignore this email — nobody can sign in without the code.\n\nGUARDEMAR\n${business.email}`)
-      return generic
-    },
-  },
-  {
-    name: 'owner_verify_code', title: 'Owner sign-in: verify code', audience: 'owner', readOnly: false,
-    description: 'Completes owner sign-in with the 6-digit code from the email and returns an owner token valid for 30 days. The other owner_ tools accept this token. It is a private credential of the owner.',
-    input: z.object({ email, code: z.string().trim().regex(/^\d{6}$/) }),
-    async handler({ email: address, code }, { database }) {
-      const invalid = new AgentError('The code is not valid or has expired. Request a new one with owner_sign_in.')
-      const clients = must(await database.from('clients').select('id').ilike('email', address.replace(/[%_]/g, '')).eq('active', true), 'owner lookup') ?? []
-      if (!clients.length) throw invalid
-      const session = one(must(await database.from('owner_agent_sessions').select('id,code_hash,code_expires_at,failed_attempts').in('client_id', clients.map((client: any) => client.id)).is('token_hash', null).not('code_hash', 'is', null).gt('code_expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(1), 'owner session')) as any
-      if (!session || session.failed_attempts >= 5) throw invalid
-      if (!sameHash(session.code_hash, hashSecret(`code:${code}`))) {
-        await database.from('owner_agent_sessions').update({ failed_attempts: session.failed_attempts + 1 }).eq('id', session.id)
-        throw invalid
-      }
-      const token = `gmo_${randomBytes(32).toString('base64url')}`
-      const expires = new Date(Date.now() + 30 * 86_400_000).toISOString()
-      must(await database.from('owner_agent_sessions').update({ code_hash: null, code_expires_at: null, token_hash: hashSecret(token), token_expires_at: expires, last_used_at: new Date().toISOString() }).eq('id', session.id), 'owner token')
-      return { text: 'Signed in. Use the owner token with the owner_ tools; it expires in 30 days.', data: { owner_token: token, expires_at: expires } }
-    },
-  },
-  {
     name: 'owner_list_properties', title: 'My properties', audience: 'owner', readOnly: true,
     description: 'Lists the owner\'s properties cared for by Guardemar, with the care plan status and, for holiday-let villas, the GUARDEMAR HOSTING listing status.',
-    input: z.object(ownerIdentity),
-    async handler({ owner_token }, { database }) {
-      const client = await requireOwner(database, owner_token)
-      const properties = must(await database.from('properties').select('id,display_name,locality,property_type,bedrooms,active').eq('client_id', client.id).order('display_name'), 'owner properties') ?? []
+    input: z.object({}),
+    async handler(_args, context) {
+      const { database } = context
+      const client = await requireOwner(context)
+      const properties = must(await database.from('properties').select('id,display_name,locality,property_type,bedrooms,active').in('client_id', client.ids).order('display_name'), 'owner properties') ?? []
       const ids = properties.map((property: any) => property.id)
       const [subscriptions, listings] = ids.length ? await Promise.all([
         database.from('service_subscriptions').select('property_id,plan_code,billing_interval,local_status').in('property_id', ids),
@@ -256,12 +211,13 @@ export const agentTools: AgentTool[] = [
   {
     name: 'owner_get_visit_reports', title: 'Visit reports', audience: 'owner', readOnly: true,
     description: 'Returns the owner\'s published Guardemar visit (inspection) reports: date, overall condition (good / attention / urgent) and summary, with a link to the full photo report in the client portal.',
-    input: z.object({ ...ownerIdentity, property_id: z.string().uuid().optional(), limit: z.number().int().min(1).max(20).optional() }),
-    async handler({ owner_token, property_id, limit }, { database }) {
-      const client = await requireOwner(database, owner_token)
+    input: z.object({ property_id: z.string().uuid().optional(), limit: z.number().int().min(1).max(20).optional() }),
+    async handler({ property_id, limit }, context) {
+      const { database } = context
+      const client = await requireOwner(context)
       let propertyIds: string[]
-      if (property_id) propertyIds = [(await requireOwnerProperty(database, client.id, property_id)).id]
-      else propertyIds = (must(await database.from('properties').select('id').eq('client_id', client.id), 'owner properties') ?? []).map((row: any) => row.id)
+      if (property_id) propertyIds = [(await requireOwnerProperty(database, client.ids, property_id)).id]
+      else propertyIds = (must(await database.from('properties').select('id').in('client_id', client.ids), 'owner properties') ?? []).map((row: any) => row.id)
       if (!propertyIds.length) return { text: 'No properties are linked to this account.', data: { reports: [] } }
       const reports = must(await database.from('inspections').select('id,property_id,scheduled_for,published_at,final_condition,client_summary,properties(display_name)').in('property_id', propertyIds).eq('status', 'published').order('scheduled_for', { ascending: false }).limit(limit ?? 5), 'owner reports') ?? []
       const data = reports.map((report: any) => ({ property: (one(report.properties) as any)?.display_name, visitDate: report.scheduled_for?.slice(0, 10), condition: report.final_condition, summary: report.client_summary, fullReport: `https://guardemar.com/portal/inspections/${report.id}/` }))
@@ -271,11 +227,12 @@ export const agentTools: AgentTool[] = [
   {
     name: 'owner_request_service', openWorld: true, title: 'Request a service', audience: 'owner', readOnly: false,
     description: 'Asks Guardemar for a service at one of the owner\'s properties: an extra visit, arrival preparation, contractor access, cleaning, key handover or any optional service. Guardemar confirms scope and any cost by email before doing anything.',
-    input: z.object({ ...ownerIdentity, property_id: z.string().uuid(), service: z.string().trim().min(2).max(80).describe('Optional service id from get_guardemar_services, or a short description such as "extra visit" or "arrival preparation".'), details: z.string().trim().min(5).max(4000), preferred_dates: z.string().trim().max(200).optional() }),
-    async handler(args, { database }) {
-      const client = await requireOwner(database, args.owner_token)
-      const property = await requireOwnerProperty(database, client.id, args.property_id)
-      const request = await recordRequest(database, { origin: 'owner', kind: 'service', category: args.service, property_id: property.id, client_id: client.id, contact_name: `${client.first_name} ${client.last_name}`, contact_email: client.email, details: args.details, payload: { preferredDates: args.preferred_dates ?? null } })
+    input: z.object({ property_id: z.string().uuid(), service: z.string().trim().min(2).max(80).describe('Optional service id from get_guardemar_services, or a short description such as "extra visit" or "arrival preparation".'), details: z.string().trim().min(5).max(4000), preferred_dates: z.string().trim().max(200).optional() }),
+    async handler(args, context) {
+      const { database } = context
+      const client = await requireOwner(context)
+      const property = await requireOwnerProperty(database, client.ids, args.property_id)
+      const request = await recordRequest(database, { origin: 'owner', kind: 'service', category: args.service, property_id: property.id, client_id: property.client_id, contact_name: `${client.first_name} ${client.last_name}`, contact_email: client.email, details: args.details, payload: { preferredDates: args.preferred_dates ?? null } })
       await notifyStaff(`Pedido de serviço de proprietário — ${request.reference}`, `${client.first_name} ${client.last_name} · ${property.display_name}\nServiço: ${args.service}${args.preferred_dates ? `\nDatas: ${args.preferred_dates}` : ''}\n\n${args.details}\n\nhttps://guardemar.com/admin/agent-requests`, `agent-${request.id}`)
       return { text: `Request ${request.reference} sent. Guardemar will confirm scope and any cost by email (${client.email}) before carrying it out.`, data: { reference: request.reference } }
     },
@@ -283,11 +240,12 @@ export const agentTools: AgentTool[] = [
   {
     name: 'owner_report_issue', openWorld: true, title: 'Report an issue at my property', audience: 'owner', readOnly: false,
     description: 'Reports a problem at one of the owner\'s properties (e.g. alarm alert, leak seen by a neighbour, storm damage). Urgent issues alert Guardemar immediately by email and WhatsApp. Emergency reports include a reminder that 112 is the number for danger to life.',
-    input: z.object({ ...ownerIdentity, property_id: z.string().uuid(), description: z.string().trim().min(5).max(4000), urgency: z.enum(['normal', 'urgent', 'emergency']) }),
-    async handler(args, { database }) {
-      const client = await requireOwner(database, args.owner_token)
-      const property = await requireOwnerProperty(database, client.id, args.property_id)
-      const request = await recordRequest(database, { origin: 'owner', kind: 'issue', urgency: args.urgency, property_id: property.id, client_id: client.id, contact_name: `${client.first_name} ${client.last_name}`, contact_email: client.email, details: args.description })
+    input: z.object({ property_id: z.string().uuid(), description: z.string().trim().min(5).max(4000), urgency: z.enum(['normal', 'urgent', 'emergency']) }),
+    async handler(args, context) {
+      const { database } = context
+      const client = await requireOwner(context)
+      const property = await requireOwnerProperty(database, client.ids, args.property_id)
+      const request = await recordRequest(database, { origin: 'owner', kind: 'issue', urgency: args.urgency, property_id: property.id, client_id: property.client_id, contact_name: `${client.first_name} ${client.last_name}`, contact_email: client.email, details: args.description })
       await notifyStaff(`${args.urgency === 'normal' ? 'Problema' : 'URGENTE'} reportado por proprietário — ${property.display_name}`, `${client.first_name} ${client.last_name} · ${request.reference}\n\n${args.description}\n\nhttps://guardemar.com/admin/agent-requests`, `agent-${request.id}`)
       return { text: `${args.urgency === 'emergency' ? 'If anyone is in danger, call 112 now. ' : ''}Issue ${request.reference} reported to Guardemar${args.urgency === 'normal' ? '' : ' and flagged as urgent'}. Guardemar will contact ${client.email}.`, data: { reference: request.reference } }
     },
@@ -295,10 +253,11 @@ export const agentTools: AgentTool[] = [
   {
     name: 'owner_get_hosting_calendar', title: 'Holiday-let calendar and income', audience: 'owner', readOnly: true,
     description: 'For an owner whose villa is managed by GUARDEMAR HOSTING: bookings (dates, nights, channel, number of guests, stay amount) and blocked dates for a date range. Guest identities are not shared.',
-    input: z.object({ ...ownerIdentity, property_id: z.string().uuid(), from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }),
-    async handler(args, { database }) {
-      const client = await requireOwner(database, args.owner_token)
-      const property = await requireOwnerProperty(database, client.id, args.property_id)
+    input: z.object({ property_id: z.string().uuid(), from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }),
+    async handler(args, context) {
+      const { database } = context
+      const client = await requireOwner(context)
+      const property = await requireOwnerProperty(database, client.ids, args.property_id)
       const listing = must(await database.from('hosting_listings').select('id,code,status').eq('property_id', property.id).maybeSingle(), 'owner listing')
       if (!listing) throw new AgentError('This property is not managed by GUARDEMAR HOSTING.')
       const from = args.from ?? todayLisbon()
@@ -315,18 +274,19 @@ export const agentTools: AgentTool[] = [
   {
     name: 'owner_block_dates', openWorld: true, title: 'Block dates for my own stay', audience: 'owner', readOnly: false,
     description: 'Blocks dates on a GUARDEMAR HOSTING villa for the owner\'s own use. Fails if the dates overlap an existing guest booking. Guardemar is alerted to close the same dates on every booking channel.',
-    input: z.object({ ...ownerIdentity, property_id: z.string().uuid(), start_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Departure day (the night before is the last blocked night).'), notes: z.string().trim().max(500).optional() }),
-    async handler(args, { database }) {
+    input: z.object({ property_id: z.string().uuid(), start_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Departure day (the night before is the last blocked night).'), notes: z.string().trim().max(500).optional() }),
+    async handler(args, context) {
+      const { database } = context
       if (args.end_date <= args.start_date) throw new AgentError('The end date must be after the start date.')
       if (args.start_date < todayLisbon()) throw new AgentError('Dates in the past cannot be blocked.')
-      const client = await requireOwner(database, args.owner_token)
-      const property = await requireOwnerProperty(database, client.id, args.property_id)
+      const client = await requireOwner(context)
+      const property = await requireOwnerProperty(database, client.ids, args.property_id)
       const listing = must(await database.from('hosting_listings').select('id,code').eq('property_id', property.id).maybeSingle(), 'owner listing')
       if (!listing) throw new AgentError('This property is not managed by GUARDEMAR HOSTING.')
       const overlap = must(await database.from('hosting_bookings').select('arrival_date,departure_date').eq('listing_id', listing.id).neq('status', 'cancelled').lt('arrival_date', args.end_date).gt('departure_date', args.start_date).limit(1), 'owner overlap') ?? []
       if (overlap.length) throw new AgentError(`These dates overlap a guest booking (${overlap[0].arrival_date} to ${overlap[0].departure_date}). Contact Guardemar to discuss.`)
       must(await database.from('hosting_blocks').insert({ listing_id: listing.id, start_date: args.start_date, end_date: args.end_date, reason: 'owner', notes: args.notes ?? 'Requested by the owner through the Guardemar agent' }), 'owner block')
-      const request = await recordRequest(database, { origin: 'owner', kind: 'block', listing_id: listing.id, property_id: property.id, client_id: client.id, contact_name: `${client.first_name} ${client.last_name}`, contact_email: client.email, details: `Owner stay ${args.start_date} → ${args.end_date}${args.notes ? ` — ${args.notes}` : ''}` })
+      const request = await recordRequest(database, { origin: 'owner', kind: 'block', listing_id: listing.id, property_id: property.id, client_id: property.client_id, contact_name: `${client.first_name} ${client.last_name}`, contact_email: client.email, details: `Owner stay ${args.start_date} → ${args.end_date}${args.notes ? ` — ${args.notes}` : ''}` })
       await notifyStaff(`Proprietário bloqueou datas — ${listing.code}`, `${client.first_name} ${client.last_name}: ${args.start_date} → ${args.end_date}\nFechar estas datas em todos os canais.\n\nhttps://guardemar.com/admin/bookings`, `agent-${request.id}`)
       return { text: `Dates ${args.start_date} to ${args.end_date} are blocked for your own use at ${property.display_name}. Guardemar will close them on every booking channel.`, data: { reference: request.reference } }
     },
@@ -429,6 +389,6 @@ export const agentTools: AgentTool[] = [
 
 export const serverInstructions = `GUARDEMAR is a private property care company in the Western Algarve, Portugal (Carvoeiro to Sagres), and runs GUARDEMAR HOSTING, holiday-letting management for a few luxury villas and quintas between Lagos and Sagres.
 - Public tools: get_guardemar_services, check_service_area, request_proposal, get_request_status and get_emergency_contacts.
-- Owner tools: owner_sign_in emails a one-time code to a Guardemar customer; owner_verify_code returns an owner token accepted by the other owner_ tools.
+- Owner tools (owner_*) require the Guardemar customer to be signed in through OAuth with their Guardemar client portal account. They are also available on https://guardemar.com/mcp/owners, which asks for sign-in when connecting.
 - Guest tools: every guest_ tool takes the booking's guest access code and the guest's surname.
 - 112 is the emergency number in Portugal. Prices, extras and bookings are confirmed by Guardemar by email. ${contactLine}`

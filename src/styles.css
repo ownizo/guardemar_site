@@ -907,3 +907,11 @@ h1,h2,h3 { color:var(--navy); }
 .agent-request-details { margin: .75rem 0 .4rem; white-space: pre-wrap; line-height: 1.55; font-size: .86rem; }
 .agent-request-meta { margin: .2rem 0; color: #667985; font-size: .76rem; }
 .agent-request-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .8rem; }
+
+/* OAuth consent for AI assistants */
+.oauth-card h1 { font-size: 1.45rem; }
+.oauth-permissions { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; gap: .6rem; }
+.oauth-permissions li { display: flex; gap: .55rem; align-items: flex-start; font-size: .88rem; line-height: 1.45; color: var(--private-ink); }
+.oauth-permissions svg { width: 16px; flex: none; margin-top: .15rem; color: var(--private-blue); }
+.oauth-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.2rem; }
+.link-button { border: 0; background: none; padding: 0; color: var(--private-blue); text-decoration: underline; cursor: pointer; font: inherit; }
