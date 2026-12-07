@@ -39,6 +39,7 @@ import { Route as ContractorAccessAlgarveRouteImport } from './routes/contractor
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ArrivalPreparationAlgarveRouteImport } from './routes/arrival-preparation-algarve'
 import { Route as ArrivalPreparationRouteImport } from './routes/arrival-preparation'
+import { Route as AiAssistantsRouteImport } from './routes/ai-assistants'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -242,6 +243,11 @@ const ArrivalPreparationAlgarveRoute =
 const ArrivalPreparationRoute = ArrivalPreparationRouteImport.update({
   id: '/arrival-preparation',
   path: '/arrival-preparation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiAssistantsRoute = AiAssistantsRouteImport.update({
+  id: '/ai-assistants',
+  path: '/ai-assistants',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -498,6 +504,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
+  '/ai-assistants': typeof AiAssistantsRoute
   '/arrival-preparation': typeof ArrivalPreparationRoute
   '/arrival-preparation-algarve': typeof ArrivalPreparationAlgarveRoute
   '/contact': typeof ContactRouteWithChildren
@@ -578,6 +585,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRouteWithChildren
+  '/ai-assistants': typeof AiAssistantsRoute
   '/arrival-preparation': typeof ArrivalPreparationRoute
   '/arrival-preparation-algarve': typeof ArrivalPreparationAlgarveRoute
   '/contact': typeof ContactRouteWithChildren
@@ -659,6 +667,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
+  '/ai-assistants': typeof AiAssistantsRoute
   '/arrival-preparation': typeof ArrivalPreparationRoute
   '/arrival-preparation-algarve': typeof ArrivalPreparationAlgarveRoute
   '/contact': typeof ContactRouteWithChildren
@@ -742,6 +751,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ai-assistants'
     | '/arrival-preparation'
     | '/arrival-preparation-algarve'
     | '/contact'
@@ -822,6 +832,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/ai-assistants'
     | '/arrival-preparation'
     | '/arrival-preparation-algarve'
     | '/contact'
@@ -902,6 +913,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ai-assistants'
     | '/arrival-preparation'
     | '/arrival-preparation-algarve'
     | '/contact'
@@ -984,6 +996,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
+  AiAssistantsRoute: typeof AiAssistantsRoute
   ArrivalPreparationRoute: typeof ArrivalPreparationRoute
   ArrivalPreparationAlgarveRoute: typeof ArrivalPreparationAlgarveRoute
   ContactRoute: typeof ContactRouteWithChildren
@@ -1235,6 +1248,13 @@ declare module '@tanstack/react-router' {
       path: '/arrival-preparation'
       fullPath: '/arrival-preparation'
       preLoaderRoute: typeof ArrivalPreparationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-assistants': {
+      id: '/ai-assistants'
+      path: '/ai-assistants'
+      fullPath: '/ai-assistants'
+      preLoaderRoute: typeof AiAssistantsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -1695,6 +1715,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
+  AiAssistantsRoute: AiAssistantsRoute,
   ArrivalPreparationRoute: ArrivalPreparationRoute,
   ArrivalPreparationAlgarveRoute: ArrivalPreparationAlgarveRoute,
   ContactRoute: ContactRouteWithChildren,

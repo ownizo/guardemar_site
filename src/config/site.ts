@@ -35,7 +35,7 @@ export const withVat = (net: number) => Math.round(net * (1 + vatRate) * 100) / 
 export const formatEuro = (amount: number) => `€${amount.toLocaleString('en-IE', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`
 export const vatNote = 'Prices include VAT at 23%.'
 
-export const legalLastUpdated = '21 November 2026'
+export const legalLastUpdated = '7 December 2026'
 
 // Official social media profiles (footer icons and schema.org sameAs).
 export const socialProfiles = [
@@ -95,6 +95,7 @@ export const footerLinks = [
   { label: 'Services', href: '/services/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
+  { label: 'AI assistants', href: '/ai-assistants/' },
 ] as const
 
 export const trustPoints = ['Documented visits', 'Coded key holding', 'One accountable person', 'Staff and contractor coordination', 'Quotes approved by you first', 'Strict confidentiality']

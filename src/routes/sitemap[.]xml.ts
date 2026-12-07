@@ -25,6 +25,7 @@ const staticPages = [
   '/inspection-checklist/',
   '/areas/',
   '/for-agents/',
+  '/ai-assistants/',
   '/about/',
   '/about/hugo-goncalves/',
   '/contact/',

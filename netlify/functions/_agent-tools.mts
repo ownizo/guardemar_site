@@ -132,7 +132,7 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Public ------------------------------
   {
     name: 'get_guardemar_services', title: 'Guardemar services and prices', audience: 'public', readOnly: true,
-    description: 'Describes GUARDEMAR, a private property care company in the Western Algarve (Carvoeiro to Sagres, Portugal): the CARE, CARE+ and COMPLETE property care plans with prices including VAT, GUARDEMAR PRIVATE ESTATE (by proposal), GUARDEMAR HOSTING holiday-letting management for luxury villas and quintas between Lagos and Sagres (by proposal), and optional services. Use it to answer questions about what Guardemar does and costs.',
+    description: 'Describes GUARDEMAR, a private property care company in the Western Algarve (Carvoeiro to Sagres, Portugal): the CARE, CARE+ and COMPLETE property care plans with prices including VAT, GUARDEMAR PRIVATE ESTATE (by proposal), GUARDEMAR HOSTING holiday-letting management for luxury villas and quintas between Lagos and Sagres (by proposal), and optional services. ',
     input: z.object({}),
     async handler() {
       const data = {
@@ -158,7 +158,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'request_proposal', title: 'Request a proposal', audience: 'public', readOnly: false,
-    description: 'Sends a proposal or assessment request to Guardemar on behalf of a property owner (property care plan, private estate, holiday-letting management via GUARDEMAR HOSTING, or an optional service). Guardemar replies by email. Only call this when the owner has asked to be contacted and has given their name and email.',
+    description: 'Sends a proposal or assessment request to Guardemar on behalf of a property owner (property care plan, private estate, holiday-letting management via GUARDEMAR HOSTING, or an optional service). Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
     input: z.object({
       service: z.enum(['property_care', 'private_estate', 'hosting', 'optional_service', 'other']),
       name: z.string().trim().min(2).max(200),
@@ -189,7 +189,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'get_emergency_contacts', title: 'Emergency contacts in Portugal', audience: 'public', readOnly: true,
-    description: 'Emergency and health contacts in Portugal and how to reach Guardemar. For any danger to life, fire, gas or serious injury the person must call 112 first.',
+    description: 'Emergency and health contacts in Portugal and how to reach Guardemar. 112 is the number for any danger to life, fire, gas leak or serious injury.',
     input: z.object({}),
     async handler() {
       const data = { emergency: { number: '112', use: 'Police, fire, ambulance — any danger to life, fire, gas leak or serious injury.' }, healthAdvice: { name: 'SNS 24 (Portuguese national health line)', number: '808 24 24 24' }, guardemar: { email: business.email, phone: business.phone } }
@@ -200,10 +200,10 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Owners ------------------------------
   {
     name: 'owner_sign_in', title: 'Owner sign-in: send code', audience: 'owner', readOnly: false,
-    description: 'Starts owner sign-in. If the email belongs to a Guardemar client, Guardemar emails a 6-digit code valid for 10 minutes. Then call owner_verify_code with that code.',
+    description: 'Starts owner sign-in. If the email belongs to a Guardemar client, Guardemar emails a 6-digit code valid for 10 minutes; the code is checked by owner_verify_code.',
     input: z.object({ email }),
     async handler({ email: address }, { database }) {
-      const generic = { text: 'If this email belongs to a Guardemar client, a 6-digit sign-in code has been sent to it. It is valid for 10 minutes. Ask the owner for the code and call owner_verify_code.' }
+      const generic = { text: 'If this email belongs to a Guardemar client, a 6-digit sign-in code has been sent to it. It is valid for 10 minutes and is checked with owner_verify_code.' }
       const client = one(must(await database.from('clients').select('id,first_name,email').ilike('email', address.replace(/[%_]/g, '')).eq('active', true).order('created_at').limit(1), 'owner lookup')) as any
       if (!client) return generic
       const since = new Date(Date.now() - 15 * 60_000).toISOString()
@@ -217,7 +217,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'owner_verify_code', title: 'Owner sign-in: verify code', audience: 'owner', readOnly: false,
-    description: 'Completes owner sign-in with the 6-digit code from the email and returns an owner token valid for 30 days. Pass that token to the other owner_ tools. Treat the token as private.',
+    description: 'Completes owner sign-in with the 6-digit code from the email and returns an owner token valid for 30 days. The other owner_ tools accept this token. It is a private credential of the owner.',
     input: z.object({ email, code: z.string().trim().regex(/^\d{6}$/) }),
     async handler({ email: address, code }, { database }) {
       const invalid = new AgentError('The code is not valid or has expired. Request a new one with owner_sign_in.')
@@ -280,7 +280,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'owner_report_issue', title: 'Report an issue at my property', audience: 'owner', readOnly: false,
-    description: 'Reports a problem at one of the owner\'s properties (e.g. alarm alert, leak seen by a neighbour, storm damage). Urgent issues alert Guardemar immediately by email and WhatsApp. For danger to life, call 112 first.',
+    description: 'Reports a problem at one of the owner\'s properties (e.g. alarm alert, leak seen by a neighbour, storm damage). Urgent issues alert Guardemar immediately by email and WhatsApp. Emergency reports include a reminder that 112 is the number for danger to life.',
     input: z.object({ ...ownerIdentity, property_id: z.string().uuid(), description: z.string().trim().min(5).max(4000), urgency: z.enum(['normal', 'urgent', 'emergency']) }),
     async handler(args, { database }) {
       const client = await requireOwner(database, args.owner_token)
@@ -333,7 +333,7 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Guests ------------------------------
   {
     name: 'guest_verify_stay', title: 'Find my stay', audience: 'guest', readOnly: true,
-    description: 'For guests staying at a villa managed by GUARDEMAR HOSTING. Confirms the stay using the guest access code and surname, and returns the property, dates and check-in/check-out times. Call this first; every other guest_ tool needs the same two details.',
+    description: 'For guests staying at a villa managed by GUARDEMAR HOSTING. Confirms the stay using the guest access code and surname, and returns the property, dates and check-in/check-out times. The other guest_ tools take the same two details.',
     input: z.object(guestIdentity),
     async handler({ access_code, last_name }, { database }) {
       const { booking, listing, property } = await requireGuest(database, access_code, last_name)
@@ -391,7 +391,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'guest_report_problem', title: 'Report a problem in the villa', audience: 'guest', readOnly: false,
-    description: 'Reports a problem during the stay (e.g. no hot water, power cut, pool issue, something broken). Urgent and emergency problems alert Guardemar immediately by email and WhatsApp. For fire, gas, injury or any danger to life the guest must call 112 first.',
+    description: 'Reports a problem during the stay (e.g. no hot water, power cut, pool issue, something broken). Urgent and emergency problems alert Guardemar immediately by email and WhatsApp. Emergency reports include a reminder that 112 is the number for fire, gas, injury or any danger to life.',
     input: z.object({ ...guestIdentity, description: z.string().trim().min(5).max(4000), urgency: z.enum(['normal', 'urgent', 'emergency']).describe('emergency = danger or major damage (water flooding, no power at night); urgent = needs attention today; normal = can wait.'), where_in_house: z.string().trim().max(120).optional() }),
     async handler(args, { database }) {
       const { booking, listing, property } = await requireGuest(database, args.access_code, args.last_name)
