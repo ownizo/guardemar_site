@@ -7,7 +7,7 @@ import { AgentError, agentTools, serverInstructions, type ToolContext } from './
 import { serviceDatabase } from './_subscription-shared.mts'
 
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
-const SERVER_INFO = { name: 'guardemar', title: 'GUARDEMAR — Algarve property care & villa hosting', version: '1.0.2', websiteUrl: 'https://guardemar.com/' }
+const SERVER_INFO = { name: 'guardemar', title: 'GUARDEMAR — Algarve property care & villa hosting', version: '1.0.3', websiteUrl: 'https://guardemar.com/' }
 
 type JsonRpcRequest = { jsonrpc: '2.0'; id?: string | number | null; method: string; params?: Record<string, any> }
 
@@ -33,7 +33,7 @@ export function toolList() {
       title: tool.title,
       description: tool.description,
       inputSchema: { ...schema, type: 'object' },
-      annotations: { title: tool.title, readOnlyHint: tool.readOnly, destructiveHint: tool.destructive ?? false, idempotentHint: tool.readOnly, openWorldHint: false },
+      annotations: { title: tool.title, readOnlyHint: tool.readOnly, destructiveHint: tool.destructive ?? false, idempotentHint: tool.readOnly, openWorldHint: tool.openWorld ?? false },
     }
   })
 }

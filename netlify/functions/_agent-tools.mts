@@ -30,6 +30,8 @@ export type AgentTool = {
   input: z.ZodObject
   readOnly: boolean
   destructive?: boolean
+  /** True when the tool reaches people or services outside this server (emails, WhatsApp alerts). */
+  openWorld?: boolean
   handler: (args: any, context: ToolContext) => Promise<ToolResult>
 }
 
@@ -157,7 +159,7 @@ export const agentTools: AgentTool[] = [
     },
   },
   {
-    name: 'request_proposal', title: 'Request a proposal', audience: 'public', readOnly: false,
+    name: 'request_proposal', openWorld: true, title: 'Request a proposal', audience: 'public', readOnly: false,
     description: 'Sends a proposal or assessment request to Guardemar on behalf of a property owner (property care plan, private estate, holiday-letting management via GUARDEMAR HOSTING, or an optional service). Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
     input: z.object({
       service: z.enum(['property_care', 'private_estate', 'hosting', 'optional_service', 'other']),
@@ -199,7 +201,7 @@ export const agentTools: AgentTool[] = [
 
   // ------------------------------ Owners ------------------------------
   {
-    name: 'owner_sign_in', title: 'Owner sign-in: send code', audience: 'owner', readOnly: false,
+    name: 'owner_sign_in', openWorld: true, title: 'Owner sign-in: send code', audience: 'owner', readOnly: false,
     description: 'Starts owner sign-in. If the email belongs to a Guardemar client, Guardemar emails a 6-digit code valid for 10 minutes; the code is checked by owner_verify_code.',
     input: z.object({ email }),
     async handler({ email: address }, { database }) {
@@ -267,7 +269,7 @@ export const agentTools: AgentTool[] = [
     },
   },
   {
-    name: 'owner_request_service', title: 'Request a service', audience: 'owner', readOnly: false,
+    name: 'owner_request_service', openWorld: true, title: 'Request a service', audience: 'owner', readOnly: false,
     description: 'Asks Guardemar for a service at one of the owner\'s properties: an extra visit, arrival preparation, contractor access, cleaning, key handover or any optional service. Guardemar confirms scope and any cost by email before doing anything.',
     input: z.object({ ...ownerIdentity, property_id: z.string().uuid(), service: z.string().trim().min(2).max(80).describe('Optional service id from get_guardemar_services, or a short description such as "extra visit" or "arrival preparation".'), details: z.string().trim().min(5).max(4000), preferred_dates: z.string().trim().max(200).optional() }),
     async handler(args, { database }) {
@@ -279,7 +281,7 @@ export const agentTools: AgentTool[] = [
     },
   },
   {
-    name: 'owner_report_issue', title: 'Report an issue at my property', audience: 'owner', readOnly: false,
+    name: 'owner_report_issue', openWorld: true, title: 'Report an issue at my property', audience: 'owner', readOnly: false,
     description: 'Reports a problem at one of the owner\'s properties (e.g. alarm alert, leak seen by a neighbour, storm damage). Urgent issues alert Guardemar immediately by email and WhatsApp. Emergency reports include a reminder that 112 is the number for danger to life.',
     input: z.object({ ...ownerIdentity, property_id: z.string().uuid(), description: z.string().trim().min(5).max(4000), urgency: z.enum(['normal', 'urgent', 'emergency']) }),
     async handler(args, { database }) {
@@ -311,7 +313,7 @@ export const agentTools: AgentTool[] = [
     },
   },
   {
-    name: 'owner_block_dates', title: 'Block dates for my own stay', audience: 'owner', readOnly: false,
+    name: 'owner_block_dates', openWorld: true, title: 'Block dates for my own stay', audience: 'owner', readOnly: false,
     description: 'Blocks dates on a GUARDEMAR HOSTING villa for the owner\'s own use. Fails if the dates overlap an existing guest booking. Guardemar is alerted to close the same dates on every booking channel.',
     input: z.object({ ...ownerIdentity, property_id: z.string().uuid(), start_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Departure day (the night before is the last blocked night).'), notes: z.string().trim().max(500).optional() }),
     async handler(args, { database }) {
@@ -353,7 +355,7 @@ export const agentTools: AgentTool[] = [
     },
   },
   {
-    name: 'guest_set_arrival_time', title: 'Tell Guardemar my arrival time', audience: 'guest', readOnly: false,
+    name: 'guest_set_arrival_time', openWorld: true, title: 'Tell Guardemar my arrival time', audience: 'guest', readOnly: false,
     description: 'Records the guest\'s expected arrival time at the villa so Guardemar can meet them for the in-person check-in, and alerts Guardemar.',
     input: z.object({ ...guestIdentity, arrival_time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).describe('24-hour time, e.g. 17:30'), flight_or_notes: z.string().trim().max(500).optional() }),
     async handler(args, { database }) {
@@ -390,7 +392,7 @@ export const agentTools: AgentTool[] = [
     },
   },
   {
-    name: 'guest_report_problem', title: 'Report a problem in the villa', audience: 'guest', readOnly: false,
+    name: 'guest_report_problem', openWorld: true, title: 'Report a problem in the villa', audience: 'guest', readOnly: false,
     description: 'Reports a problem during the stay (e.g. no hot water, power cut, pool issue, something broken). Urgent and emergency problems alert Guardemar immediately by email and WhatsApp. Emergency reports include a reminder that 112 is the number for fire, gas, injury or any danger to life.',
     input: z.object({ ...guestIdentity, description: z.string().trim().min(5).max(4000), urgency: z.enum(['normal', 'urgent', 'emergency']).describe('emergency = danger or major damage (water flooding, no power at night); urgent = needs attention today; normal = can wait.'), where_in_house: z.string().trim().max(120).optional() }),
     async handler(args, { database }) {
@@ -402,7 +404,7 @@ export const agentTools: AgentTool[] = [
     },
   },
   {
-    name: 'guest_request_extra', title: 'Request an extra', audience: 'guest', readOnly: false,
+    name: 'guest_request_extra', openWorld: true, title: 'Request an extra', audience: 'guest', readOnly: false,
     description: 'Asks Guardemar for an extra during the stay: late check-out, early check-in, extra cleaning, private chef, airport transfer, grocery delivery before arrival, or something else. Requests are subject to availability; Guardemar confirms and quotes any cost before anything is arranged.',
     input: z.object({ ...guestIdentity, extra: z.enum(['late_checkout', 'early_checkin', 'extra_cleaning', 'private_chef', 'airport_transfer', 'grocery_delivery', 'other']), details: z.string().trim().min(3).max(4000), preferred_time: z.string().trim().max(200).optional() }),
     async handler(args, { database }) {
@@ -413,7 +415,7 @@ export const agentTools: AgentTool[] = [
     },
   },
   {
-    name: 'guest_send_message', title: 'Message Guardemar', audience: 'guest', readOnly: false,
+    name: 'guest_send_message', openWorld: true, title: 'Message Guardemar', audience: 'guest', readOnly: false,
     description: 'Sends a free-text message from the guest to Guardemar about their stay.',
     input: z.object({ ...guestIdentity, message: z.string().trim().min(2).max(4000) }),
     async handler(args, { database }) {
