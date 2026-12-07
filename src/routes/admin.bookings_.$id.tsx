@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { ChevronLeft, LockKeyhole, Users } from 'lucide-react'
 import { type FormEvent, useEffect, useState } from 'react'
 
+import { BookingAgentRequests } from '@/components/portal/agent-requests'
 import { PrivateGuard } from '@/components/portal/auth'
 import { PrivateShell } from '@/components/portal/shell'
 import { formatMoney, formatStayDate, guestName, hostingApi, hostingChannelLabels, hostingMethodLabels, type HostingChannel, type HostingMethod } from '@/lib/portal/hosting'
@@ -112,6 +113,8 @@ function BookingDetail({ profile }: { profile: PortalProfile }) {
         {booking.source !== 'manual' && <p className="panel-empty">Changes and cancellations for channel bookings are made on the channel and arrive here automatically.</p>}
       </section>
     </div>
+
+    <BookingAgentRequests bookingId={booking.id} />
 
     {revisions.length > 0 && <section className="private-panel">
       <div className="panel-heading"><h2>Channel messages</h2></div>

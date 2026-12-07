@@ -3,6 +3,7 @@ import { CalendarX, ChevronLeft, Plug, Plus, RefreshCw, Trash2 } from 'lucide-re
 import { type FormEvent, useEffect, useState } from 'react'
 
 import { PrivateGuard } from '@/components/portal/auth'
+import { HostingGuestGuide } from '@/components/portal/hosting-guest-guide'
 import { PrivateShell } from '@/components/portal/shell'
 import { formatMoney, formatStayDate, guestName, hostingApi, hostingChannelLabels, hostingMethodLabels, type HostingBlock, type HostingBookingSummary, type HostingChannelConnection, type HostingListingSummary } from '@/lib/portal/hosting'
 import type { PortalProfile } from '@/lib/portal/types'
@@ -106,6 +107,8 @@ function ListingDetail({ profile }: { profile: PortalProfile }) {
         </article>)}</div>}
       </section>
     </div>
+
+    <HostingGuestGuide listingId={listing.id} onNotice={setNotice} />
 
     <section className="private-panel">
       <div className="panel-heading"><h2>Upcoming stays</h2><Link className="private-primary compact" to="/admin/bookings" search={{ listingId: listing.id } as never}>Calendar</Link></div>

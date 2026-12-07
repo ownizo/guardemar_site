@@ -893,3 +893,17 @@ h1,h2,h3 { color:var(--navy); }
 .hosting-rates th, .hosting-rates td { padding: .45rem .3rem; border-bottom: 1px solid #e8edef; text-align: left; }
 .hosting-rates td:last-child, .hosting-rates th:last-child { text-align: right; }
 @media (max-width: 820px) { .hosting-form { grid-template-columns: 1fr; } .hosting-toolbar { align-items: stretch; } }
+
+/* Guardemar agent requests */
+.agent-request-list { display: grid; gap: .75rem; }
+.agent-request { padding: 1.1rem; background: white; border: 1px solid var(--private-line); border-left: 4px solid #c9d3d8; }
+.agent-request.urgent { border-left-color: #c58a2c; }
+.agent-request.emergency { border-left-color: #9a2f3f; }
+.agent-request-head { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.agent-request-head strong { display: block; color: var(--private-navy); font-size: .95rem; }
+.agent-request-head small { color: #71818b; font-size: .74rem; }
+.agent-urgency { padding: .25rem .55rem; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: white; background: #c58a2c; }
+.agent-urgency.emergency { background: #9a2f3f; }
+.agent-request-details { margin: .75rem 0 .4rem; white-space: pre-wrap; line-height: 1.55; font-size: .86rem; }
+.agent-request-meta { margin: .2rem 0; color: #667985; font-size: .76rem; }
+.agent-request-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .8rem; }

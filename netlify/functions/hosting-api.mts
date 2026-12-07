@@ -66,6 +66,16 @@ const blockInput = z.object({
   startDate: date, endDate: date, reason: z.enum(['owner', 'maintenance', 'other']).default('owner'), notes: optionalText(1000),
 }).refine((value) => value.endDate > value.startDate, { message: 'End date must be after start date.', path: ['endDate'] })
 
+const recommendation = z.object({ name: z.string().trim().min(1).max(160), category: z.string().trim().min(1).max(60), description: z.string().trim().max(600).optional().default(''), url: z.string().trim().url().startsWith('https://').optional().or(z.literal('')) })
+const guideText = (max: number) => z.string().trim().max(max).nullable().optional().transform((value) => value || null)
+const guideInput = z.object({
+  welcome_message: guideText(4000), meeting_point: guideText(2000), directions: guideText(4000),
+  directions_url: z.string().trim().url().startsWith('https://').nullable().optional().or(z.literal('')).transform((value) => value || null),
+  parking: guideText(2000), wifi_network: guideText(120), wifi_password: guideText(120), house_guide: guideText(12000), house_rules: guideText(6000),
+  pool_and_outdoor: guideText(4000), waste_and_recycling: guideText(2000), checkout_instructions: guideText(4000), emergency_notes: guideText(2000),
+  recommendations: z.array(recommendation).max(60).default([]),
+}).strict()
+
 function staff(auth: AuthContext) {
   if (auth.role !== 'staff' && auth.role !== 'admin') throw new HttpError(403, 'Staff access is required.', 'AUTHORIZATION_ERROR')
 }
@@ -267,6 +277,36 @@ export async function handleHostingRequest(req: Request) {
       ])
       const listing = one(booking.hosting_listings) as any
       return json({ booking: { ...booking, hosting_listings: undefined, listingCode: listing?.code, checkinTime: listing?.checkin_time, checkoutTime: listing?.checkout_time, propertyName: (one(listing?.properties) as any)?.display_name, locality: (one(listing?.properties) as any)?.locality }, guests: ok(guests), revisions: ok(revisions) })
+    }
+
+    // ---------------- Guest guide ----------------
+    if ((match = path.match(/^listings\/([\w-]+)\/guide$/))) {
+      const listingId = z.string().uuid().parse(match[1])
+      if (req.method === 'GET') return json({ guide: ok(await database.from('hosting_guest_guides').select('*').eq('listing_id', listingId).maybeSingle()) })
+      if (req.method !== 'PATCH') throw new HttpError(405, 'Method not allowed.')
+      const input = guideInput.parse(await body())
+      ok(await database.from('hosting_guest_guides').upsert({ listing_id: listingId, ...input }, { onConflict: 'listing_id' }))
+      return json({ saved: true })
+    }
+
+    // ---------------- Agent requests ----------------
+    if (req.method === 'GET' && path === 'agent-requests') {
+      const params = z.object({ status: z.enum(['open', 'closed', 'all']).default('open'), bookingId: z.string().uuid().optional() }).parse(Object.fromEntries(url.searchParams))
+      let query = database.from('agent_requests').select('id,reference,origin,kind,category,urgency,status,booking_id,listing_id,property_id,contact_name,contact_email,contact_phone,details,payload,staff_notes,created_at,updated_at,properties(display_name),hosting_listings(code)').order('created_at', { ascending: false }).limit(200)
+      if (params.status === 'open') query = query.neq('status', 'closed')
+      if (params.status === 'closed') query = query.eq('status', 'closed')
+      if (params.bookingId) query = query.eq('booking_id', params.bookingId)
+      const rows = ok(await query) ?? []
+      return json({ requests: rows.map((row: any) => ({ ...row, properties: undefined, hosting_listings: undefined, propertyName: (one(row.properties) as any)?.display_name ?? null, listingCode: (one(row.hosting_listings) as any)?.code ?? null })) })
+    }
+    if (req.method === 'PATCH' && (match = path.match(/^agent-requests\/([\w-]+)$/))) {
+      const id = z.string().uuid().parse(match[1])
+      const input = z.object({ status: z.enum(['new', 'acknowledged', 'in_progress', 'closed']).optional(), staffNotes: optionalText(4000) }).strict().parse(await body())
+      const patch: Record<string, unknown> = {}
+      if (input.status) { patch.status = input.status; patch.closed_at = input.status === 'closed' ? new Date().toISOString() : null }
+      if (input.staffNotes !== undefined) patch.staff_notes = input.staffNotes
+      ok(await database.from('agent_requests').update(patch).eq('id', id))
+      return json({ saved: true })
     }
 
     if (req.method === 'GET' && path === 'sync-issues') {

@@ -234,3 +234,16 @@ export async function alertBooking(database: Database, bookingId: string, revisi
 export async function alertProblem(text: string) {
   await Promise.allSettled([sendEmail('[Guardemar Hosting] Alerta de reservas', text), sendWhatsapp(`Alerta: ${text}`)])
 }
+
+/** Alert Guardemar staff by email and WhatsApp (WhatsApp only once the Business API is configured). */
+export async function notifyStaff(subject: string, text: string, idempotencyKey?: string) {
+  await Promise.allSettled([sendEmail(`[Guardemar] ${subject}`, text, idempotencyKey), sendWhatsapp(`${subject}\n${text}`)])
+}
+
+/** Sends a transactional email to a client (e.g. an agent sign-in code). Throws if delivery fails. */
+export async function sendClientEmail(to: string, subject: string, text: string) {
+  const apiKey = environment('RESEND_API_KEY')
+  if (!apiKey) throw new Error('Email is not configured.')
+  const result = await new Resend(apiKey).emails.send({ from: `GUARDEMAR <${business.email}>`, to: [to], replyTo: business.email, subject, text })
+  if (result.error) throw new Error('Email delivery failed.')
+}

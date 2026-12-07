@@ -69,6 +69,7 @@ import { Route as AdminInspectionsRouteImport } from './routes/admin.inspections
 import { Route as AdminHostingRouteImport } from './routes/admin.hosting'
 import { Route as AdminClientsRouteImport } from './routes/admin.clients'
 import { Route as AdminBookingsRouteImport } from './routes/admin.bookings'
+import { Route as AdminAgentRequestsRouteImport } from './routes/admin.agent-requests'
 import { Route as AdminAddOnPaymentsRouteImport } from './routes/admin.add-on-payments'
 import { Route as AboutHugoGoncalvesRouteImport } from './routes/about.hugo-goncalves'
 import { Route as LocalePlansRouteImport } from './routes/$locale.plans'
@@ -395,6 +396,11 @@ const AdminBookingsRoute = AdminBookingsRouteImport.update({
   path: '/bookings',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAgentRequestsRoute = AdminAgentRequestsRouteImport.update({
+  id: '/agent-requests',
+  path: '/agent-requests',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAddOnPaymentsRoute = AdminAddOnPaymentsRouteImport.update({
   id: '/add-on-payments',
   path: '/add-on-payments',
@@ -526,6 +532,7 @@ export interface FileRoutesByFullPath {
   '/$locale/plans': typeof LocalePlansRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
   '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
+  '/admin/agent-requests': typeof AdminAgentRequestsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/hosting': typeof AdminHostingRoute
@@ -604,6 +611,7 @@ export interface FileRoutesByTo {
   '/$locale/plans': typeof LocalePlansRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
   '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
+  '/admin/agent-requests': typeof AdminAgentRequestsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/hosting': typeof AdminHostingRoute
@@ -685,6 +693,7 @@ export interface FileRoutesById {
   '/$locale/plans': typeof LocalePlansRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
   '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
+  '/admin/agent-requests': typeof AdminAgentRequestsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/hosting': typeof AdminHostingRoute
@@ -767,6 +776,7 @@ export interface FileRouteTypes {
     | '/$locale/plans'
     | '/about/hugo-goncalves'
     | '/admin/add-on-payments'
+    | '/admin/agent-requests'
     | '/admin/bookings'
     | '/admin/clients'
     | '/admin/hosting'
@@ -845,6 +855,7 @@ export interface FileRouteTypes {
     | '/$locale/plans'
     | '/about/hugo-goncalves'
     | '/admin/add-on-payments'
+    | '/admin/agent-requests'
     | '/admin/bookings'
     | '/admin/clients'
     | '/admin/hosting'
@@ -925,6 +936,7 @@ export interface FileRouteTypes {
     | '/$locale/plans'
     | '/about/hugo-goncalves'
     | '/admin/add-on-payments'
+    | '/admin/agent-requests'
     | '/admin/bookings'
     | '/admin/clients'
     | '/admin/hosting'
@@ -1435,6 +1447,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBookingsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/agent-requests': {
+      id: '/admin/agent-requests'
+      path: '/agent-requests'
+      fullPath: '/admin/agent-requests'
+      preLoaderRoute: typeof AdminAgentRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/add-on-payments': {
       id: '/admin/add-on-payments'
       path: '/add-on-payments'
@@ -1576,6 +1595,7 @@ const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
 
 interface AdminRouteChildren {
   AdminAddOnPaymentsRoute: typeof AdminAddOnPaymentsRoute
+  AdminAgentRequestsRoute: typeof AdminAgentRequestsRoute
   AdminBookingsRoute: typeof AdminBookingsRoute
   AdminClientsRoute: typeof AdminClientsRoute
   AdminHostingRoute: typeof AdminHostingRoute
@@ -1598,6 +1618,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAddOnPaymentsRoute: AdminAddOnPaymentsRoute,
+  AdminAgentRequestsRoute: AdminAgentRequestsRoute,
   AdminBookingsRoute: AdminBookingsRoute,
   AdminClientsRoute: AdminClientsRoute,
   AdminHostingRoute: AdminHostingRoute,
