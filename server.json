@@ -3,9 +3,16 @@
   "name": "io.github.ownizo/guardemar",
   "title": "GUARDEMAR — Algarve property care & villa hosting",
   "description": "Western Algarve property care and villa holiday-letting: services, owner reports, guest support.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://guardemar.com/ai-assistants/",
   "icons": [
+    {
+      "src": "https://guardemar.com/images/mcp-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
     {
       "src": "https://guardemar.com/favicon.svg",
       "mimeType": "image/svg+xml",
