@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { Building2, ClipboardCheck, CreditCard, Home, LayoutDashboard, LogOut, Menu, Sparkles, UserRound, Users, X } from 'lucide-react'
+import { BedDouble, Building2, CalendarDays, ClipboardCheck, CreditCard, Home, LayoutDashboard, LogOut, Menu, Sparkles, UserRound, Users, X } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 
 import { getPrivateLoginPath, getRoleLabel, type PrivateArea } from '@/lib/portal/access'
@@ -19,6 +19,8 @@ const adminLinks = [
   { to: '/admin' as const, label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/clients' as const, label: 'Clients', icon: Users },
   { to: '/admin/properties' as const, label: 'Properties', icon: Building2 },
+  { to: '/admin/hosting' as const, label: 'Hosting', icon: BedDouble },
+  { to: '/admin/bookings' as const, label: 'Bookings', icon: CalendarDays },
   { to: '/admin/inspections' as const, label: 'Inspections', icon: ClipboardCheck },
   { to: '/admin/services' as const, label: 'Services', icon: Sparkles },
   { to: '/admin/add-on-payments' as const, label: 'Add-on Payments', icon: CreditCard },

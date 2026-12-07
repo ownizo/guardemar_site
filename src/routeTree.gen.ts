@@ -66,7 +66,9 @@ import { Route as AdminServicesRouteImport } from './routes/admin.services'
 import { Route as AdminPropertiesRouteImport } from './routes/admin.properties'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminInspectionsRouteImport } from './routes/admin.inspections'
+import { Route as AdminHostingRouteImport } from './routes/admin.hosting'
 import { Route as AdminClientsRouteImport } from './routes/admin.clients'
+import { Route as AdminBookingsRouteImport } from './routes/admin.bookings'
 import { Route as AdminAddOnPaymentsRouteImport } from './routes/admin.add-on-payments'
 import { Route as AboutHugoGoncalvesRouteImport } from './routes/about.hugo-goncalves'
 import { Route as LocalePlansRouteImport } from './routes/$locale.plans'
@@ -81,7 +83,9 @@ import { Route as AdminSubscriptionsIdRouteImport } from './routes/admin.subscri
 import { Route as AdminServicesIdRouteImport } from './routes/admin.services_.$id'
 import { Route as AdminPropertiesIdRouteImport } from './routes/admin.properties_.$id'
 import { Route as AdminInspectionsIdRouteImport } from './routes/admin.inspections_.$id'
+import { Route as AdminHostingIdRouteImport } from './routes/admin.hosting_.$id'
 import { Route as AdminClientsIdRouteImport } from './routes/admin.clients_.$id'
+import { Route as AdminBookingsIdRouteImport } from './routes/admin.bookings_.$id'
 import { Route as PortalServicesRequestsIdRouteImport } from './routes/portal.services_.requests.$id'
 
 const VacantPropertyInspectionsAlgarveRoute =
@@ -376,9 +380,19 @@ const AdminInspectionsRoute = AdminInspectionsRouteImport.update({
   path: '/inspections',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminHostingRoute = AdminHostingRouteImport.update({
+  id: '/hosting',
+  path: '/hosting',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminClientsRoute = AdminClientsRouteImport.update({
   id: '/clients',
   path: '/clients',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBookingsRoute = AdminBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminAddOnPaymentsRoute = AdminAddOnPaymentsRouteImport.update({
@@ -452,9 +466,19 @@ const AdminInspectionsIdRoute = AdminInspectionsIdRouteImport.update({
   path: '/inspections/$id',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminHostingIdRoute = AdminHostingIdRouteImport.update({
+  id: '/hosting_/$id',
+  path: '/hosting/$id',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminClientsIdRoute = AdminClientsIdRouteImport.update({
   id: '/clients_/$id',
   path: '/clients/$id',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBookingsIdRoute = AdminBookingsIdRouteImport.update({
+  id: '/bookings_/$id',
+  path: '/bookings/$id',
   getParentRoute: () => AdminRoute,
 } as any)
 const PortalServicesRequestsIdRoute =
@@ -502,7 +526,9 @@ export interface FileRoutesByFullPath {
   '/$locale/plans': typeof LocalePlansRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
   '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
+  '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/hosting': typeof AdminHostingRoute
   '/admin/inspections': typeof AdminInspectionsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/properties': typeof AdminPropertiesRoute
@@ -527,7 +553,9 @@ export interface FileRoutesByFullPath {
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/portal/': typeof PortalIndexRoute
+  '/admin/bookings/$id': typeof AdminBookingsIdRoute
   '/admin/clients/$id': typeof AdminClientsIdRoute
+  '/admin/hosting/$id': typeof AdminHostingIdRoute
   '/admin/inspections/$id': typeof AdminInspectionsIdRoute
   '/admin/properties/$id': typeof AdminPropertiesIdRoute
   '/admin/services/$id': typeof AdminServicesIdRoute
@@ -576,7 +604,9 @@ export interface FileRoutesByTo {
   '/$locale/plans': typeof LocalePlansRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
   '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
+  '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/hosting': typeof AdminHostingRoute
   '/admin/inspections': typeof AdminInspectionsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/properties': typeof AdminPropertiesRoute
@@ -601,7 +631,9 @@ export interface FileRoutesByTo {
   '/areas': typeof AreasIndexRoute
   '/blog': typeof BlogIndexRoute
   '/portal': typeof PortalIndexRoute
+  '/admin/bookings/$id': typeof AdminBookingsIdRoute
   '/admin/clients/$id': typeof AdminClientsIdRoute
+  '/admin/hosting/$id': typeof AdminHostingIdRoute
   '/admin/inspections/$id': typeof AdminInspectionsIdRoute
   '/admin/properties/$id': typeof AdminPropertiesIdRoute
   '/admin/services/$id': typeof AdminServicesIdRoute
@@ -653,7 +685,9 @@ export interface FileRoutesById {
   '/$locale/plans': typeof LocalePlansRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
   '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
+  '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/hosting': typeof AdminHostingRoute
   '/admin/inspections': typeof AdminInspectionsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/properties': typeof AdminPropertiesRoute
@@ -678,7 +712,9 @@ export interface FileRoutesById {
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/portal/': typeof PortalIndexRoute
+  '/admin/bookings_/$id': typeof AdminBookingsIdRoute
   '/admin/clients_/$id': typeof AdminClientsIdRoute
+  '/admin/hosting_/$id': typeof AdminHostingIdRoute
   '/admin/inspections_/$id': typeof AdminInspectionsIdRoute
   '/admin/properties_/$id': typeof AdminPropertiesIdRoute
   '/admin/services_/$id': typeof AdminServicesIdRoute
@@ -731,7 +767,9 @@ export interface FileRouteTypes {
     | '/$locale/plans'
     | '/about/hugo-goncalves'
     | '/admin/add-on-payments'
+    | '/admin/bookings'
     | '/admin/clients'
+    | '/admin/hosting'
     | '/admin/inspections'
     | '/admin/login'
     | '/admin/properties'
@@ -756,7 +794,9 @@ export interface FileRouteTypes {
     | '/areas/'
     | '/blog/'
     | '/portal/'
+    | '/admin/bookings/$id'
     | '/admin/clients/$id'
+    | '/admin/hosting/$id'
     | '/admin/inspections/$id'
     | '/admin/properties/$id'
     | '/admin/services/$id'
@@ -805,7 +845,9 @@ export interface FileRouteTypes {
     | '/$locale/plans'
     | '/about/hugo-goncalves'
     | '/admin/add-on-payments'
+    | '/admin/bookings'
     | '/admin/clients'
+    | '/admin/hosting'
     | '/admin/inspections'
     | '/admin/login'
     | '/admin/properties'
@@ -830,7 +872,9 @@ export interface FileRouteTypes {
     | '/areas'
     | '/blog'
     | '/portal'
+    | '/admin/bookings/$id'
     | '/admin/clients/$id'
+    | '/admin/hosting/$id'
     | '/admin/inspections/$id'
     | '/admin/properties/$id'
     | '/admin/services/$id'
@@ -881,7 +925,9 @@ export interface FileRouteTypes {
     | '/$locale/plans'
     | '/about/hugo-goncalves'
     | '/admin/add-on-payments'
+    | '/admin/bookings'
     | '/admin/clients'
+    | '/admin/hosting'
     | '/admin/inspections'
     | '/admin/login'
     | '/admin/properties'
@@ -906,7 +952,9 @@ export interface FileRouteTypes {
     | '/areas/'
     | '/blog/'
     | '/portal/'
+    | '/admin/bookings_/$id'
     | '/admin/clients_/$id'
+    | '/admin/hosting_/$id'
     | '/admin/inspections_/$id'
     | '/admin/properties_/$id'
     | '/admin/services_/$id'
@@ -1366,11 +1414,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminInspectionsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/hosting': {
+      id: '/admin/hosting'
+      path: '/hosting'
+      fullPath: '/admin/hosting'
+      preLoaderRoute: typeof AdminHostingRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/clients': {
       id: '/admin/clients'
       path: '/clients'
       fullPath: '/admin/clients'
       preLoaderRoute: typeof AdminClientsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/bookings': {
+      id: '/admin/bookings'
+      path: '/bookings'
+      fullPath: '/admin/bookings'
+      preLoaderRoute: typeof AdminBookingsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/add-on-payments': {
@@ -1471,11 +1533,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminInspectionsIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/hosting_/$id': {
+      id: '/admin/hosting_/$id'
+      path: '/hosting/$id'
+      fullPath: '/admin/hosting/$id'
+      preLoaderRoute: typeof AdminHostingIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/clients_/$id': {
       id: '/admin/clients_/$id'
       path: '/clients/$id'
       fullPath: '/admin/clients/$id'
       preLoaderRoute: typeof AdminClientsIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/bookings_/$id': {
+      id: '/admin/bookings_/$id'
+      path: '/bookings/$id'
+      fullPath: '/admin/bookings/$id'
+      preLoaderRoute: typeof AdminBookingsIdRouteImport
       parentRoute: typeof AdminRoute
     }
     '/portal/services_/requests/$id': {
@@ -1500,7 +1576,9 @@ const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
 
 interface AdminRouteChildren {
   AdminAddOnPaymentsRoute: typeof AdminAddOnPaymentsRoute
+  AdminBookingsRoute: typeof AdminBookingsRoute
   AdminClientsRoute: typeof AdminClientsRoute
+  AdminHostingRoute: typeof AdminHostingRoute
   AdminInspectionsRoute: typeof AdminInspectionsRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminPropertiesRoute: typeof AdminPropertiesRoute
@@ -1508,7 +1586,9 @@ interface AdminRouteChildren {
   AdminSubscriptionsRoute: typeof AdminSubscriptionsRoute
   AdminTeamRoute: typeof AdminTeamRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminBookingsIdRoute: typeof AdminBookingsIdRoute
   AdminClientsIdRoute: typeof AdminClientsIdRoute
+  AdminHostingIdRoute: typeof AdminHostingIdRoute
   AdminInspectionsIdRoute: typeof AdminInspectionsIdRoute
   AdminPropertiesIdRoute: typeof AdminPropertiesIdRoute
   AdminServicesIdRoute: typeof AdminServicesIdRoute
@@ -1518,7 +1598,9 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAddOnPaymentsRoute: AdminAddOnPaymentsRoute,
+  AdminBookingsRoute: AdminBookingsRoute,
   AdminClientsRoute: AdminClientsRoute,
+  AdminHostingRoute: AdminHostingRoute,
   AdminInspectionsRoute: AdminInspectionsRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminPropertiesRoute: AdminPropertiesRoute,
@@ -1526,7 +1608,9 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminSubscriptionsRoute: AdminSubscriptionsRoute,
   AdminTeamRoute: AdminTeamRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AdminBookingsIdRoute: AdminBookingsIdRoute,
   AdminClientsIdRoute: AdminClientsIdRoute,
+  AdminHostingIdRoute: AdminHostingIdRoute,
   AdminInspectionsIdRoute: AdminInspectionsIdRoute,
   AdminPropertiesIdRoute: AdminPropertiesIdRoute,
   AdminServicesIdRoute: AdminServicesIdRoute,
