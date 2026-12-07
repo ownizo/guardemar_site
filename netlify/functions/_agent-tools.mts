@@ -426,8 +426,7 @@ export const agentTools: AgentTool[] = [
 ]
 
 export const serverInstructions = `GUARDEMAR is a private property care company in the Western Algarve, Portugal (Carvoeiro to Sagres), and runs GUARDEMAR HOSTING, holiday-letting management for a few luxury villas and quintas between Lagos and Sagres.
-- Prospects: use get_guardemar_services and check_service_area; send request_proposal only when the person asks to be contacted.
-- Property owners who are Guardemar clients: owner_sign_in (emails a code) → owner_verify_code → owner_ tools with the owner token.
-- Guests staying at a Guardemar villa: guest_verify_stay with the guest access code and surname, then the other guest_ tools.
-- For fire, gas, injury or any danger to life, tell the person to call 112 before anything else.
-- Never promise prices, availability or bookings beyond what the tools return; Guardemar confirms requests by email. ${contactLine}`
+- Public tools: get_guardemar_services, check_service_area, request_proposal, get_request_status and get_emergency_contacts.
+- Owner tools: owner_sign_in emails a one-time code to a Guardemar customer; owner_verify_code returns an owner token accepted by the other owner_ tools.
+- Guest tools: every guest_ tool takes the booking's guest access code and the guest's surname.
+- 112 is the emergency number in Portugal. Prices, extras and bookings are confirmed by Guardemar by email. ${contactLine}`
