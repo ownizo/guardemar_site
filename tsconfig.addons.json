@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.check.json",
   "compilerOptions": { "types": ["node", "vite/client"] },
-  "include": ["netlify/functions/addon-*.mts", "netlify/functions/_addon-*.mts", "netlify/functions/stripe-webhook.mts", "netlify/functions/hosting-*.mts", "netlify/functions/_hosting-*.mts", "netlify/functions/mcp.mts", "netlify/functions/_agent-*.mts", "netlify/functions/oauth.mts", "netlify/functions/_oauth-*.mts"]
+  "include": ["netlify/functions/addon-*.mts", "netlify/functions/_addon-*.mts", "netlify/functions/stripe-webhook.mts", "netlify/functions/hosting-*.mts", "netlify/functions/_hosting-*.mts", "netlify/functions/mcp.mts", "netlify/functions/_agent-*.mts", "netlify/functions/oauth.mts", "netlify/functions/_oauth-*.mts", "netlify/functions/stay-api.mts"]
 }

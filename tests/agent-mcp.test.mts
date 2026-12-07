@@ -26,12 +26,22 @@ test('every tool has an object input schema, annotations and a unique name', () 
     assert.equal(typeof tool.annotations.readOnlyHint, 'boolean')
     assert.ok(tool.description.length > 40, tool.name)
   }
-  for (const name of ['get_guardemar_services', 'check_service_area', 'request_proposal', 'owner_list_properties', 'owner_get_visit_reports', 'guest_verify_stay', 'guest_report_problem']) assert.ok(tools.some((tool) => tool.name === name), name)
+  for (const name of ['get_guardemar_services', 'check_service_area', 'request_proposal', 'get_guest_stay_link', 'owner_list_properties', 'owner_get_visit_reports']) assert.ok(tools.some((tool) => tool.name === name), name)
+})
+
+test('listed endpoints never take booking codes; guest tools only on /mcp/guests', () => {
+  for (const endpoint of ['main', 'public', 'owners'] as const) {
+    for (const tool of toolList(endpoint)) {
+      assert.ok(!tool.name.startsWith('guest_'), `${endpoint}: ${tool.name}`)
+      assert.ok(!/access_code|last_name/.test(JSON.stringify(tool.inputSchema)), `${endpoint}: ${tool.name}`)
+    }
+  }
+  assert.ok(toolList('public').every((tool) => !tool.name.startsWith('owner_')))
 })
 
 test('guest tools always require the access code and surname', () => {
   for (const tool of agentTools.filter((item) => item.audience === 'guest')) {
-    const schema: any = toolList().find((item) => item.name === tool.name)!.inputSchema
+    const schema: any = toolList('guests').find((item) => item.name === tool.name)!.inputSchema
     assert.deepEqual(['access_code', 'last_name'].filter((key) => schema.required?.includes(key)), ['access_code', 'last_name'], tool.name)
   }
 })

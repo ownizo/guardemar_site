@@ -4,6 +4,9 @@
 //                                     the client to link the account when called.
 //   https://guardemar.com/mcp/owners  owner tools only; every request needs an OAuth
 //                                     access token (401 + WWW-Authenticate otherwise).
+//   https://guardemar.com/mcp/public  public tools only (directory listing without sign-in).
+//   https://guardemar.com/mcp/guests  guest tools (booking access code + surname); not listed
+//                                     in directories, given to guests by Guardemar.
 import type { Config } from '@netlify/functions'
 import { z } from 'zod'
 
@@ -12,10 +15,10 @@ import { MCP_RESOURCE, OWNER_SCOPE, OWNERS_RESOURCE, resourceMetadataUrl, verify
 import { serviceDatabase } from './_subscription-shared.mts'
 
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
-const SERVER_INFO = { name: 'guardemar', title: 'GUARDEMAR — Algarve property care & villa hosting', version: '1.1.0', websiteUrl: 'https://guardemar.com/' }
+const SERVER_INFO = { name: 'guardemar', title: 'GUARDEMAR — Algarve property care & villa hosting', version: '1.2.0', websiteUrl: 'https://guardemar.com/' }
 
 type JsonRpcRequest = { jsonrpc: '2.0'; id?: string | number | null; method: string; params?: Record<string, any> }
-export type Endpoint = 'main' | 'owners'
+export type Endpoint = 'main' | 'public' | 'owners' | 'guests'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -31,7 +34,13 @@ const result = (id: JsonRpcRequest['id'], value: unknown) => ({ jsonrpc: '2.0', 
 const failure = (id: JsonRpcRequest['id'], code: number, message: string) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } })
 
 const isOwnerTool = (tool: AgentTool) => tool.audience === 'owner'
-const toolsFor = (endpoint: Endpoint) => endpoint === 'owners' ? agentTools.filter(isOwnerTool) : agentTools
+const isGuestTool = (tool: AgentTool) => tool.audience === 'guest'
+export const toolsFor = (endpoint: Endpoint) => {
+  if (endpoint === 'owners') return agentTools.filter(isOwnerTool)
+  if (endpoint === 'guests') return agentTools.filter((tool) => isGuestTool(tool) || tool.name === 'get_emergency_contacts')
+  if (endpoint === 'public') return agentTools.filter((tool) => tool.audience === 'public')
+  return agentTools.filter((tool) => !isGuestTool(tool))
+}
 
 function challenge(endpoint: Endpoint, error = 'invalid_token', description = 'Sign in to Guardemar to continue') {
   const resource = endpoint === 'owners' ? OWNERS_RESOURCE : MCP_RESOURCE
@@ -98,7 +107,8 @@ export async function handleRpc(message: JsonRpcRequest, context: () => ToolCont
 }
 
 export default async (req: Request) => {
-  const endpoint: Endpoint = new URL(req.url).pathname.replace(/\/$/, '').endsWith('/owners') ? 'owners' : 'main'
+  const last = new URL(req.url).pathname.replace(/\/$/, '').split('/').pop()
+  const endpoint: Endpoint = last === 'owners' || last === 'public' || last === 'guests' ? last : 'main'
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
   if (req.method === 'GET') return new Response('This MCP server does not offer a server-sent event stream. Send JSON-RPC requests with POST.', { status: 405, headers: { Allow: 'POST, OPTIONS', ...cors } })
   if (req.method === 'DELETE') return new Response(null, { status: 204, headers: cors })
@@ -127,4 +137,4 @@ export default async (req: Request) => {
   return respond(reply)
 }
 
-export const config: Config = { path: ['/mcp', '/mcp/', '/mcp/owners', '/mcp/owners/'], rateLimit: { action: 'rate_limit', aggregateBy: ['ip'], windowLimit: 120, windowSize: 60 } }
+export const config: Config = { path: ['/mcp', '/mcp/', '/mcp/owners', '/mcp/owners/', '/mcp/public', '/mcp/public/', '/mcp/guests', '/mcp/guests/'], rateLimit: { action: 'rate_limit', aggregateBy: ['ip'], windowLimit: 120, windowSize: 60 } }

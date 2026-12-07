@@ -91,7 +91,7 @@ async function requireOwnerProperty(database: Database, clientIds: string[], pro
 const GUEST_ACCESS_DAYS_BEFORE = 14
 const GUEST_ACCESS_DAYS_AFTER = 2
 
-async function requireGuest(database: Database, accessCode: string, lastName: string) {
+export async function requireGuest(database: Database, accessCode: string, lastName: string) {
   const code = accessCode.toUpperCase().replace(/[^A-Z0-9]/g, '')
   const notFound = new AgentError('No active Guardemar stay matches this access code and surname. Check both details, or contact Guardemar directly.')
   if (code.length !== 8) throw notFound
@@ -109,7 +109,7 @@ async function requireGuest(database: Database, accessCode: string, lastName: st
   return { booking, listing, property, today }
 }
 
-async function guideFor(database: Database, listingId: string) {
+export async function guideFor(database: Database, listingId: string) {
   return must(await database.from('hosting_guest_guides').select('*').eq('listing_id', listingId).maybeSingle(), 'guest guide') as Record<string, any> | null
 }
 
@@ -178,6 +178,15 @@ export const agentTools: AgentTool[] = [
       if (!request || (request.contact_email ?? '').toLowerCase() !== address.toLowerCase()) throw new AgentError('No request matches this reference and email.')
       const labels: Record<string, string> = { new: 'received, not yet reviewed', acknowledged: 'reviewed by Guardemar', in_progress: 'being handled', closed: 'closed' }
       return { text: `Request ${request.reference} is ${labels[request.status]}.`, data: { reference: request.reference, status: request.status, kind: request.kind, category: request.category, createdAt: request.created_at, updatedAt: request.updated_at } }
+    },
+  },
+  {
+    name: 'get_guest_stay_link', title: 'Guest stay page', audience: 'public', readOnly: true,
+    description: 'For guests staying at, or about to stay at, a villa managed by GUARDEMAR HOSTING. Returns the link to the Guardemar guest stay page, where the guest signs in with the details Guardemar sent them and sees check-in details, the house guide and local recommendations, and can report a problem, request extras or message Guardemar. No booking details are taken or returned by this tool.',
+    input: z.object({}),
+    async handler() {
+      const data = { url: 'https://guardemar.com/stay/', contact: { email: business.email, phone: business.phone }, emergency: '112' }
+      return { text: `Guests can open their stay page at ${data.url} and sign in there with the details Guardemar sent them. For anything urgent, Guardemar is on ${business.phone}; in an emergency, call 112.`, data }
     },
   },
   {
@@ -390,5 +399,5 @@ export const agentTools: AgentTool[] = [
 export const serverInstructions = `GUARDEMAR is a private property care company in the Western Algarve, Portugal (Carvoeiro to Sagres), and runs GUARDEMAR HOSTING, holiday-letting management for a few luxury villas and quintas between Lagos and Sagres.
 - Public tools: get_guardemar_services, check_service_area, request_proposal, get_request_status and get_emergency_contacts.
 - Owner tools (owner_*) require the Guardemar customer to be signed in through OAuth with their Guardemar client portal account. They are also available on https://guardemar.com/mcp/owners, which asks for sign-in when connecting.
-- Guest tools: every guest_ tool takes the booking's guest access code and the guest's surname.
+- Guests of Guardemar villas: get_guest_stay_link returns the link to the guest stay page on guardemar.com.
 - 112 is the emergency number in Portugal. Prices, extras and bookings are confirmed by Guardemar by email. ${contactLine}`

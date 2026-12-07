@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VacantPropertyInspectionsAlgarveRouteImport } from './routes/vacant-property-inspections-algarve'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StormPropertyChecksAlgarveRouteImport } from './routes/storm-property-checks-algarve'
+import { Route as StayRouteImport } from './routes/stay'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SecondHomeCareAlgarveRouteImport } from './routes/second-home-care-algarve'
@@ -108,6 +109,11 @@ const StormPropertyChecksAlgarveRoute =
     path: '/storm-property-checks-algarve',
     getParentRoute: () => rootRouteImport,
   } as any)
+const StayRoute = StayRouteImport.update({
+  id: '/stay',
+  path: '/stay',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -538,6 +544,7 @@ export interface FileRoutesByFullPath {
   '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stay': typeof StayRoute
   '/storm-property-checks-algarve': typeof StormPropertyChecksAlgarveRoute
   '/terms': typeof TermsRoute
   '/vacant-property-inspections-algarve': typeof VacantPropertyInspectionsAlgarveRoute
@@ -619,6 +626,7 @@ export interface FileRoutesByTo {
   '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stay': typeof StayRoute
   '/storm-property-checks-algarve': typeof StormPropertyChecksAlgarveRoute
   '/terms': typeof TermsRoute
   '/vacant-property-inspections-algarve': typeof VacantPropertyInspectionsAlgarveRoute
@@ -703,6 +711,7 @@ export interface FileRoutesById {
   '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stay': typeof StayRoute
   '/storm-property-checks-algarve': typeof StormPropertyChecksAlgarveRoute
   '/terms': typeof TermsRoute
   '/vacant-property-inspections-algarve': typeof VacantPropertyInspectionsAlgarveRoute
@@ -788,6 +797,7 @@ export interface FileRouteTypes {
     | '/second-home-care-algarve'
     | '/services'
     | '/sitemap.xml'
+    | '/stay'
     | '/storm-property-checks-algarve'
     | '/terms'
     | '/vacant-property-inspections-algarve'
@@ -869,6 +879,7 @@ export interface FileRouteTypes {
     | '/second-home-care-algarve'
     | '/services'
     | '/sitemap.xml'
+    | '/stay'
     | '/storm-property-checks-algarve'
     | '/terms'
     | '/vacant-property-inspections-algarve'
@@ -952,6 +963,7 @@ export interface FileRouteTypes {
     | '/second-home-care-algarve'
     | '/services'
     | '/sitemap.xml'
+    | '/stay'
     | '/storm-property-checks-algarve'
     | '/terms'
     | '/vacant-property-inspections-algarve'
@@ -1036,6 +1048,7 @@ export interface RootRouteChildren {
   SecondHomeCareAlgarveRoute: typeof SecondHomeCareAlgarveRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StayRoute: typeof StayRoute
   StormPropertyChecksAlgarveRoute: typeof StormPropertyChecksAlgarveRoute
   TermsRoute: typeof TermsRoute
   VacantPropertyInspectionsAlgarveRoute: typeof VacantPropertyInspectionsAlgarveRoute
@@ -1072,6 +1085,13 @@ declare module '@tanstack/react-router' {
       path: '/storm-property-checks-algarve'
       fullPath: '/storm-property-checks-algarve'
       preLoaderRoute: typeof StormPropertyChecksAlgarveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stay': {
+      id: '/stay'
+      path: '/stay'
+      fullPath: '/stay'
+      preLoaderRoute: typeof StayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1763,6 +1783,7 @@ const rootRouteChildren: RootRouteChildren = {
   SecondHomeCareAlgarveRoute: SecondHomeCareAlgarveRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StayRoute: StayRoute,
   StormPropertyChecksAlgarveRoute: StormPropertyChecksAlgarveRoute,
   TermsRoute: TermsRoute,
   VacantPropertyInspectionsAlgarveRoute: VacantPropertyInspectionsAlgarveRoute,
