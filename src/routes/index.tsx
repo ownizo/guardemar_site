@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ArrowRight, Check, ClipboardCheck, CloudRain, EyeOff, KeyRound, ShieldCheck, UserRound } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, House, KeyRound } from 'lucide-react'
 
 import { AssessmentCta, ButtonLink, PageIntro, PropertyFocusSection, ReportPreview, SectionHeading, TrustSection } from '@/components/site'
 import { PlanCards, PrivateEstateCard } from '@/components/plan-cards'
-import { business, documentedVisitDefinition, trustPoints, vatNote } from '@/config/site'
+import { business, documentedVisitDefinition, vatNote } from '@/config/site'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/')({
-  head: () => pageHead({ title: 'Private Estate Care, Western Algarve | Guardemar', description: 'Discreet, documented care for villas and estates from Carvoeiro to Sagres while you are away: fixed visit schedules, coded key holding and one accountable person.', path: '/' }),
+  head: () => pageHead({ title: 'Property & Holiday Let Management Algarve | Guardemar', description: 'Home Watch, property management, full Alojamento Local management, booking-only management and on-demand concierge services in the Western Algarve.', path: '/' }),
   component: HomePage,
 })
 
@@ -16,14 +16,14 @@ function HomePage() {
     <>
       <section className="hero shell">
         <div className="hero-copy reveal">
-          <p className="eyebrow">Private estate care · Western Algarve</p>
-          <h1>Private care for exceptional homes.</h1>
-          <p className="hero-lede">Discreet, documented oversight of your villa or estate while you are away, from Carvoeiro to Sagres. One accountable person who knows the house, a dated photo report after every visit, and careful coordination of the staff and contractors you already trust.</p>
+          <p className="eyebrow">Property care & hosting · Western Algarve</p>
+          <h1>Property care and holiday letting in the Western Algarve.</h1>
+          <p className="hero-lede">We look after private homes, manage holiday lets, run online bookings for owners with their own local team and arrange extras for guests.</p>
           <div className="button-row">
-            <ButtonLink to="/contact/" event="assessment_form_start">Request a private assessment</ButtonLink>
+            <ButtonLink to="/contact/" event="assessment_form_start">Discuss your property</ButtonLink>
             <ButtonLink href={business.whatsapp} variant="text" event="whatsapp_click">Message Guardemar <ArrowRight size={16} /></ButtonLink>
           </div>
-          <p className="territory-line">Western Algarve — from Carvoeiro to Sagres. A limited number of properties.</p>
+          <p className="territory-line">Property care from Carvoeiro to Sagres · Full-service hosting from Lagos to Sagres</p>
         </div>
         <div className="hero-visual">
           <picture>
@@ -51,37 +51,59 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Core services">
-        <div className="shell trust-grid">
-          {trustPoints.map((point) => <span key={point}><Check size={15} />{point}</span>)}
-        </div>
-      </section>
-
-      <section className="section shell split-section">
-        <SectionHeading eyebrow="The reason we exist" title="Your home doesn’t stop needing attention when you leave Portugal." />
-        <div className="editorial-copy">
-          <p className="large-copy">A leaking pipe, failed irrigation system or patch of damp can go unnoticed for weeks in an empty property.</p>
-          <p>Guardemar visits your home on a fixed schedule, inspects its condition and tells you exactly how things are. A small issue found today avoids a significant repair, and a disputed insurance claim, later.</p>
-          <div className="plain-list"><span>No assumptions.</span><span>No informal arrangements.</span><span>No wondering from another country.</span></div>
-        </div>
-      </section>
-
-      <section className="section section-blue">
+      <section className="section warm-section" aria-labelledby="property-services">
         <div className="shell">
-          <PageIntro eyebrow="What Guardemar does" title="One person responsible for the house. A record after every visit." text="We inspect the property, tell you what has changed, and coordinate the right local professional when you approve the next step." light />
-          <div className="feature-grid">
-            <article><ClipboardCheck /><h3>Structured inspections</h3><p>A consistent, property-specific checklist rather than an informal look around.</p></article>
-            <article><ShieldCheck /><h3>Early intervention</h3><p>Issues are prioritised and reported, giving owners the information needed to act.</p></article>
-            <article><KeyRound /><h3>Local coordination</h3><p>Controlled access and coordination with trusted, qualified contractors where required.</p></article>
-            <article><CloudRain /><h3>Weather response</h3><p>Post-weather visual checks according to plan, local conditions and availability.</p></article>
+          <h2 className="list-title" id="property-services">Care for your home and management for your holiday let</h2>
+          <div className="checklist-grid">
+            <article>
+              <ClipboardCheck aria-hidden="true" />
+              <h3>Home Watch</h3>
+              <p>Scheduled visual inspections while you are away. After every visit, you receive a dated photo report with what we checked, what we found and any next steps.</p>
+              <ButtonLink to="/home-watch-algarve/" variant="text">Explore Home Watch <ArrowRight size={16} /></ButtonLink>
+            </article>
+            <article>
+              <House aria-hidden="true" />
+              <h3>Property Management</h3>
+              <p>Day-to-day oversight for your private home. We hold keys securely, coordinate approved maintenance, arrange contractor access and prepare the property for your return.</p>
+              <ButtonLink to="/property-management-algarve/" variant="text">Explore property management <ArrowRight size={16} /></ButtonLink>
+            </article>
+            <article>
+              <KeyRound aria-hidden="true" />
+              <h3>Alojamento Local Management</h3>
+              <p>GUARDEMAR HOSTING manages holiday letting for selected villas and quintas between Lagos and Sagres. We handle bookings, guest communication, in-person check-in and check-out, and coordinate cleaning between stays.</p>
+              <ButtonLink to="/hosting/" variant="text">Explore full-service hosting <ArrowRight size={16} /></ButtonLink>
+            </article>
           </div>
-          <ButtonLink to="/property-management-algarve/" variant="light">See how management works <ArrowRight size={16} /></ButtonLink>
+        </div>
+      </section>
+
+      <section className="section shell split-section" id="booking-management">
+        <SectionHeading eyebrow="For owners with an on-site team" title="AL Booking Management Only" />
+        <div className="editorial-copy">
+          <p>We manage online reservations through a channel manager connected to major online travel agencies (OTAs) such as Airbnb, Booking.com and Vrbo. We keep availability in sync and manage reservations, amendments and cancellations across the connected channels.</p>
+          <p>Your local team handles guest arrivals, housekeeping and on-site support. Guardemar charges a percentage of each booking, negotiated case by case based on the property’s estimated annual booking revenue.</p>
+          <ButtonLink to="/contact/" variant="outline" event="assessment_form_start">Enquire about booking management <ArrowRight size={16} /></ButtonLink>
+        </div>
+      </section>
+
+      <section className="section warm-section" id="micro-services">
+        <div className="shell">
+          <PageIntro eyebrow="On-demand concierge" title="Micro-Services" text="Arrange extras before arrival or during your stay. Guardemar coordinates each request with local providers, subject to availability." />
+          <ul className="service-list">
+            <li><strong>Bike hire.</strong> Tell us the riders’ heights, preferred bike types and delivery location.</li>
+            <li><strong>Boat trips.</strong> Share your group size and preferred dates. We confirm weather, rescheduling and cancellation terms with the operator.</li>
+            <li><strong>Private chef.</strong> Share the occasion, guest count and dietary requirements so the chef can confirm a suitable menu.</li>
+            <li><strong>Babysitting.</strong> Share the children’s ages and the hours you need. We check availability and confirm the provider’s experience and references.</li>
+            <li><strong>Pre-arrival groceries.</strong> Send your shopping list, budget and substitution preferences so we can arrange delivery before you arrive.</li>
+          </ul>
+          <p className="section-text">Send your dates, location and preferences. We confirm the provider’s availability, the total price, what is included and any cancellation terms before you approve the booking. Request in advance for the widest choice.</p>
+          <ButtonLink href={business.whatsapp} variant="outline" event="whatsapp_click">Request a Micro-Service <ArrowRight size={16} /></ButtonLink>
         </div>
       </section>
 
       <section className="section shell report-section">
         <div>
-          <SectionHeading eyebrow="Digital reporting" title="No vague updates. A documented inspection after every visit." />
+          <SectionHeading eyebrow="Digital reporting" title="What your Home Watch report includes" />
           <p className="section-text">Owners receive a clear digital record with the visit date, checklist status, observations, photographs, issues detected and recommended next steps.</p>
           <ButtonLink to="/home-watch-algarve/" variant="outline">See what an inspection includes</ButtonLink>
         </div>
@@ -90,31 +112,11 @@ function HomePage() {
 
       <section className="section warm-section">
         <div className="shell">
-          <PageIntro eyebrow="Care plans" title="A fixed visit schedule, documented every time." text="Each plan sets how often we visit: once a month, twice a month or at least once a week. Repairs are carried out by your trades, and only after you have approved the quote." />
+          <PageIntro eyebrow="Care plans" title="Home Watch plans and private estate care" text="Each plan sets how often we visit: once a month, twice a month or at least once a week. Repairs are carried out by your trades, and only after you have approved the quote." />
           <PlanCards linkTo="/plans/" buttonLabel="View plan details" />
           <PrivateEstateCard />
           <p className="pricing-note">{documentedVisitDefinition} {vatNote} The plan is confirmed after an initial assessment of the house.</p>
         </div>
-      </section>
-
-      <section className="section section-blue">
-        <div className="shell">
-          <PageIntro eyebrow="Discretion by design" title="Your home and your name stay private." text="Owners of significant homes value quiet competence over visibility. Guardemar is built around that." light />
-          <div className="feature-grid">
-          <article><EyeOff /><h3>No visible branding</h3><p>No signage, no branded vehicles at the gate and no mention of your home or your name in our marketing.</p></article>
-          <article><KeyRound /><h3>Coded keys</h3><p>Keys are coded, never labelled with an address, and every use is recorded.</p></article>
-          <article><UserRound /><h3>One accountable person</h3><p>The same person knows the house, its systems and the people who work there.</p></article>
-            <article><ShieldCheck /><h3>A limited client list</h3><p>We take on a limited number of properties, so every house receives full attention.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section className="section shell process-preview">
-        <SectionHeading eyebrow="A clear process" title="From first meeting to every visit report." />
-        <ol className="steps">
-          {['Property assessment', 'Property profile', 'Secure key handover', 'Scheduled inspections', 'Report & action'].map((step, index) => <li key={step}><span>0{index + 1}</span><strong>{step}</strong></li>)}
-        </ol>
-        <ButtonLink to="/how-it-works/" variant="text">See how it works <ArrowRight size={16} /></ButtonLink>
       </section>
 
       <section className="section warm-section">
