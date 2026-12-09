@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, ClipboardCheck, House, KeyRound } from 'lucide-react'
 
-import { AssessmentCta, ButtonLink, PageIntro, PropertyFocusSection, ReportPreview, SectionHeading, TrustSection } from '@/components/site'
+import { AssessmentCta, ButtonLink, PageIntro, ReportPreview, SectionHeading, TrustSection } from '@/components/site'
 import { PlanCards, PrivateEstateCard } from '@/components/plan-cards'
 import { business, documentedVisitDefinition, vatNote } from '@/config/site'
 import { pageHead } from '@/lib/seo'
@@ -12,6 +12,9 @@ export const Route = createFileRoute('/')({
 })
 
 function HomePage() {
+  const microServicesWhatsApp = new URL(business.whatsapp)
+  microServicesWhatsApp.searchParams.set('text', 'Hello Guardemar, I would like to enquire about a Micro-Service.')
+
   return (
     <>
       <section className="hero shell">
@@ -97,7 +100,7 @@ function HomePage() {
             <li><strong>Pre-arrival groceries.</strong> Send your shopping list, budget and substitution preferences so we can arrange delivery before you arrive.</li>
           </ul>
           <p className="section-text">Send your dates, location and preferences. We confirm the provider’s availability, the total price, what is included and any cancellation terms before you approve the booking. Request in advance for the widest choice.</p>
-          <ButtonLink href={business.whatsapp} variant="outline" event="whatsapp_click">Request a Micro-Service <ArrowRight size={16} /></ButtonLink>
+          <ButtonLink href={microServicesWhatsApp.toString()} variant="outline" event="whatsapp_click">Request a Micro-Service <ArrowRight size={16} /></ButtonLink>
         </div>
       </section>
 
@@ -133,7 +136,6 @@ function HomePage() {
       </section>
 
       <TrustSection />
-      <PropertyFocusSection />
       <AssessmentCta />
     </>
   )
