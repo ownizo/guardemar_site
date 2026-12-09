@@ -75,7 +75,27 @@ test('invalid tool arguments are reported as tool errors, not protocol errors', 
 test('public tools answer without touching the database', async () => {
   const services: any = await handleRpc({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'get_guardemar_services', arguments: {} } }, noDatabase)
   assert.equal(services.result.isError, false)
-  assert.equal(services.result.structuredContent.propertyCarePlans.length, 3)
+  const catalog = services.result.structuredContent
+  assert.equal(catalog.propertyCarePlans.length, 3)
+  assert.deepEqual(catalog.services.map((service: { id: string }) => service.id), [
+    'home_watch', 'property_management', 'hosting', 'booking_management', 'micro_services',
+  ])
+  const booking = catalog.services.find((service: { id: string }) => service.id === 'booking_management')
+  assert.match(booking.pricing, /percentage of each booking.*estimated annual booking revenue/)
+  const micro = catalog.services.find((service: { id: string }) => service.id === 'micro_services')
+  const guestExtra = agentTools.find((tool) => tool.name === 'guest_request_extra')!
+  for (const { id } of micro.options) {
+    assert.equal(guestExtra.input.safeParse({
+      access_code: 'TESTCODE', last_name: 'Example', extra: id, details: 'Test request',
+    }).success, true, id)
+  }
+  const proposal = agentTools.find((tool) => tool.name === 'request_proposal')!
+  for (const service of ['booking_management', 'micro_services']) {
+    assert.equal(proposal.input.safeParse({
+      service, name: 'Example Owner', email: 'owner@example.com',
+      property_locality: 'Lagos', message: 'Test proposal request',
+    }).success, true, service)
+  }
   const area: any = await handleRpc({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'check_service_area', arguments: { locality: 'Praia da Luz' } } }, noDatabase)
   assert.deepEqual({ propertyCare: area.result.structuredContent.propertyCare, hosting: area.result.structuredContent.hosting }, { propertyCare: true, hosting: true })
 })

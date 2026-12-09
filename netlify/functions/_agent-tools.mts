@@ -56,6 +56,15 @@ async function recordRequest(database: Database, row: Record<string, unknown>) {
 const contactLine = `Guardemar: ${business.email} · ${business.phone}`
 const email = z.string().trim().email().max(254)
 
+const bookingManagementCommission = 'A percentage of each booking, negotiated case by case based on estimated annual booking revenue.'
+const microServices = [
+  { id: 'bike_hire', name: 'Bike hire' },
+  { id: 'boat_trip', name: 'Boat trips' },
+  { id: 'private_chef', name: 'Private chef' },
+  { id: 'babysitting', name: 'Babysitting' },
+  { id: 'grocery_delivery', name: 'Pre-arrival groceries' },
+] as const
+
 // ---------------------------------------------------------------------------
 // Service area
 // ---------------------------------------------------------------------------
@@ -125,18 +134,37 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Public ------------------------------
   {
     name: 'get_guardemar_services', title: 'Guardemar services and prices', audience: 'public', readOnly: true,
-    description: 'Describes GUARDEMAR, a private property care company in the Western Algarve (Carvoeiro to Sagres, Portugal): the CARE, CARE+ and COMPLETE property care plans with prices including VAT, GUARDEMAR PRIVATE ESTATE (by proposal), GUARDEMAR HOSTING holiday-letting management for luxury villas and quintas between Lagos and Sagres (by proposal), and optional services. ',
+    description: 'Lists Guardemar’s five services in the Western Algarve, including booking-only commission and on-demand concierge options, plus care plans with VAT-inclusive prices, private estate care and optional services.',
     input: z.object({}),
     async handler() {
       const data = {
         company: { name: 'GUARDEMAR', territory: business.territory, contact: { email: business.email, phone: business.phone }, website: 'https://guardemar.com/' },
+        services: [
+          { id: 'home_watch', name: 'Home Watch', description: 'Scheduled visual inspections and a dated photo report after each visit.', url: 'https://guardemar.com/home-watch-algarve/' },
+          { id: 'property_management', name: 'Property Management', description: 'Secure key holding, oversight of private homes, coordination of approved maintenance and preparation for the owner’s return.', url: 'https://guardemar.com/property-management-algarve/' },
+          { id: 'hosting', name: 'Alojamento Local Management', description: hosting.description, url: `https://guardemar.com${hosting.path}` },
+          {
+            id: 'booking_management',
+            name: 'AL Booking Management Only',
+            description: 'Management of online reservations, amendments and cancellations through a channel manager that synchronises availability across major OTAs such as Airbnb, Booking.com and Vrbo. The owner’s local team handles guest arrivals, housekeeping and on-site support.',
+            pricing: bookingManagementCommission,
+            url: 'https://guardemar.com/#booking-management',
+          },
+          {
+            id: 'micro_services',
+            name: 'Micro-Services',
+            description: 'On-demand concierge before arrival or during a stay. Guardemar checks availability with local providers and confirms the total price, inclusions and cancellation terms before the guest approves the booking.',
+            options: microServices,
+            url: 'https://guardemar.com/#micro-services',
+          },
+        ],
         propertyCarePlans: plans.map((plan) => ({ name: plan.name, visits: plan.visits, monthlyPriceInclVat: plan.grossPrice, annualPriceInclVat: plan.grossAnnualPrice, description: plan.description, includes: plan.items })),
         planTerms: { contract: '12-month renewable agreement', terms: `${subscriptionTerms.title}, version ${subscriptionTerms.version}`, annualPrepaymentDiscount: '10% when paid annually in advance', documentedVisit: documentedVisitDefinition, currency: 'EUR, prices include VAT at 23%' },
         privateEstate: { name: privateEstate.name, pricing: privateEstate.pricing, description: privateEstate.description, includes: privateEstate.highlights },
         hosting: { name: hosting.name, territory: hosting.territory, pricing: hosting.pricing, capacity: hosting.capacity, acceptance: hosting.acceptance, description: hosting.description, criteria: hosting.criteria, includes: hosting.highlights, notIncluded: hosting.notIncluded },
         optionalServices: addonServiceCatalogue.filter((service: any) => !service.adminOnly).map((service: any) => ({ id: service.id, name: service.name, fee: service.fee, description: service.description })),
       }
-      return { text: `GUARDEMAR offers property care plans from ${plans[0].grossPrice} € per month including VAT, private estate care by proposal and GUARDEMAR HOSTING by proposal. Full details are in the structured data.`, data }
+      return { text: `GUARDEMAR offers Home Watch, Property Management, Alojamento Local Management, AL Booking Management Only and on-demand Micro-Services. Care plans start at ${plans[0].grossPrice} € per month including VAT.`, data }
     },
   },
   {
@@ -151,16 +179,16 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'request_proposal', openWorld: true, title: 'Request a proposal', audience: 'public', readOnly: false,
-    description: 'Sends a proposal or assessment request to Guardemar on behalf of a property owner (property care plan, private estate, holiday-letting management via GUARDEMAR HOSTING, or an optional service). Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
+    description: 'Sends a proposal or assessment request to Guardemar on behalf of a property owner (property care plan, private estate, full holiday-letting management via GUARDEMAR HOSTING, AL booking-only management, Micro-Services, or another optional service). Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
     input: z.object({
-      service: z.enum(['property_care', 'private_estate', 'hosting', 'optional_service', 'other']),
+      service: z.enum(['property_care', 'private_estate', 'hosting', 'booking_management', 'micro_services', 'optional_service', 'other']),
       name: z.string().trim().min(2).max(200),
       email,
       phone: z.string().trim().max(50).optional(),
       property_locality: z.string().trim().min(2).max(120),
       property_type: z.enum(['villa', 'quinta', 'apartment', 'townhouse', 'other']).optional(),
       bedrooms: z.number().int().min(0).max(50).optional(),
-      message: z.string().trim().min(5).max(4000).describe('What the owner needs, in their words.'),
+      message: z.string().trim().min(5).max(4000).describe('What the owner needs. For booking-only management, include estimated annual booking revenue if known. For Micro-Services, include the requested service, dates and preferences.'),
       preferred_language: z.string().trim().max(40).optional(),
     }),
     async handler(args, { database }) {
@@ -374,8 +402,8 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'guest_request_extra', openWorld: true, title: 'Request an extra', audience: 'guest', readOnly: false,
-    description: 'Asks Guardemar for an extra during the stay: late check-out, early check-in, extra cleaning, private chef, airport transfer, grocery delivery before arrival, or something else. Requests are subject to availability; Guardemar confirms and quotes any cost before anything is arranged.',
-    input: z.object({ ...guestIdentity, extra: z.enum(['late_checkout', 'early_checkin', 'extra_cleaning', 'private_chef', 'airport_transfer', 'grocery_delivery', 'other']), details: z.string().trim().min(3).max(4000), preferred_time: z.string().trim().max(200).optional() }),
+    description: 'Requests a guest extra before arrival or during the stay, including bike hire, boat trips, private chef, babysitting and pre-arrival groceries. Guardemar checks availability and confirms the price and terms before the guest approves.',
+    input: z.object({ ...guestIdentity, extra: z.enum(['late_checkout', 'early_checkin', 'extra_cleaning', 'airport_transfer', ...microServices.map(({ id }) => id), 'other']), details: z.string().trim().min(3).max(4000), preferred_time: z.string().trim().max(200).optional() }),
     async handler(args, { database }) {
       const { booking, listing } = await requireGuest(database, args.access_code, args.last_name)
       const request = await recordRequest(database, { origin: 'guest', kind: 'extra', category: args.extra, booking_id: booking.id, listing_id: listing.id, contact_name: [booking.guest_first_name, booking.guest_last_name].filter(Boolean).join(' '), contact_email: booking.guest_email, contact_phone: booking.guest_phone, details: args.details, payload: { preferredTime: args.preferred_time ?? null } })
@@ -397,7 +425,7 @@ export const agentTools: AgentTool[] = [
 ]
 
 export const serverInstructions = `GUARDEMAR is a private property care company in the Western Algarve, Portugal (Carvoeiro to Sagres), and runs GUARDEMAR HOSTING, holiday-letting management for a few luxury villas and quintas between Lagos and Sagres.
-- Public tools: get_guardemar_services, check_service_area, request_proposal, get_request_status and get_emergency_contacts.
+- Use get_guardemar_services for the five services, including AL Booking Management Only and Micro-Services. Use request_proposal for property owner enquiries. Use check_service_area for published care and full hosting areas.
 - Owner tools (owner_*) require the Guardemar customer to be signed in through OAuth with their Guardemar client portal account. They are also available on https://guardemar.com/mcp/owners, which asks for sign-in when connecting.
 - Guests of Guardemar villas: get_guest_stay_link returns the link to the guest stay page on guardemar.com.
 - 112 is the emergency number in Portugal. Prices, extras and bookings are confirmed by Guardemar by email. ${contactLine}`
