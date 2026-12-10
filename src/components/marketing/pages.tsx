@@ -3,8 +3,8 @@ import { ArrowRight, ClipboardCheck, House } from 'lucide-react'
 import { PlanCards } from '@/components/plan-cards'
 import { AssessmentForm } from '@/components/assessment-form'
 import { OptionalServicesCatalogue } from '@/components/optional-services'
-import { AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero, TrustSection } from '@/components/site'
-import { areas, business, faqs, legalEntity, operationalContact } from '@/config/site'
+import { AnalyticsLink, AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero, TrustSection } from '@/components/site'
+import { areas, business, faqs, legalEntity, operationalContact, whatsappHref } from '@/config/site'
 import { areaBody } from '@/i18n/area-bodies'
 import { articleFor, catalogue, fillArea, pagePaths, type PageKey } from '@/i18n/index'
 import { localePath, type Locale } from '@/lib/i18n'
@@ -23,7 +23,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           <p className="hero-lede">{home.lede}</p>
           <div className="button-row">
             <ButtonLink to={localePath(locale, '/contact/')} event="assessment_form_start">{home.primaryCta}</ButtonLink>
-            <ButtonLink href={business.whatsapp} variant="text" event="whatsapp_click">{home.secondaryCta} <ArrowRight size={16} /></ButtonLink>
+            <ButtonLink href={whatsappHref(copy.chrome.whatsappMessage)} variant="text" event="whatsapp_click" parameters={{ page_language: locale }}>{home.secondaryCta} <ArrowRight size={16} /></ButtonLink>
           </div>
           <p className="territory-line">{home.territory}</p>
         </div>
@@ -181,7 +181,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
               <p>{copy.chrome.brandLine}<br />{business.territory}</p>
               <a href={business.phoneHref}>{business.phone}</a>
               <a href={business.emailHref}>{business.email}</a>
-              <a href={business.whatsapp}>WhatsApp</a>
+              <AnalyticsLink href={whatsappHref(copy.chrome.whatsappMessage)} event="whatsapp_click" parameters={{ page_language: locale }}>{`WhatsApp ${business.phone}`}</AnalyticsLink>
               <address>{operationalContact.address.addressLines.map((line) => <span key={line}>{line}</span>)}</address>
             </div>
             <div className="contact-legal-card">
@@ -194,7 +194,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
       {page === 'thanks' && (
         <div className="shell button-row">
           <ButtonLink to={localePath(locale, '/contact/property-assessment/')}>{copy.form.submit}</ButtonLink>
-          <ButtonLink href={business.whatsapp} variant="outline">WhatsApp</ButtonLink>
+          <ButtonLink href={whatsappHref(copy.chrome.whatsappMessage)} variant="outline" parameters={{ page_language: locale }}>{`WhatsApp ${business.phone}`}</ButtonLink>
         </div>
       )}
       {page === 'hugo' && <section className="section shell"><img className="author-photo large" src="/hugo-goncalves.webp" alt="Hugo Gonçalves" width="792" height="1056" /></section>}

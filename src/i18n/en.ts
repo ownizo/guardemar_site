@@ -28,6 +28,8 @@ export const en: Catalogue = {
     cookieSettings: 'Cookie settings',
     brandLine: 'Property care and Alojamento Local',
     footerTagline: 'Villas, properly looked after.',
+    whatsappLabel: 'Message Guardemar on WhatsApp',
+    whatsappMessage: "Hello Guardemar, I'd like to know more about managing my villa.",
   },
   home: {
     metaTitle: 'Villa Care and Holiday Letting | Guardemar',

@@ -28,6 +28,8 @@ export const de: Catalogue = {
     cookieSettings: 'Cookie-Einstellungen',
     brandLine: 'Villenunterhalt und Alojamento Local',
     footerTagline: 'Villen, ordentlich geführt.',
+    whatsappLabel: 'Guardemar auf WhatsApp schreiben',
+    whatsappMessage: 'Hallo Guardemar, ich möchte mehr über die Betreuung meiner Villa erfahren.',
   },
   home: {
     metaTitle: 'Villenunterhalt und Vermietung | Guardemar',

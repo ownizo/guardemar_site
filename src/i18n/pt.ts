@@ -28,6 +28,8 @@ export const pt: Catalogue = {
     cookieSettings: 'Definições de cookies',
     brandLine: 'Manutenção de vivendas e Alojamento Local',
     footerTagline: 'Vivendas, tratadas como deve ser.',
+    whatsappLabel: 'Falar com a Guardemar no WhatsApp',
+    whatsappMessage: 'Olá Guardemar, gostaria de saber mais sobre a gestão da minha villa.',
   },
   home: {
     metaTitle: 'Manutenção e Alojamento Local | Guardemar',

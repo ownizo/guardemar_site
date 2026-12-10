@@ -74,6 +74,8 @@ export type ChromeCopy = {
   cookieSettings: string
   brandLine: string
   footerTagline: string
+  whatsappLabel: string
+  whatsappMessage: string
 }
 
 export type FormCopy = {

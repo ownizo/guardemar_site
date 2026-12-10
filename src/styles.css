@@ -845,13 +845,18 @@ h1,h2,h3 { color:var(--navy); }
 .whatsapp-float:hover { transform:translateY(-2px); box-shadow:0 14px 34px rgba(17,27,31,.34); color:#fff; }
 .whatsapp-float:focus-visible { outline:3px solid var(--bronze); outline-offset:3px; }
 .whatsapp-float svg { flex:none; }
-/* Keep the cookie banner fully usable: hide the button until consent is given. */
-.cookie-banner ~ .whatsapp-float, .cookie-modal-backdrop ~ .whatsapp-float { display:none; }
+/* Preferences dialog covers the page, so the button waits. The banner stays usable: the button is lifted above it. */
+.cookie-modal-backdrop ~ .whatsapp-float { display:none; }
+body:has(.cookie-banner) .whatsapp-float { bottom:max(9rem, calc(env(safe-area-inset-bottom) + 8.75rem)); }
+@media (max-width:780px) {
+  body:has(.cookie-banner) .whatsapp-float { bottom:max(23rem, calc(env(safe-area-inset-bottom) + 22.5rem)); }
+}
 @media (max-width:640px) {
   .whatsapp-float { right:max(14px, env(safe-area-inset-right)); bottom:max(14px, env(safe-area-inset-bottom)); width:54px; height:54px; min-height:0; padding:0; justify-content:center; }
   .whatsapp-float-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  /* Room at the very bottom so the button never covers the last footer links. */
+  /* Room at the very bottom so the button never covers the last footer links or a full-width mobile action. */
   .site-footer { padding-bottom:84px; }
+  body:has(.cookie-banner) .whatsapp-float { bottom:max(23rem, calc(env(safe-area-inset-bottom) + 22.5rem)); }
 }
 @media print { .whatsapp-float { display:none; } }
 /* Never cover the open mobile menu. */
