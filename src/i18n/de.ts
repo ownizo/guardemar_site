@@ -174,7 +174,7 @@ export const de: Catalogue = {
       blocks: [
         { title: 'Das erste Gespräch', paragraphs: ['Wo die Villa liegt, ob Sie sie selbst nutzen oder vermieten, und wer Garten, Pool und Reinigung schon betreut.'] },
         { title: 'Der Besuch', paragraphs: ['Wir gehen durch das Haus, sehen die praktischen Fragen und bestätigen den Rhythmus: monatlich, zweimal im Monat oder wöchentlich. Die Vermietung, wenn Sie sie wollen, wird getrennt als Provision angeboten.'] },
-        { title: 'Danach', paragraphs: ['Sie zahlen die Pauschale jeden Monat per Überweisung oder Karte. Die Anbieter werden zum Selbstkostenpreis bezahlt. Nach jedem Besuch liegt ein Fotobericht im Kundenportal.'] },
+        { title: 'Danach', paragraphs: ['Sie zahlen die Pauschale jeden Monat per Überweisung oder Karte. Die Anbieter werden zum Selbstkostenpreis bezahlt. Nach jedem Besuch erhalten Sie noch am selben Tag einen Fotobericht per E-Mail oder WhatsApp.'] },
       ],
     },
     areas: {

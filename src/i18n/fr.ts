@@ -174,7 +174,7 @@ export const fr: Catalogue = {
       blocks: [
         { title: 'Le premier échange', paragraphs: ['Où se trouve la villa, si vous l’habitez ou la louez, et qui s’occupe déjà du jardin, de la piscine et du ménage.'] },
         { title: 'La visite', paragraphs: ['Nous parcourons la propriété, voyons les problèmes concrets et confirmons le rythme : mensuel, bimensuel ou hebdomadaire. La location, si vous la voulez, est chiffrée à part, en commission.'] },
-        { title: 'Ensuite', paragraphs: ['Vous payez le forfait chaque mois par virement ou carte. Les prestataires sont payés au coût. Vous recevez un rapport photo après chaque visite, dans l’espace client.'] },
+        { title: 'Ensuite', paragraphs: ['Vous payez le forfait chaque mois par virement ou carte. Les prestataires sont payés au coût. Vous recevez un rapport photo après chaque visite, envoyé le jour même par e-mail ou WhatsApp.'] },
       ],
     },
     areas: {

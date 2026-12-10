@@ -2,9 +2,17 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { plans } from '../src/config/site.ts'
+import { catalogue } from '../src/i18n/index.ts'
 import { planPresentation } from '../src/i18n/plan-copy.ts'
 import { uiCopy } from '../src/i18n/ui-copy.ts'
 import { formatMoney } from '../src/lib/i18n.ts'
+
+function textValues(value: unknown): string {
+  if (typeof value === 'string') return value
+  if (Array.isArray(value)) return value.map(textValues).join('\n')
+  if (value && typeof value === 'object') return Object.values(value).map(textValues).join('\n')
+  return ''
+}
 
 const englishVisits = plans.map((plan) => plan.visits)
 const englishDescriptions = plans.map((plan) => plan.description)
@@ -38,5 +46,21 @@ test('plan cards in Portuguese, French and German are not the English catalogue'
     assert.notEqual(ui.ctaButton, uiCopy('en').ctaButton)
     assert.equal(ui.services['mail-care']?.name.length > 0, true)
     assert.doesNotMatch(ui.onRequestFee, /On request/)
+    assert.doesNotMatch(textValues(catalogue(locale)), /\bfee\b/i, `${locale} catalogue`)
+    assert.doesNotMatch(textValues(ui), /\bfee\b/i, `${locale} interface`)
+  }
+})
+
+test('the how-it-works page sends the photo report the same day', () => {
+  const sent = {
+    en: /sent the same day by email or WhatsApp/,
+    pt: /enviado no próprio dia por e-mail ou WhatsApp/,
+    fr: /envoyé le jour même par e-mail ou WhatsApp/,
+    de: /noch am selben Tag einen Fotobericht per E-Mail oder WhatsApp/,
+  } as const
+  for (const locale of ['en', 'pt', 'fr', 'de'] as const) {
+    const page = textValues(catalogue(locale).pages.how)
+    assert.match(page, sent[locale], locale)
+    assert.doesNotMatch(page, /client portal|espace client|kundenportal|portal do cliente/i, locale)
   }
 })

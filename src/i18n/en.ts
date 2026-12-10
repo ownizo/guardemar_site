@@ -174,7 +174,7 @@ export const en: Catalogue = {
       blocks: [
         { title: 'The first conversation', paragraphs: ['Where the villa is, whether it is lived in or let, and who already looks after the garden, the pool and the cleaning.'] },
         { title: 'The visit', paragraphs: ['We walk the property, meet the practical problems, and confirm which rhythm fits: monthly, twice monthly, or weekly. Letting, if you want it, is quoted separately as a commission.'] },
-        { title: 'After that', paragraphs: ['You pay the coordination fee each month by transfer or card. Providers are paid at cost. You get a photo report after every visit, and the reports stay in the client portal.'] },
+        { title: 'After that', paragraphs: ['You pay the coordination fee each month by transfer or card. Providers are paid at cost. You get a photo report after every visit, sent the same day by email or WhatsApp.'] },
       ],
     },
     areas: {
