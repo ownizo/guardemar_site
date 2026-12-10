@@ -110,7 +110,7 @@ export const plans = [
 
 export const documentedVisitDefinition = 'Each visit is time on the property by Guardemar, followed by a dated photo report sent the same day. The visit is how we coordinate the garden, the pool, the cleaning and any repair you have approved.'
 
-export const coordinationBilling = 'The coordination fee is paid each month by bank transfer or card. It is not a subscription. Gardeners, pool companies, cleaners and other trades are billed separately at their own cost, with no surcharge. The coordination fee covers the cost of taking payment.'
+export const coordinationBilling = 'The coordination fee is paid each month by bank transfer or card. It is not a subscription, and there is no lock-in. Gardeners, pool companies, cleaners and other trades are billed separately at their own cost, with no surcharge. The coordination fee covers the cost of taking payment.'
 
 // Alojamento Local management. Property care, plus bookings, guests and the
 // legal requirements of AL. Commission is quoted per villa. Villas from
@@ -142,7 +142,7 @@ export const faqs = [
   ['What is property management with Guardemar?', 'It is the maintenance of the villa: the garden, the pool, the cleaning, and repairs coordinated with licensed trades. We visit on the agreed rhythm, send a photo report, and let your providers in. We do not do the technical work ourselves.'],
   ['What does Alojamento Local management add?', 'Everything in property management, plus bookings, guests and the legal requirements of Alojamento Local. Commission is set in a proposal for that villa. The area is the same: Carvoeiro to Sagres.'],
   ['How often do you visit?', 'Property management is published at three rhythms: one visit a month, two visits a month, or a weekly visit. The right rhythm is confirmed after we have seen the villa.'],
-  ['How do I pay?', 'The coordination fee is paid each month by bank transfer or card. It is not a subscription. Garden, pool, cleaning and repair invoices are paid separately at the provider’s cost, with no surcharge. The coordination fee covers the cost of taking payment.'],
+  ['How do I pay?', 'The coordination fee is paid each month by bank transfer or card. It is not a subscription, and there is no lock-in. Garden, pool, cleaning and repair invoices are paid separately at the provider’s cost, with no surcharge. The coordination fee covers the cost of taking payment.'],
   ['Do you add a fee for paying by card?', 'No. There is no separate charge for the payment method. The coordination fee is the same whether you pay by bank transfer or by card.'],
   ['What happens if you find a leak?', 'We photograph it, tell you straight away, take the first steps you have already authorised, and, with your approval, bring in a qualified plumber.'],
   ['Can you arrange a plumber or electrician?', 'Yes. We coordinate licensed trades, or the people you already trust, and send you their quote before any work starts. The technical work is theirs.'],
@@ -150,7 +150,7 @@ export const faqs = [
   ['Which areas do you cover?', 'The Western Algarve, from Carvoeiro to Sagres, including Ferragudo, Portimão, Alvor, Lagos, Praia da Luz, Burgau, Salema and Vila do Bispo.'],
   ['Can you work with my existing gardener or pool company?', 'Yes. We coordinate access and communication with the people who already know the house. Their invoices are passed on at cost.'],
   ['What is booking management only?', 'We manage the online reservations, changes and cancellations. Your own local team handles arrivals, housekeeping and the property. The fee is a percentage of each booking, agreed for that villa.'],
-  ['What are Micro-Services?', 'On-demand concierge: bike hire, boat trips, a private chef, babysitting and pre-arrival groceries. We confirm the provider, the price and the cancellation terms before you approve.'],
+  ['What are the on-demand services?', 'Help alongside the regular visit: mail care, vehicle care, a contractor visit, and, for guests, bike hire, boat trips, a private chef, babysitting and pre-arrival groceries. We confirm the provider, the price and the cancellation terms before you approve.'],
   ['Is my information kept confidential?', 'Yes. Keys are coded, never labelled with an address. Details are shared only with people you have authorised, and we do not use your home or your name in marketing.'],
   ['Do you give legal or tax advice?', 'No. For Alojamento Local we follow the practical requirements of the registration with you. Tax returns, fiscal representation and legal advice stay with your own advisers.'],
 ] as const

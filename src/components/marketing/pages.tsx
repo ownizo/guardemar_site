@@ -1,21 +1,19 @@
-import { ArrowRight, ClipboardCheck, House, KeyRound } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, House } from 'lucide-react'
 
 import { PlanCards } from '@/components/plan-cards'
 import { AssessmentForm } from '@/components/assessment-form'
 import { OptionalServicesCatalogue } from '@/components/optional-services'
-import { AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero, SectionHeading, TrustSection } from '@/components/site'
+import { AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero, TrustSection } from '@/components/site'
 import { areas, business, faqs, legalEntity, operationalContact } from '@/config/site'
 import { areaBody } from '@/i18n/area-bodies'
 import { articleFor, catalogue, fillArea, pagePaths, type PageKey } from '@/i18n/index'
 import { localePath, type Locale } from '@/lib/i18n'
 
-const icons = [ClipboardCheck, House, KeyRound]
+const icons = [ClipboardCheck, House]
 
 export function HomeView({ locale }: { locale: Locale }) {
   const copy = catalogue(locale)
   const home = copy.home
-  const whatsapp = new URL(business.whatsapp)
-  whatsapp.searchParams.set('text', home.microCta)
   return (
     <>
       <section className="hero shell">
@@ -33,14 +31,15 @@ export function HomeView({ locale }: { locale: Locale }) {
           <picture>
             <source type="image/avif" srcSet="/images/guardemar-pool-hero-720.avif 720w, /images/guardemar-pool-hero-1200.avif 1200w, /images/guardemar-pool-hero-1600.avif 1600w" sizes="(max-width: 640px) 100vw, (max-width: 980px) calc(100vw - 40px), (min-width: 1220px) 578px, 49vw" />
             <source type="image/webp" srcSet="/images/guardemar-pool-hero-720.webp 720w, /images/guardemar-pool-hero-1200.webp 1200w, /images/guardemar-pool-hero-1600.webp 1600w" sizes="(max-width: 640px) 100vw, (max-width: 980px) calc(100vw - 40px), (min-width: 1220px) 578px, 49vw" />
-            <img className="hero-image hero-image-pool" src="/images/guardemar-pool-hero-1200.webp" alt="Infinity pool beside a white wall with an opening framing the sea" width="1600" height="2133" loading="eager" fetchPriority="high" decoding="async" />
+            <img className="hero-image hero-image-pool" src="/images/guardemar-pool-hero-1200.webp" alt="" width="1600" height="2133" loading="eager" fetchPriority="high" decoding="async" />
           </picture>
         </div>
       </section>
       <section className="section warm-section" aria-labelledby="property-services">
         <div className="shell">
           <h2 className="list-title" id="property-services">{home.servicesTitle}</h2>
-          <div className="checklist-grid">
+          <p className="section-text">{home.servicesIntro}</p>
+          <div className="offer-grid">
             {home.cards.map((card, index) => {
               const Icon = icons[index] ?? House
               return (
@@ -55,38 +54,72 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-      <section className="section shell split-section" id="booking-management">
-        <SectionHeading eyebrow={home.bookingEyebrow} title={home.bookingTitle} />
-        <div className="editorial-copy">
-          {home.booking.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <ButtonLink to={localePath(locale, '/booking-management/')} variant="outline" event="assessment_form_start">{home.bookingCta} <ArrowRight size={16} /></ButtonLink>
-        </div>
-      </section>
-      <section className="section warm-section" id="micro-services">
-        <div className="shell">
-          <p className="eyebrow">{home.microEyebrow}</p>
-          <h2>{home.microTitle}</h2>
-          <p>{home.microIntro}</p>
-          <ul className="service-list">{home.micro.map((item) => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
-          <p className="section-text">{home.microNote}</p>
-          <ButtonLink href={whatsapp.toString()} variant="outline" event="whatsapp_click">{home.microCta} <ArrowRight size={16} /></ButtonLink>
-        </div>
-      </section>
-      <section className="section shell report-section">
-        <div>
-          <SectionHeading eyebrow={home.reportEyebrow} title={home.reportTitle} />
-          <p className="section-text">{home.reportText}</p>
-          <ButtonLink to={localePath(locale, '/inspection-checklist/')} variant="outline">{home.reportCta}</ButtonLink>
-        </div>
-      </section>
-      <section className="section warm-section">
+      <section className="section" aria-labelledby="home-prices">
         <div className="shell">
           <p className="eyebrow">{home.pricesEyebrow}</p>
-          <h2>{home.pricesTitle}</h2>
-          <p>{home.pricesText}</p>
-          <PlanCards locale={locale} linkTo={localePath(locale, '/plans/')} buttonLabel={copy.planCta} />
+          <h2 id="home-prices">{home.pricesTitle}</h2>
+          <p className="section-text">{home.pricesText}</p>
+          <PlanCards locale={locale} linkTo={localePath(locale, '/plans/')} buttonLabel={home.pricesCta} />
         </div>
       </section>
+      <section className="section warm-section" aria-labelledby="home-how">
+        <div className="shell">
+          <p className="eyebrow">{home.howEyebrow}</p>
+          <h2 id="home-how">{home.howTitle}</h2>
+          <ol className="how-steps">
+            {home.howSteps.map((step, index) => (
+              <li key={step.title}><span>0{index + 1}</span><strong>{step.title}</strong><p>{step.text}</p></li>
+            ))}
+          </ol>
+          <div className="button-row">
+            <ButtonLink to={localePath(locale, '/how-it-works/')} variant="outline">{home.howCta}</ButtonLink>
+            <ButtonLink to={localePath(locale, '/inspection-checklist/')} variant="text">{home.visitCta} <ArrowRight size={16} /></ButtonLink>
+          </div>
+        </div>
+      </section>
+      <section className="section shell" aria-labelledby="home-complement">
+        <p className="eyebrow">{home.complementEyebrow}</p>
+        <h2 id="home-complement">{home.complementTitle}</h2>
+        <div className="complement-grid">
+          <article id="booking-management">
+            <h3>{home.bookingTitle}</h3>
+            <p>{home.bookingText}</p>
+            <ButtonLink to={localePath(locale, '/booking-management/')} variant="text">{home.bookingCta} <ArrowRight size={16} /></ButtonLink>
+          </article>
+          <article id="micro-services">
+            <h3>{home.microTitle}</h3>
+            <p>{home.microText}</p>
+            <ButtonLink to={localePath(locale, '/services/')} variant="text">{home.microCta} <ArrowRight size={16} /></ButtonLink>
+          </article>
+        </div>
+      </section>
+      <section className="section warm-section" aria-labelledby="home-area">
+        <div className="shell">
+          <p className="eyebrow">{home.areaEyebrow}</p>
+          <h2 id="home-area">{home.areaTitle}</h2>
+          <p className="section-text">{home.areaText}</p>
+          <div className="area-chips">
+            {Object.entries(areas).map(([slug, area]) => (
+              <a key={slug} href={localePath(locale, `/areas/${slug}/`)}>{area.name}</a>
+            ))}
+          </div>
+          <div className="button-row">
+            <ButtonLink to={localePath(locale, '/areas/')} variant="outline">{home.areaCta}</ButtonLink>
+          </div>
+        </div>
+      </section>
+      <section className="section shell founder-story">
+        <div>
+          <p className="eyebrow">{home.founderEyebrow}</p>
+          <h2>{home.founderTitle}</h2>
+        </div>
+        <div>
+          <p>{home.founderText}</p>
+          <ButtonLink to={localePath(locale, '/about/hugo-goncalves/')} variant="text">{home.founderCta} <ArrowRight size={16} /></ButtonLink>
+        </div>
+      </section>
+      <TrustSection locale={locale} />
+      <FAQSection locale={locale} items={locale === 'en' ? faqs : copy.faqs} />
       <section className="section shell founder-story">
         <div>
           <p className="eyebrow">{home.agentsEyebrow}</p>
@@ -97,7 +130,6 @@ export function HomeView({ locale }: { locale: Locale }) {
           <ButtonLink to={localePath(locale, '/for-agents/')} variant="outline">{home.agentsCta}</ButtonLink>
         </div>
       </section>
-      <TrustSection locale={locale} />
       <AssessmentCta locale={locale} />
     </>
   )
