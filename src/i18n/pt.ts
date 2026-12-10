@@ -299,8 +299,13 @@ export const pt: Catalogue = {
     nearbyHeading: 'Nas proximidades',
   },
   faqs: [
-    ['Tratam de outros imóveis além de vivendas?', 'Não. Vivendas e quintas, de Carvoeiro a Sagres.'],
-    ['O fee de coordenação é uma subscrição?', 'Não. É um valor mensal, pago por transferência ou cartão. Não é um plano Stripe comprado neste sítio.'],
-    ['O preço muda se pagar com cartão?', 'Não. O fee é o mesmo por transferência ou por cartão. O fee já cobre o custo de receber o pagamento.'],
+    ['O que é a manutenção com a Guardemar?', 'É a manutenção da vivenda: jardim, piscina, limpeza e reparações coordenadas com ofícios habilitados. Visitamos no ritmo combinado, enviamos um relatório fotográfico e damos entrada aos seus prestadores. O trabalho técnico não é nosso.'],
+    ['O que acrescenta o Alojamento Local?', 'Tudo o que está na manutenção, mais reservas, hóspedes e as obrigações práticas do registo. A comissão fica na proposta. A zona é a mesma: de Carvoeiro a Sagres.'],
+    ['Com que frequência visitam?', 'Há três ritmos publicados: uma visita por mês, duas por mês, ou uma por semana. O ritmo certo confirma-se depois de vermos a vivenda.'],
+    ['Como se paga?', 'O fee de coordenação paga-se todos os meses por transferência ou cartão. Não é uma subscrição. Jardim, piscina, limpeza e reparações facturam-se à parte, ao custo do prestador, sem agravamento.'],
+    ['O preço muda se pagar com cartão?', 'Não. O fee é o mesmo por transferência ou por cartão. Já inclui o custo de receber o pagamento.'],
+    ['E se encontrarem uma fuga?', 'Fotografamos, dizemos de imediato, damos os primeiros passos que já autorizou e, com a sua aprovação, chamamos um canalizador habilitado.'],
+    ['Que vivendas aceitam?', 'Vivendas e quintas, de Carvoeiro a Sagres. Não aceitamos outro tipo de imóvel.'],
+    ['O que é a gestão só de reservas?', 'Tratamos das reservas online, alterações e cancelamentos. A sua equipa local trata das chegadas, da limpeza e da casa. O honorário é uma percentagem de cada reserva, acordada para essa vivenda.'],
   ],
 }
