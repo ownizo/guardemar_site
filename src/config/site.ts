@@ -44,6 +44,15 @@ export const socialProfiles = [
   { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/guardemar/' },
 ] as const
 
+export function whatsappHref(message: string) {
+  return `https://wa.me/${legalEntity.phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
+}
+
+// The public button stays off the admin CRM, the client portal and checkout.
+export function showPublicWhatsApp(pathname: string) {
+  return !pathname.startsWith('/admin') && !pathname.startsWith('/portal') && !pathname.startsWith('/reset-password') && !pathname.includes('/checkout')
+}
+
 export const business = {
   name: 'GUARDEMAR',
   descriptor: operationalContact.descriptor,
@@ -52,7 +61,6 @@ export const business = {
   phoneHref: `tel:${legalEntity.phone.replace(/\s/g, '')}`,
   email: legalEntity.contactEmail,
   emailHref: `mailto:${legalEntity.contactEmail}`,
-  whatsapp: `https://wa.me/${legalEntity.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hello Guardemar, I would like to talk about a villa in the Algarve.')}`,
   addressLines: operationalContact.address.addressLines,
   territory: 'Western Algarve — from Carvoeiro to Sagres.',
   schema: { '@context': 'https://schema.org', '@graph': [

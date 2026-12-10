@@ -22,7 +22,7 @@ import { GoogleAnalytics } from '@/components/google-analytics'
 import { SiteVisitCounter } from '@/components/site-visit-counter'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 import { catalogue } from '@/i18n'
-import { business, legalEntity, socialProfiles } from '@/config/site'
+import { business, legalEntity, socialProfiles, whatsappHref } from '@/config/site'
 import { openCookieSettings } from '@/lib/consent'
 import { englishPathFromLocalized, hasTranslation, localeCodes, localeFromPath, localeMeta, localePath } from '@/lib/i18n'
 import '../styles.css'
@@ -120,7 +120,7 @@ function Footer({ pathname }: { pathname: string }) {
         <div><img className="footer-logo" src="/guardemar-logo-light.svg" alt="GUARDEMAR" width="240" height="38" /><p>{chrome.brandLine}</p><p className="footer-tagline">{chrome.footerTagline}</p><p>{chrome.serviceArea}</p><SocialLinks /></div>
         <div><h2>{chrome.explore}</h2>{chrome.nav.map((item) => <a key={item.href} href={localePath(locale, item.href)}>{item.label}</a>)}{extra.map((item) => <a key={item.href} href={item.href === '/blog/' ? '/blog/' : localePath(locale, item.href)}>{item.label}</a>)}<Link to="/portal/login">{chrome.clientLogin}</Link></div>
         <div><h2>{chrome.serviceAreaLabel}</h2><p>{chrome.serviceArea}</p><a href={localePath(locale, '/areas/')}>{chrome.viewAreas}</a></div>
-        <div><h2>{chrome.contact}</h2><AnalyticsLink href={business.phoneHref} event="phone_click">{business.phone}</AnalyticsLink><AnalyticsLink href={business.emailHref} event="email_click">{business.email}</AnalyticsLink><p>{business.addressLines.join(', ')}</p></div>
+        <div><h2>{chrome.contact}</h2><AnalyticsLink href={business.phoneHref} event="phone_click">{business.phone}</AnalyticsLink><AnalyticsLink href={whatsappHref(chrome.whatsappMessage)} event="whatsapp_click" parameters={{ page_language: locale }}>{`WhatsApp ${business.phone}`}</AnalyticsLink><AnalyticsLink href={business.emailHref} event="email_click">{business.email}</AnalyticsLink><p>{business.addressLines.join(', ')}</p></div>
       </div>
       <div className="shell footer-identity">GUARDEMAR · {legalEntity.legalName} · NIPC {legalEntity.taxId}</div>
       <div className="shell footer-bottom"><span>© {new Date().getFullYear()} {chrome.rights}</span><div><a href="/privacy-policy/">{chrome.privacy}</a><a href="/terms/">{chrome.terms}</a><a href="/cookie-policy/">{chrome.cookies}</a><button type="button" className="footer-cookie-button" onClick={openCookieSettings}>{chrome.cookieSettings}</button></div></div>

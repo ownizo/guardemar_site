@@ -28,6 +28,8 @@ export const fr: Catalogue = {
     cookieSettings: 'Réglages des cookies',
     brandLine: 'Entretien de villas et Alojamento Local',
     footerTagline: 'Des villas, tenues comme il faut.',
+    whatsappLabel: 'Écrire à Guardemar sur WhatsApp',
+    whatsappMessage: 'Bonjour Guardemar, j’aimerais en savoir plus sur la gestion de ma villa.',
   },
   home: {
     metaTitle: 'Entretien de villas et location | Guardemar',
