@@ -108,10 +108,10 @@ export const pt: Catalogue = {
       eyebrow: 'Manutenção · vivendas',
       heading: 'A manutenção da vivenda, sem lhe chamar outra coisa.',
       lede: 'Jardim, piscina, limpeza e reparações coordenadas com quem está habilitado a fazê-las. Visitamos no ritmo que está na página de preços e deixamos por escrito o que encontrámos.',
-      aside: 'Só vivendas. De Carvoeiro a Sagres. Fee mensal, por transferência ou cartão.',
+      aside: 'Só vivendas. De Carvoeiro a Sagres. Mensalidade, por transferência ou cartão.',
       blocks: [
-        { title: 'O que o fee cobre', paragraphs: ['O fee paga as visitas, os relatórios, as chaves e o tempo a articular quem trabalha na casa. Não paga as facturas desses prestadores.'], bullets: ['Uma visita por mês, duas, ou todas as semanas', 'Relatório fotográfico datado no próprio dia', 'Acesso ao jardineiro, à empresa da piscina e à limpeza', 'Orçamentos de reparação enviados antes de qualquer trabalho'] },
-        { title: 'O que é facturado ao custo', paragraphs: ['O jardineiro, a piscina, a limpeza e qualquer canalizador ou electricista são pagos ao preço deles. A Guardemar não acrescenta agravamento. O fee de coordenação já inclui o custo de receber o pagamento, por transferência ou por cartão.'] },
+        { title: 'O que a mensalidade cobre', paragraphs: ['A mensalidade paga as visitas, os relatórios, as chaves e o tempo a articular quem trabalha na casa. Não paga as facturas desses prestadores.'], bullets: ['Uma visita por mês, duas, ou todas as semanas', 'Relatório fotográfico datado no próprio dia', 'Acesso ao jardineiro, à empresa da piscina e à limpeza', 'Orçamentos de reparação enviados antes de qualquer trabalho'] },
+        { title: 'O que é facturado ao custo', paragraphs: ['O jardineiro, a piscina, a limpeza e qualquer canalizador ou electricista são pagos ao preço deles. A Guardemar não acrescenta agravamento. A mensalidade de coordenação já inclui o custo de receber o pagamento, por transferência ou por cartão.'] },
         { title: 'O que não fazemos', bullets: ['Não executamos trabalhos de canalização, electricidade, construção, piscina ou jardim', 'Não somos empresa de segurança e não monitorizamos alarmes', 'Isto não é uma subscrição', 'Não aceitamos outro tipo de imóvel que não vivendas e quintas'] },
       ],
     },
@@ -149,7 +149,7 @@ export const pt: Catalogue = {
       lede: '70 €, 130 € ou 250 € por mês antes de IVA. O valor em destaque inclui IVA a 23%. Paga-se todos os meses por transferência ou cartão. Não é uma subscrição e não há fidelização.',
       aside: 'As facturas de terceiros passam ao custo. Não há agravamento, nem um valor à parte pela forma de pagamento.',
       blocks: [
-        { title: 'Como funciona o fee', paragraphs: ['O fee de coordenação absorve o custo de receber o pagamento. Pagar com cartão custa o mesmo que pagar por transferência. Jardim, piscina, limpeza e reparações facturam o seu trabalho, sem margem nossa.'] },
+        { title: 'Como funciona a mensalidade', paragraphs: ['A mensalidade de coordenação absorve o custo de receber o pagamento. Pagar com cartão custa o mesmo que pagar por transferência. Jardim, piscina, limpeza e reparações facturam o seu trabalho, sem margem nossa.'] },
       ],
     },
     services: {
@@ -166,7 +166,7 @@ export const pt: Catalogue = {
     },
     how: {
       metaTitle: 'Como funciona a gestão da vivenda | Guardemar',
-      metaDescription: 'Da primeira visita ao fee mensal, pago por transferência ou cartão. Como a Guardemar trata de vivendas, e do alojamento local, de Carvoeiro a Sagres.',
+      metaDescription: 'Da primeira visita à mensalidade, paga por transferência ou cartão. Como a Guardemar trata de vivendas, e do alojamento local, de Carvoeiro a Sagres.',
       eyebrow: 'Como funciona',
       heading: 'Ver a vivenda. Acordar o ritmo. Continuar a aparecer.',
       lede: 'Uma proposta começa na propriedade, não num nome de plano. Olhamos para o jardim, a piscina, a limpeza, as chaves e, se arrendar, as reservas.',
@@ -174,7 +174,7 @@ export const pt: Catalogue = {
       blocks: [
         { title: 'A primeira conversa', paragraphs: ['Onde fica a vivenda, se é para uso próprio ou para arrendar, e quem já trata do jardim, da piscina e da limpeza.'] },
         { title: 'A visita', paragraphs: ['Percorremos a propriedade, vemos os problemas práticos e confirmamos o ritmo: mensal, quinzenal ou semanal. O arrendamento, se o quiser, é orçamentado à parte, em comissão.'] },
-        { title: 'Depois', paragraphs: ['Paga o fee de coordenação todos os meses por transferência ou cartão. Os prestadores são pagos ao custo. Recebe um relatório fotográfico depois de cada visita, no portal do cliente.'] },
+        { title: 'Depois', paragraphs: ['Paga a mensalidade de coordenação todos os meses por transferência ou cartão. Os prestadores são pagos ao custo. Recebe um relatório fotográfico depois de cada visita, enviado no próprio dia por e-mail ou WhatsApp.'] },
       ],
     },
     areas: {
