@@ -299,8 +299,13 @@ export const de: Catalogue = {
     nearbyHeading: 'In der Nähe',
   },
   faqs: [
-    ['Betreuen Sie etwas anderes als Villen?', 'Nein. Villen und ländliche Quintas, von Carvoeiro bis Sagres.'],
-    ['Ist die Koordinationspauschale ein Abonnement?', 'Nein. Es ist ein monatlicher Betrag, gezahlt per Überweisung oder Karte. Es ist kein Stripe-Plan, den man auf dieser Website kauft.'],
+    ['Was ist Unterhalt mit Guardemar?', 'Es ist die Instandhaltung der Villa: Garten, Pool, Reinigung und Reparaturen, koordiniert mit zugelassenen Gewerken. Wir kommen im vereinbarten Rhythmus, schicken einen Fotobericht und lassen Ihre Anbieter hinein. Die Facharbeit machen wir nicht selbst.'],
+    ['Was kommt beim Alojamento Local dazu?', 'Der ganze Unterhalt, plus Buchungen, Gäste und die praktischen Pflichten der Registrierung. Die Provision steht im Angebot. Die Küste ist dieselbe: von Carvoeiro bis Sagres.'],
+    ['Wie oft kommen Sie?', 'Drei Rhythmen sind veröffentlicht: ein Besuch im Monat, zwei im Monat oder einer pro Woche. Der passende Rhythmus steht fest, nachdem wir die Villa gesehen haben.'],
+    ['Wie wird gezahlt?', 'Die Koordinationspauschale wird jeden Monat per Überweisung oder Karte gezahlt. Sie ist kein Abonnement. Garten, Pool, Reinigung und Reparaturen werden getrennt zum Preis des Anbieters berechnet, ohne Aufschlag.'],
     ['Ändert sich der Preis bei Kartenzahlung?', 'Nein. Die Pauschale ist bei Überweisung und Karte dieselbe. Sie deckt die Kosten der Zahlungsannahme bereits ab.'],
+    ['Was ist, wenn Sie ein Leck finden?', 'Wir fotografieren es, sagen es sofort, tun die ersten Schritte, die Sie schon erlaubt haben, und rufen mit Ihrer Freigabe einen zugelassenen Installateur.'],
+    ['Welche Villen nehmen Sie an?', 'Villen und Quintas, von Carvoeiro bis Sagres. Andere Objektarten nehmen wir nicht an.'],
+    ['Was ist die reine Buchungsverwaltung?', 'Wir führen die Online-Reservierungen, Änderungen und Stornierungen. Ihr Team vor Ort übernimmt Anreise, Reinigung und das Haus. Das Honorar ist ein Prozentsatz je Buchung, für diese Villa vereinbart.'],
   ],
 }

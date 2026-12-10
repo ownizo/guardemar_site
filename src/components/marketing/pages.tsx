@@ -4,7 +4,7 @@ import { PlanCards } from '@/components/plan-cards'
 import { AssessmentForm } from '@/components/assessment-form'
 import { OptionalServicesCatalogue } from '@/components/optional-services'
 import { AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero, SectionHeading, TrustSection } from '@/components/site'
-import { areas, business, legalEntity, operationalContact } from '@/config/site'
+import { areas, business, faqs, legalEntity, operationalContact } from '@/config/site'
 import { areaBody } from '@/i18n/area-bodies'
 import { articleFor, catalogue, fillArea, pagePaths, type PageKey } from '@/i18n/index'
 import { localePath, type Locale } from '@/lib/i18n'
@@ -84,7 +84,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           <p className="eyebrow">{home.pricesEyebrow}</p>
           <h2>{home.pricesTitle}</h2>
           <p>{home.pricesText}</p>
-          <PlanCards linkTo={localePath(locale, '/plans/')} buttonLabel={copy.planCta} names={copy.tierNames} />
+          <PlanCards locale={locale} linkTo={localePath(locale, '/plans/')} buttonLabel={copy.planCta} />
         </div>
       </section>
       <section className="section shell founder-story">
@@ -97,8 +97,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           <ButtonLink to={localePath(locale, '/for-agents/')} variant="outline">{home.agentsCta}</ButtonLink>
         </div>
       </section>
-      <TrustSection />
-      <AssessmentCta />
+      <TrustSection locale={locale} />
+      <AssessmentCta locale={locale} />
     </>
   )
 }
@@ -110,11 +110,11 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
   return (
     <>
       <Breadcrumbs items={[{ label: homeLabel, to: localePath(locale, '/') }, { label: article.eyebrow }]} />
-      <PageHero eyebrow={article.eyebrow} title={article.heading} text={article.lede} aside={article.aside} />
+      <PageHero locale={locale} eyebrow={article.eyebrow} title={article.heading} text={article.lede} aside={article.aside} />
       {page === 'plans' && (
         <section className="section warm-section">
           <div className="shell">
-            <PlanCards detailed linkTo={localePath(locale, '/contact/')} buttonLabel={copy.planCta} names={copy.tierNames} billingNote={copy.billingNote} />
+            <PlanCards detailed locale={locale} linkTo={localePath(locale, '/contact/')} buttonLabel={copy.planCta} billingNote={copy.billingNote} />
           </div>
         </section>
       )}
@@ -129,7 +129,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
           ))}
         </section>
       )}
-      {page === 'services' && <section className="section warm-section"><div className="shell"><OptionalServicesCatalogue showPrice /></div></section>}
+      {page === 'services' && <section className="section warm-section"><div className="shell"><OptionalServicesCatalogue showPrice locale={locale} /></div></section>}
       {page === 'areas' && (
         <section className="section shell">
           <div className="area-grid">
@@ -166,8 +166,8 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
         </div>
       )}
       {page === 'hugo' && <section className="section shell"><img className="author-photo large" src="/hugo-goncalves.webp" alt="Hugo Gonçalves" width="792" height="1056" /></section>}
-      {(page === 'plans' || page === 'property' || page === 'hosting') && <FAQSection items={page === 'plans' ? [...copy.faqs] : undefined} />}
-      {page !== 'thanks' && page !== 'contact' && <AssessmentCta />}
+      {(page === 'plans' || page === 'property' || page === 'hosting') && <FAQSection locale={locale} items={locale === 'en' ? faqs : copy.faqs} />}
+      {page !== 'thanks' && page !== 'contact' && <AssessmentCta locale={locale} />}
     </>
   )
 }
@@ -181,14 +181,14 @@ export function AreaView({ locale, slug }: { locale: Locale; slug: string }) {
   return (
     <>
       <Breadcrumbs items={[{ label: homeLabel, to: localePath(locale, '/') }, { label: catalogue(locale).pages.areas.eyebrow, to: localePath(locale, '/areas/') }, { label: name }]} />
-      <PageHero eyebrow={fillArea(copy.eyebrow, name)} title={fillArea(copy.heading, name)} text={fillArea(copy.lede, name)} aside={copy.aside} />
+      <PageHero locale={locale} eyebrow={fillArea(copy.eyebrow, name)} title={fillArea(copy.heading, name)} text={fillArea(copy.lede, name)} aside={copy.aside} />
       <section className="section shell content-wrap">
         <div className="content-block"><h2>{copy.propertyHeading}</h2><p>{body.profile}</p><p>{body.propertyTypes}</p></div>
         <div className="content-block"><h2>{copy.risksHeading}</h2><p>{body.risks}</p></div>
         <div className="content-block"><h2>{copy.absenceHeading}</h2><p>{body.absence}</p></div>
         <div className="content-block"><h2>{copy.nearbyHeading}</h2><p>{body.nearby}</p>{listedGuide(area.guide) && <p><a href={`/blog/${area.guide.slug}/`}>{area.guide.title}</a></p>}</div>
       </section>
-      <AssessmentCta />
+      <AssessmentCta locale={locale} />
     </>
   )
 }

@@ -1,8 +1,11 @@
 import { X } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useRouterState } from '@tanstack/react-router'
 
 import { cookieCategories } from '@/config/cookies'
+import { uiCopy } from '@/i18n/ui-copy'
 import { getConsent, saveConsent, subscribeToConsent, subscribeToCookieSettings, type ConsentRecord } from '@/lib/consent'
+import { localeFromPath } from '@/lib/i18n'
 
 export function CookieConsent() {
   const [ready, setReady] = useState(false)
@@ -72,19 +75,21 @@ export function CookieConsent() {
     }
   }
 
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const cookie = uiCopy(localeFromPath(pathname))
   if (!ready) return null
 
   return <>
     {!consent && !preferencesOpen && <section className="cookie-banner" aria-label="Cookie consent">
       <div className="cookie-banner-copy">
-        <p className="cookie-kicker">Your privacy matters</p>
-        <p>We use essential technologies to make this website work. With your permission, we may also use analytics or other optional technologies to understand how the site is used and improve Guardemar.</p>
-        <p>You can accept optional cookies, reject them, or choose your preferences. Read our <a href="/cookie-policy/">Cookie Policy</a>.</p>
+        <p className="cookie-kicker">{cookie.cookieKicker}</p>
+        <p>{cookie.cookieBody}</p>
+        <p><a href="/cookie-policy/">{cookie.cookiePolicy}</a></p>
       </div>
       <div className="cookie-actions">
-        <button className="cookie-button primary" type="button" onClick={() => choose(true)}>Accept all</button>
-        <button className="cookie-button secondary" type="button" onClick={() => choose(false)}>Reject optional</button>
-        <button className="cookie-button text" type="button" onClick={openPreferences}>Manage preferences</button>
+        <button className="cookie-button primary" type="button" onClick={() => choose(true)}>{cookie.cookieAccept}</button>
+        <button className="cookie-button secondary" type="button" onClick={() => choose(false)}>{cookie.cookieReject}</button>
+        <button className="cookie-button text" type="button" onClick={openPreferences}>{cookie.cookieManage}</button>
       </div>
     </section>}
 

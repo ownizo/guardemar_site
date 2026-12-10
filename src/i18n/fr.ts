@@ -299,8 +299,13 @@ export const fr: Catalogue = {
     nearbyHeading: 'À proximité',
   },
   faqs: [
-    ['Prenez-vous autre chose que des villas ?', 'Non. Des villas et des quintas rurales, de Carvoeiro à Sagres.'],
-    ['Le forfait de coordination est-il un abonnement ?', 'Non. C’est un montant mensuel, payé par virement ou par carte. Ce n’est pas une formule Stripe achetée sur ce site.'],
+    ['Qu’est-ce que l’entretien avec Guardemar ?', 'C’est l’entretien de la villa : jardin, piscine, ménage et réparations coordonnées avec des métiers habilités. Nous passons au rythme convenu, nous envoyons un rapport photo et nous faisons entrer vos prestataires. Le travail technique n’est pas le nôtre.'],
+    ['Qu’ajoute l’Alojamento Local ?', 'Tout l’entretien, plus les réservations, les voyageurs et les obligations pratiques de l’enregistrement. La commission est dans la proposition. La côte est la même : de Carvoeiro à Sagres.'],
+    ['À quelle fréquence passez-vous ?', 'Trois rythmes sont publiés : une visite par mois, deux par mois, ou une par semaine. Le bon rythme se confirme après avoir vu la villa.'],
+    ['Comment paie-t-on ?', 'Le forfait de coordination se paie chaque mois par virement ou par carte. Ce n’est pas un abonnement. Jardin, piscine, ménage et réparations sont facturés à part, au prix du prestataire, sans majoration.'],
     ['Le prix change-t-il si je paie par carte ?', 'Non. Le forfait est le même par virement ou par carte. Il couvre déjà le coût d’encaissement.'],
+    ['Et si vous trouvez une fuite ?', 'Nous la photographions, nous vous le disons tout de suite, nous prenons les premiers gestes déjà autorisés et, avec votre accord, nous appelons un plombier habilité.'],
+    ['Quelles villas acceptez-vous ?', 'Des villas et des quintas, de Carvoeiro à Sagres. Nous ne prenons pas d’autre type de bien.'],
+    ['Qu’est-ce que la gestion des seules réservations ?', 'Nous tenons les réservations en ligne, les modifications et les annulations. Votre équipe locale gère les arrivées, le ménage et la maison. Les honoraires sont un pourcentage de chaque séjour, convenu pour cette villa.'],
   ],
 }
