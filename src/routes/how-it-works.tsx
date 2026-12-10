@@ -1,3 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'; import { StandardPageView } from '@/components/standard-page'
-import { pageHead } from '@/lib/seo'
-export const Route=createFileRoute('/how-it-works')({head:()=>pageHead({title:'How Second-Home Management Works | Guardemar',description:'From the first visit and key handover to scheduled inspections, reports and coordinated action. Not a rental service.',path:'/how-it-works/'}),component:()=> <StandardPageView pageKey="how-it-works" />})
+import { createFileRoute } from '@tanstack/react-router'
+import { ArticleView, pageSchema } from '@/components/marketing/pages'
+import { articleFor } from '@/i18n'
+import { localizedHead } from '@/lib/seo'
+export const Route = createFileRoute('/how-it-works')({
+  head: () => { const article = articleFor('en', 'how'); return localizedHead('en', article.metaTitle, article.metaDescription, '/how-it-works/') },
+  component: () => <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema('en', 'how')) }} /><ArticleView locale="en" page="how" /></>,
+})

@@ -1,8 +1,20 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero } from '@/components/site'
+import { createFileRoute, notFound } from '@tanstack/react-router'
+
+import { AreaView } from '@/components/marketing/pages'
 import { areas } from '@/config/site'
-import { pageHead } from '@/lib/seo'
+import { catalogue, fillArea } from '@/i18n'
+import { localizedHead } from '@/lib/seo'
 
-export const Route = createFileRoute('/areas/$area')({ loader: ({ params }) => { const area = areas[params.area as keyof typeof areas]; if (!area) throw notFound(); return { area, slug: params.area } }, head: ({ loaderData }) => pageHead({ title: `Property Management & Key Holding in ${loaderData?.area.name} | Guardemar`, description: `Home watch, key holding and property management for second homes in ${loaderData?.area.name}: scheduled inspections, photo reports and local coordination.`, path: `/areas/${loaderData?.slug}/` }), component: AreaPage })
-
-function AreaPage() { const { area, slug } = Route.useLoaderData(); const schema = { '@context': 'https://schema.org', '@type': 'Service', name: `Second-home management in ${area.name}`, description: `Non-rental property management for overseas owners in ${area.name}, Western Algarve.`, url: `https://guardemar.com/areas/${slug}/`, provider: { '@id': 'https://guardemar.com/#business' }, areaServed: { '@type': 'Place', name: area.name } }; return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /><Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Areas', to: '/areas/' }, { label: area.name }]} /><PageHero eyebrow={`Second-home management · ${area.name}`} title={`Property management and key holding in ${area.name}.`} text={`Someone local for your house in ${area.name}: scheduled home watch inspections, a photo report after every visit, secure key holding, and coordination of the people who already look after the property.`} aside={area.profile} /><section className="section shell content-wrap"><div className="content-block"><h2>Homes and ownership patterns in {area.name}</h2><p>{area.propertyTypes}</p><p>{area.absence}</p></div><div className="content-block"><h2>Why local oversight matters here</h2><p>{area.risks}</p><p>A regular visit helps establish what is normal for the property, makes changes easier to notice and gives an overseas owner a dated visual record.</p></div><div className="content-block"><h2>What management covers in {area.name}</h2><ul><li>Scheduled inspections, with photographs</li><li>A written status after every visit</li><li>Secure key holding and authorised access</li><li>Pool, garden and cleaning coordination, after you approve the quote</li><li>Arrival preparation</li></ul><p><Link to={"/property-management-algarve/" as any}>Read how second-home management works</Link>, <Link to={"/home-watch-algarve/" as any}>see the inspection</Link> or compare <Link to={"/plans/" as any}>plans</Link>.</p><ButtonLink to="/contact/" event="area_page_cta">Request an assessment in {area.name}</ButtonLink></div><div className="content-block"><h2>Nearby coverage</h2><p>Guardemar also serves {area.nearby}</p><p>Read the local guide <Link to={`/blog/${area.guide.slug}/` as any}>{area.guide.title}</Link>.</p></div></section><FAQSection limit={6} /><AssessmentCta title={`Talk to Guardemar about your ${area.name} property.`} /></> }
+export const Route = createFileRoute('/areas/$area')({
+  loader: ({ params }) => {
+    const area = areas[params.area as keyof typeof areas]
+    if (!area) throw notFound()
+    return { slug: params.area, name: area.name }
+  },
+  head: ({ loaderData }) => {
+    const template = catalogue('en').areaPage
+    const name = loaderData?.name ?? ''
+    return localizedHead('en', fillArea(template.metaTitle, name), fillArea(template.metaDescription, name), `/areas/${loaderData?.slug}/`)
+  },
+  component: () => <AreaView locale="en" slug={Route.useLoaderData().slug} />,
+})

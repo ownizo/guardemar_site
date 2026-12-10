@@ -28,7 +28,7 @@ Look for chalky paint that rubs off on your hand, hairline cracks in render, bub
 
 - **Timing.** Spring and early autumn are usually best: dry, but not at the height of summer heat.
 - **Quotes.** Ask for written quotes that list preparation work, products and number of coats. Preparation matters more than the topcoat.
-- **Condominiums.** In apartments and many developments, façades are a common part. Changes and repairs may need approval from the condominium.
+- **Shared boundaries.** Where a façade or wall is held in common, changes and repairs may need the other owners’ approval.
 - **Water.** Pressure-washing walls before painting uses water and has been restricted in some drought periods. Check current local rules. Read [Algarve garden watering rules](/blog/algarve-garden-watering-rules/).
 - **Scaffolding and height.** Work at height should be carried out by contractors equipped for it.
 

@@ -1,3 +1,5 @@
+import { alternatesFor, localeMeta, localePath, type Locale } from './i18n.ts'
+
 const siteUrl = 'https://guardemar.com'
 const defaultImage = `${siteUrl}/guardemar-og.png`
 
@@ -10,9 +12,10 @@ type PageHeadOptions = {
   noindex?: boolean
   canonicalPath?: string
   alternates?: Array<{ hrefLang: string; path: string }>
+  ogLocale?: string
 }
 
-export function pageHead({ title, description, path, image = defaultImage, type = 'website', noindex = false, canonicalPath, alternates = [] }: PageHeadOptions) {
+export function pageHead({ title, description, path, image = defaultImage, type = 'website', noindex = false, canonicalPath, alternates = [], ogLocale = 'en_GB' }: PageHeadOptions) {
   const canonical = `${siteUrl}${canonicalPath ?? path}`
   const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`
 
@@ -28,7 +31,8 @@ export function pageHead({ title, description, path, image = defaultImage, type 
       { property: 'og:image', content: imageUrl },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: 'GUARDEMAR second-home management in the Western Algarve' },
+      { property: 'og:locale', content: ogLocale },
+      { property: 'og:image:alt', content: 'GUARDEMAR villas in the Western Algarve' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
@@ -41,5 +45,12 @@ export function pageHead({ title, description, path, image = defaultImage, type 
   }
 }
 
-// Add hreflang alternates only once a professionally translated page is
-// live and indexable. Never point them at the noindex placeholder routes.
+export function localizedHead(locale: Locale, title: string, description: string, englishPath: string) {
+  return pageHead({
+    title,
+    description,
+    path: localePath(locale, englishPath),
+    alternates: alternatesFor(englishPath),
+    ogLocale: localeMeta[locale].ogLocale,
+  })
+}

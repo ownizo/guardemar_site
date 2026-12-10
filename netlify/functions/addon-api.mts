@@ -3,7 +3,7 @@ import type { Config } from '@netlify/functions'
 import { z } from 'zod'
 import { addonPaymentDraftSchema, addonRequestSchema, addonReviewSchema, operationalTransitions } from '../../src/lib/portal/addons.ts'
 import { authenticate, HttpError, json, type AuthContext } from './_subscription-shared.mts'
-import { addonServiceCatalogue } from '../../src/config/optional-services.ts'
+import { addonServiceCatalogue, onDemandOnlyServiceIds } from '../../src/config/optional-services.ts'
 import { billingConfiguration, sendAddonPayment } from './_addon-billing.mts'
 import { stripeRequest } from './_subscription-shared.mts'
 import { checked, isStripeHostedCheckoutUrl, requireAddonAccess, sendAddonAdminEmail } from './_addon-shared.mts'
@@ -73,6 +73,7 @@ export async function handleAddonRequest(req: Request, dependencies: { authentic
       if (auth.role !== 'admin') throw new HttpError(403, 'Administrator access is required.')
       const input = addonPaymentDraftSchema.parse(await req.json())
       if (input.serviceCode && !addonServiceCatalogue.some((service) => service.id === input.serviceCode)) throw new HttpError(400, 'Unknown service.')
+      if (input.monthly && onDemandOnlyServiceIds.includes(input.serviceCode as typeof onDemandOnlyServiceIds[number])) throw new HttpError(400, 'Mail Care and Vehicle Care are arranged on demand. They are not sold as subscriptions.')
       const id = checked(await database.rpc('create_addon_payment_draft', { actor: auth.user.id, input }))
       return json({ payment: normalisePayment(checked(await database.from('addon_payments').select(`${paymentsColumns},customer_email,clients(first_name,last_name)`).eq('id', id).single())), ...billingConfiguration() }, { status: 201 })
     }

@@ -120,7 +120,7 @@ The expected calculations are:
 
 | Plan | Billing | Net | VAT 23% | Gross |
 | --- | --- | ---: | ---: | ---: |
-| CARE | Monthly | €79.00 | €18.17 | €97.17 |
+| CARE | Monthly | €79.00 | €18.17 | retired gross, do not publish |
 | CARE | Annual | €853.20 | €196.24 | €1,049.44 |
 | CARE+ | Monthly | €129.00 | €29.67 | €158.67 |
 | CARE+ | Annual | €1,393.20 | €320.44 | €1,713.64 |

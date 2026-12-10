@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { addonServiceCatalogue } from '../../src/config/optional-services.ts'
+import { addonServiceCatalogue, onDemandOnlyServiceIds } from '../../src/config/optional-services.ts'
 import { shoppingPaymentMessage } from '../../src/lib/portal/addons.ts'
 import { checked, isStripeHostedCheckoutUrl } from './_addon-shared.mts'
 import { environment, HttpError, stripeRequest, type AuthContext } from './_subscription-shared.mts'
@@ -109,6 +109,7 @@ export async function sendAddonPayment(auth: AuthContext, paymentId: string, act
   if (!configuration.livePaymentsEnabled) throw new HttpError(409, 'Controlled LIVE add-on tests await approval.', 'ADDON_PAYMENT_APPROVAL_REQUIRED')
   const database = auth.database
   let payment = checked(await database.from('addon_payments').select('*').eq('id', paymentId).single()) as BillingRow
+  if (payment.payment_type === 'monthly' && onDemandOnlyServiceIds.includes(payment.service_code)) throw new HttpError(409, 'Mail Care and Vehicle Care are on demand. A new monthly subscription will not be created.')
   if (payment.payment_category === 'external_provider' && !configuration.externalProviderEnabled) throw new HttpError(409, 'External Provider LIVE accounting activation awaits approval.', 'EXTERNAL_PROVIDER_APPROVAL_REQUIRED')
   const subscription = checked(await database.from('addon_subscriptions').select('*').eq('addon_payment_id', paymentId).maybeSingle()) as BillingRow | null
   if (payment.payment_status === 'paid' || payment.payment_status === 'cancelled' || subscription?.activated_at || ['active','past_due','cancelled','ended'].includes(subscription?.status)) throw new HttpError(409, 'This payment or subscription cannot be recreated or resent.')

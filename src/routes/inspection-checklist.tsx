@@ -1,22 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AlertTriangle, CheckCircle2, CircleAlert } from 'lucide-react'
-import { AssessmentCta, Breadcrumbs, PageHero, ReportPreview } from '@/components/site'
-import { pageHead } from '@/lib/seo'
-
-const categories=[
-  ['Security & access',['Front and secondary doors','Window and shutter condition','Locks and visible forced entry signs','Alarm status where authorised','External gates and garage access']],
-  ['Water & plumbing',['Visible leaks and unusual moisture','Taps, toilets and cisterns','Under-sink inspection','Water heater visual status','Visible pipework and drain smells']],
-  ['Moisture & building condition',['Humidity reading','Damp, mould and condensation','Ceiling and wall stains','Visible cracks and floor condition','Unusual smells']],
-  ['Electrical',['Main power status','Consumer board visual status','Lighting sample','Obvious electrical faults','Appliance indicators where agreed']],
-  ['Air conditioning & ventilation',['Visual unit status','Basic operating test where agreed','Unusual smells','Ventilation','Property airing to client instruction']],
-  ['Kitchen',['Fridge/freezer status where required','Visible appliance issues','Under-sink check','Odours','Visible pest indicators']],
-  ['Bathrooms',['Toilets, taps and showers','Visible seals','Drains','Humidity','Mould indicators']],
-  ['Exterior',['Roof visible from ground level','Terraces, balconies and walls','Gates and driveway','Storm damage and fallen branches','Outdoor furniture and visible drainage problems']],
-  ['Pool',['Water appearance and level','Visible pump indicators','Pool surroundings','Obvious leaks or damage','Visual condition only — not professional pool maintenance']],
-  ['Garden & irrigation',['General condition','Obvious irrigation problems','Fallen trees or branches','Dry areas','Storm damage']],
-  ['Mail',['Mailbox check','Important-looking correspondence notification','Parcel status by arrangement']],
-  ['Report',['Date, time and inspector','Condition summary','Photographs','Issues and priority level','Recommended next action']],
-] as const
-
-export const Route=createFileRoute('/inspection-checklist')({head:()=>pageHead({title:'Holiday Home Inspection Checklist Algarve | Guardemar',description:'See the structured security, water, moisture, electrical, exterior, pool and garden checks used in Guardemar home watch visits.',path:'/inspection-checklist/'}),component:ChecklistPage})
-function ChecklistPage(){return <><Breadcrumbs items={[{label:'Home',to:'/'},{label:'Inspection checklist'}]}/><PageHero eyebrow="Property inspection checklist" title="A consistent check. A useful record. A clear next action." text="The checklist is adapted to each home, but the principle remains the same: observe systematically, record condition and make any concern easy to understand from abroad." aside="A visual, non-invasive condition check designed for continuity — not a technical certification."/><section className="section shell checklist-intro"><div><h2>What the status means</h2><p><strong>GOOD</strong> records no visible concern at the time of the visit. <strong>ATTENTION</strong> identifies a change or issue that should be reviewed. <strong>URGENT</strong> indicates prompt owner contact and appropriate action where safe and authorised.</p></div><div className="status-legend"><span><CheckCircle2/>Good</span><span><CircleAlert/>Attention</span><span><AlertTriangle/>Urgent</span></div></section><section className="section shell"><div className="checklist-grid">{categories.map(([title,items])=><article key={title}><p className="eyebrow">Inspection area</p><h2>{title}</h2><ul>{items.map(item=><li key={item}>{item}</li>)}</ul></article>)}</div><div className="inspection-note"><strong>Important scope note</strong><p>Guardemar inspections are visual, non-invasive and condition-based. They do not replace technical surveys, specialist maintenance or structural, electrical, plumbing, pool or engineering certification, and cannot guarantee detection of concealed defects.</p></div></section><section className="section shell report-section"><div><p className="eyebrow">From checklist to action</p><h2>The owner receives evidence, not a vague reassurance.</h2><p>A report records the property status, category findings, photographs, observations and recommended action after the visit.</p></div><ReportPreview /></section><AssessmentCta title="Put a structured inspection around your property."/></>}
+import { ArticleView, pageSchema } from '@/components/marketing/pages'
+import { articleFor } from '@/i18n'
+import { localizedHead } from '@/lib/seo'
+export const Route = createFileRoute('/inspection-checklist')({
+  head: () => { const article = articleFor('en', 'checklist'); return localizedHead('en', article.metaTitle, article.metaDescription, '/inspection-checklist/') },
+  component: () => <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema('en', 'checklist')) }} /><ArticleView locale="en" page="checklist" /></>,
+})

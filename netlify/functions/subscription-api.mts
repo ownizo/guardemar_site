@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { Config } from '@netlify/functions'
 import { z } from 'zod'
 
-import { annexCAcknowledgementKeys, extractClause, extractFeeScheduleTaxStatement, feeSchedule, parseAnnexCAcknowledgements, subscriptionPlans, subscriptionTerms } from '../../src/config/subscriptions.ts'
+import { annexCAcknowledgementKeys, extractClause, extractFeeScheduleTaxStatement, feeSchedule, legacyPlanSalesOpen, parseAnnexCAcknowledgements, subscriptionPlans, subscriptionTerms } from '../../src/config/subscriptions.ts'
 import { authenticate, HttpError, json, requestIp, requirePropertyAccess, requireSubscriptionAccess, stripeRequest, verifyConfiguredTaxRate, verifyLivePrice, verifyStripePrice } from './_subscription-shared.mts'
 
 const acceptanceInput = z.object({
@@ -71,6 +71,9 @@ async function subscriptionDetails(database: any, id: string, includeAdminEviden
 async function handler(req: Request) {
   const auth = await authenticate(req)
   const path = routePath(req)
+  if (!legacyPlanSalesOpen && req.method === 'POST' && ['accept', 'checkout'].includes(path)) {
+    throw new HttpError(410, 'New home-watch plan subscriptions are closed. Existing accepted service orders continue. Property management is arranged with Guardemar and is not a Stripe subscription.', 'PLAN_SALES_CLOSED')
+  }
 
   if (req.method === 'GET' && path === 'terms') {
     const requestedVersion = new URL(req.url).searchParams.get('version') || subscriptionTerms.version

@@ -43,6 +43,6 @@ Saharan dust can also settle on the surface and the surround. That is an appeara
 
 Pool areas should be left as the owner instructs: gates, covers, chemicals stored as the pool company requires. A home-watch visit should not handle chemicals or climb on fragile covers. If something looks unsafe, the report should say so and the specialist should be called.
 
-Frequency follows the property. A villa whose pool is the main outdoor system may justify more regular oversight than an apartment with no water feature. Compare [plans](/plans/) after an assessment.
+Frequency follows the villa. A pool that is the main outdoor system may justify more regular oversight than a garden alone. Compare [prices](/plans/) after an assessment.
 
 If your Algarve home has a pool that will sit unused, [request a property assessment](/contact/). Guardemar can observe and coordinate; the pool company remains responsible for the water.

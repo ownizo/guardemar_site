@@ -6,7 +6,7 @@ import { pageHead } from '@/lib/seo'
 export const Route = createFileRoute('/ai-assistants')({
   head: () => pageHead({
     title: 'Guardemar for AI Assistants (MCP) | Guardemar',
-    description: 'Connect Claude, ChatGPT or another AI assistant to Guardemar through our MCP server: services, proposals, customer reports and guest support.',
+    description: 'Connect an AI assistant to Guardemar’s MCP server for villa care prices, Alojamento Local, proposals, owner reports and guest stay links.',
     path: '/ai-assistants/',
   }),
   component: () => <StandardPageView pageKey="ai-assistants" />,

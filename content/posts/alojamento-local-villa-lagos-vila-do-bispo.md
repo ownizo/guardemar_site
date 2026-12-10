@@ -21,7 +21,7 @@ The AL regime is set out in Decree-Law 128/2014, which has been amended several 
 - gave municipalities the power to adopt their own AL regulations, including containment areas and areas of sustainable growth
 - confirmed that the registration can be cancelled if the mandatory insurance is missing or invalid
 
-For a detached villa, many of the debates around AL (condominium objections, apartments in city centres) matter less. The municipal rules matter more.
+For a detached villa, many of the debates around AL in a town centre matter less. The municipal rules matter more.
 
 ## Check the municipal position first
 

@@ -16,11 +16,11 @@ This article is a plain-English overview of the main points for owners who are n
 
 Income from Alojamento Local is treated in Portugal as business income, under Category B of personal income tax (IRS). That means opening an activity with the tax authority before the first booking, issuing invoices for stays and filing an annual return.
 
-Owners can, in some cases, opt instead to have AL income from a house or apartment taxed under the rules for rental income (Category F). Whether that option makes sense depends on the figures, and it is one of the first things to discuss with your accountant.
+Owners can, in some cases, opt instead to have AL income from the villa taxed under the rules for rental income (Category F). Whether that option makes sense depends on the figures, and it is one of the first things to discuss with your accountant.
 
 ## The simplified regime
 
-Most individual owners start under the simplified regime. Rather than deducting actual expenses, the tax authority applies a coefficient to gross income to arrive at the taxable amount. For AL in a house or apartment, that coefficient is 0.35, meaning 35% of gross letting income is treated as taxable. A higher coefficient of 0.5 applies to properties in containment areas.
+Most individual owners start under the simplified regime. Rather than deducting actual expenses, the tax authority applies a coefficient to gross income to arrive at the taxable amount. For AL in a dwelling, that coefficient is 0.35, meaning 35% of gross letting income is treated as taxable. A higher coefficient of 0.5 applies to properties in containment areas.
 
 The alternative is organised accounts, where taxable profit is calculated from actual income and expenses with a certified accountant. For a villa with high running costs, it can be worth comparing both.
 

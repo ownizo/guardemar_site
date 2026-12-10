@@ -1,6 +1,6 @@
-# GUARDEMAR — Private Property Care
+# GUARDEMAR — Property care and Alojamento Local
 
-Production website for GUARDEMAR, serving overseas owners of holiday homes and second homes across the Western Algarve, from Carvoeiro to Sagres.
+Production website for GUARDEMAR. Property management and Alojamento Local for villas from Carvoeiro to Sagres, plus booking-only management and on-demand concierge. English, European Portuguese, French and German.
 
 ## Technology
 

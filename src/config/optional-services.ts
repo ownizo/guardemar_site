@@ -34,8 +34,8 @@ export const addonServiceCatalogue = [
     id: 'mail-care',
     name: 'Mail Care',
     icon: 'mail',
-    description: 'Stay on top of important correspondence while you are away. During scheduled Guardemar visits, mail received at the property can be collected and, where requested, securely photographed or scanned for remote review. Originals can be retained, and forwarding can be arranged on request. Correspondence is not opened as a matter of routine, and collection takes place with scheduled attendance unless otherwise agreed.',
-    fee: '€15/month + VAT',
+    description: 'On-demand handling of correspondence at the villa. During an agreed visit, mail can be collected and, where requested, securely photographed or scanned. It is not a monthly subscription. Correspondence is not opened as a matter of routine.',
+    fee: 'On request + VAT',
   },
   {
     id: 'pre-arrival-shopping',
@@ -87,8 +87,8 @@ export const addonServiceCatalogue = [
     id: 'vehicle-care',
     name: 'Vehicle Care',
     icon: 'car',
-    description: 'Agreed visual checks of a vehicle left at the property and, where specifically agreed and legally and operationally permitted, basic measures intended to help keep it ready for your return. This does not include mechanical maintenance, repairs, roadworthiness, a guaranteed battery condition, or moving the vehicle unless separately and expressly approved.',
-    fee: '€25/month + VAT',
+    description: 'An on-demand visual check of a vehicle left at the villa, and, where specifically agreed and legally permitted, basic measures to help keep it ready. It is not a monthly subscription. It does not include mechanical maintenance, repairs, roadworthiness, a guaranteed battery condition, or moving the vehicle unless separately approved.',
+    fee: 'On request + VAT',
   },
   {
     id: 'pool-garden-contractor-check',
@@ -127,6 +127,8 @@ export const addonServiceCatalogue = [
 
 // Marketing and customer requests retain the twelve publicly offered services.
 export const optionalServices: readonly OptionalService[] = addonServiceCatalogue.filter((service) => !('adminOnly' in service && service.adminOnly))
+
+export const onDemandOnlyServiceIds = ['mail-care', 'vehicle-care'] as const
 
 export const optionalServiceGroups = [
   {

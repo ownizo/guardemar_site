@@ -44,7 +44,7 @@ Check your policy for the claim procedure and any time limits. Notify the insure
 
 ## Condominiums
 
-In apartments, the origin of the water and who is responsible may be disputed. Involve the administrator early. Read [condominium insurance vs your own contents policy](/blog/condominium-building-insurance-vs-contents-policy/).
+The origin of the water and who is responsible may be disputed, especially where a neighbour is affected. Involve them early. The insurance guide that used to sit beside this note now points at [property management](/property-management-algarve/).
 
 ## Where Guardemar fits
 

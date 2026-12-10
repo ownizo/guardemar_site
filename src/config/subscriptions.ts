@@ -16,6 +16,27 @@ export const feeSchedule = {
 } as const
 
 // Superseded schedule. Governs Service Orders accepted before 23 November 2026.
+// Draft only. Not seeded as the live fee schedule and not offered for acceptance.
+// Counsel must review both documents before either is published or used.
+export const draftServiceTerms = {
+  version: '3.0-draft',
+  status: 'draft',
+  prepared: '2026-12-10',
+  lawyerReviewRequired: true,
+  title: 'GUARDEMAR — General Terms and Conditions of Service',
+  sha256: '2327f8c859b7f1e128fe89605a0b720f0676adce31ed68d10bc3586c766f59aa',
+  canonicalPath: 'legal/guardemar-general-terms-v3.0-draft.md',
+} as const
+
+export const draftFeeSchedule = {
+  status: 'draft',
+  prepared: '2026-12-10',
+  lawyerReviewRequired: true,
+  title: 'GUARDEMAR — Fee Schedule',
+  sha256: '6b42a844898b6e41f1ed9cc4faf95c3c97e56426859c2c604287a6f2cbb8c725',
+  canonicalPath: 'legal/guardemar-fee-schedule-2026-12-10-draft.md',
+} as const
+
 export const previousFeeSchedule = {
   effectiveDate: '2026-09-05',
   sha256: '0f41a94e894cb6a60af6bd87a433688107a6ae774bf83d420dfc1f0c179a483b',
@@ -60,6 +81,12 @@ export type SubscriptionBillingInterval = 'month' | 'year'
 
 export const annualDiscountPercent = 10
 export const subscriptionCurrency = 'EUR'
+
+// New CARE / CARE+ / COMPLETE sales are closed. Existing accepted service
+// orders, webhooks and the billing portal for those orders stay available.
+// Archived Stripe prices are tolerated for an order that has already activated
+// (see stripe-webhook.mts: requireActive is false once activated_at is set).
+export const legacyPlanSalesOpen = false
 
 export const subscriptionVat = {
   displayName: 'IVA',
