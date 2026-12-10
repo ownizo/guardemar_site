@@ -20,24 +20,33 @@ export type HomeCopy = {
   secondaryCta: string
   territory: string
   servicesTitle: string
+  servicesIntro: string
   cards: Array<{ title: string; text: string; href: string; cta: string }>
-  bookingEyebrow: string
-  bookingTitle: string
-  booking: string[]
-  bookingCta: string
-  microEyebrow: string
-  microTitle: string
-  microIntro: string
-  micro: Array<{ title: string; text: string }>
-  microNote: string
-  microCta: string
-  reportEyebrow: string
-  reportTitle: string
-  reportText: string
-  reportCta: string
   pricesEyebrow: string
   pricesTitle: string
   pricesText: string
+  pricesCta: string
+  howEyebrow: string
+  howTitle: string
+  howSteps: Array<{ title: string; text: string }>
+  howCta: string
+  visitCta: string
+  complementEyebrow: string
+  complementTitle: string
+  bookingTitle: string
+  bookingText: string
+  bookingCta: string
+  microTitle: string
+  microText: string
+  microCta: string
+  areaEyebrow: string
+  areaTitle: string
+  areaText: string
+  areaCta: string
+  founderEyebrow: string
+  founderTitle: string
+  founderText: string
+  founderCta: string
   agentsEyebrow: string
   agentsTitle: string
   agentsText: string
