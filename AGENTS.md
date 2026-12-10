@@ -2,7 +2,7 @@
 
 ## Overview
 
-Production marketing and editorial website for GUARDEMAR, a private property care and home watch company serving the Western Algarve. The site is built with TanStack Start, React 19, TypeScript, Tailwind CSS 4 and Netlify.
+Production marketing and editorial website for GUARDEMAR, property management and Alojamento Local for villas from Carvoeiro to Sagres. The site is built with TanStack Start, React 19, TypeScript, Tailwind CSS 4 and Netlify. Public pages are in English, European Portuguese, French and German.
 
 ## Architecture
 

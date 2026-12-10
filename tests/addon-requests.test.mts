@@ -50,7 +50,7 @@ async function invoke(path: string, method = 'GET', body?: unknown, role = 'cust
 }
 test('canonical catalogue has twelve exact published fees', () => {
   assert.equal(optionalServices.length, 12)
-  assert.deepEqual(optionalServices.map((s) => s.fee), ['€15/month + VAT','€80 + VAT','€25 + VAT','€35 + VAT','€25 + VAT','€50 + VAT','€40 + VAT','€25/month + VAT','€30 + VAT','€40 + VAT','€75 + VAT','€60 + VAT'])
+  assert.deepEqual(optionalServices.map((s) => s.fee), ['On request + VAT','€80 + VAT','€25 + VAT','€35 + VAT','€25 + VAT','€50 + VAT','€40 + VAT','On request + VAT','€30 + VAT','€40 + VAT','€75 + VAT','€60 + VAT'])
   assert.equal(new Set(optionalServices.map((s) => s.id)).size, 12)
   for (const service of optionalServices) assert.equal(addonRequestSchema.parse({ ...generic(), serviceCode: service.id, serviceDetails: service.id === 'pre-arrival-shopping' ? shopping().serviceDetails : service.id === 'airport-transfer-coordination' ? transfer().serviceDetails : {} }).publishedPrice, service.fee)
 })

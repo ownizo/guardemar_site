@@ -26,7 +26,7 @@ Practical issues to consider:
 - **Connectivity.** Some features depend on Wi-Fi or a hub. A power cut or router failure can disable remote control.
 - **Backup access.** Many smart locks still need a physical key as a backup. That key needs managing too.
 - **Salt and weather.** Exterior locks near the sea need to withstand corrosion.
-- **Condominium doors.** In apartments, the building entrance may still need a physical key or fob.
+- **Shared gates.** A gate or entrance shared with neighbours may still need a physical key or fob.
 
 ## Codes are only as good as their management
 

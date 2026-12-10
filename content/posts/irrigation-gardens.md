@@ -33,9 +33,9 @@ Wind blows furniture onto planting. Salt and heat stress exposed hedges. Rural a
 
 After significant rain, look at whether water is ponding against the house or running off as intended — from safe ground, without digging. [Winter in an Algarve holiday home](/blog/winter-algarve-holiday-home/) and [storm checks](/storm-property-checks-algarve/) sit alongside this.
 
-## Apartments are not exempt
+## Terraces and pots are not exempt
 
-A balcony with pots, a shared garden the owner is expected to keep tidy, or a ground-floor patio with a tap can still surprise you. The condominium may handle the communal lawn and not your irrigation tap. Write that boundary down.
+A terrace with pots, a shared garden the owner is expected to keep tidy, or a patio with a tap can still surprise you. A neighbouring owner may handle the communal lawn and not your irrigation tap. Write that boundary down.
 
 ## A simple garden routine
 

@@ -45,12 +45,15 @@ test('annual savings are exactly ten per cent without months-free wording', asyn
   for (const content of subscriptionSources) assert.doesNotMatch(content, /months? free/i)
 })
 
-test('public plan pricing derives from the canonical subscription configuration', async () => {
+test('public property-management prices are the launch coordination fees, not the legacy Stripe plans', async () => {
   const site = await source('../src/config/site.ts')
-  assert.match(site, /import \{ subscriptionPlans \} from '(?:@\/config\/subscriptions|\.\/subscriptions\.ts)'/)
-  assert.match(site, /price: plan\.monthlyAmount \/ 100/)
-  assert.doesNotMatch(site, /price: (79|129|189|81\.3|146\.34|243\.9), annualPrice:/)
-  assert.match(site, /planCard\('care'/)
+  assert.doesNotMatch(site, /subscriptionPlans/)
+  assert.match(site, /price: 70/)
+  assert.match(site, /price: 130/)
+  assert.match(site, /price: 250/)
+  const { plans, withVat } = await import('../src/config/site.ts')
+  assert.deepEqual(plans.map((plan) => plan.price), [70, 130, 250])
+  assert.deepEqual(plans.map((plan) => plan.grossPrice), [withVat(70), withVat(130), withVat(250)])
 })
 
 test('canonical Version 2.5 Terms and Fee Schedule hashes match exact attached documents', async () => {

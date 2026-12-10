@@ -80,7 +80,7 @@ export function PropertyCreateForm({ clients, lockedClient, onCancel, onCreated,
       <label>Locality<input name="locality" required /></label>
       <label>Municipality<input name="municipality" required /></label>
       <label>Country<input name="country" defaultValue="Portugal" required /></label>
-      <label>Property type<select name="propertyType" defaultValue="other"><option value="villa">Villa</option><option value="apartment">Apartment</option><option value="townhouse">Townhouse</option><option value="other">Other</option></select></label>
+      <label>Property type<select name="propertyType" defaultValue="villa"><option value="villa">Villa or quinta</option></select></label>
       <label>Bedrooms <span>Optional</span><input name="bedrooms" type="number" min="0" /></label>
       <label>Bathrooms <span>Optional</span><input name="bathrooms" type="number" min="0" /></label>
       <fieldset className="full-field feature-fields"><legend>Property features</legend><label><input type="checkbox" name="hasPool" />Pool</label><label><input type="checkbox" name="hasGarden" />Garden</label><label><input type="checkbox" name="hasIrrigation" />Irrigation</label><label><input type="checkbox" name="hasAlarm" />Alarm</label></fieldset>

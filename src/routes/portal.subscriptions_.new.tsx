@@ -49,7 +49,12 @@ function humanizeAcknowledgementKey(key: string) {
   return acknowledgementHeadings[key] ?? key.replaceAll(/([A-Z])/g, ' $1').replace(/^./, (char) => char.toUpperCase())
 }
 
-function Page() { return <PrivateGuard area="portal">{(profile) => <Wizard profile={profile} />}</PrivateGuard> }
+function Page() { return <PrivateGuard area="portal">{(profile) => <PlanSalesClosed profile={profile} />}</PrivateGuard> }
+void Wizard
+
+function PlanSalesClosed({ profile }: { profile: PortalProfile }) {
+  return <PrivateShell area="portal" profile={profile} title="New subscriptions are closed" eyebrow="Existing agreements are unchanged"><section className="private-panel"><h2>CARE, CARE+ and COMPLETE are no longer sold</h2><p>Existing accepted service orders stay in this portal and continue on the terms that were accepted. New property management is a monthly coordination fee, paid by bank transfer or card. It is not a Stripe subscription.</p><a className="private-primary" href="/contact/">Contact Guardemar</a></section></PrivateShell>
+}
 
 function downloadCanonicalTerms(documentText: string) {
   const url = URL.createObjectURL(new Blob([documentText], { type: 'text/markdown;charset=utf-8' }))

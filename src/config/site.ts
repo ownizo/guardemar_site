@@ -16,7 +16,7 @@ export const legalEntity = {
 
 export const operationalContact = {
   name: 'GUARDEMAR',
-  descriptor: 'Second-home management',
+  descriptor: 'Property care and Alojamento Local',
   // Base locality only. Guardemar holds client keys, so no street address
   // for the operational base is ever published on the site or in schema.
   address: {
@@ -35,7 +35,7 @@ export const withVat = (net: number) => Math.round(net * (1 + vatRate) * 100) / 
 export const formatEuro = (amount: number) => `€${amount.toLocaleString('en-IE', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`
 export const vatNote = 'Prices include VAT at 23%.'
 
-export const legalLastUpdated = '7 December 2026'
+export const legalLastUpdated = '10 December 2026'
 
 // Official social media profiles (footer icons and schema.org sameAs).
 export const socialProfiles = [
@@ -47,17 +47,17 @@ export const socialProfiles = [
 export const business = {
   name: 'GUARDEMAR',
   descriptor: operationalContact.descriptor,
-  tagline: "Here when you're away.",
+  tagline: 'Villas, properly looked after.',
   phone: legalEntity.phone,
   phoneHref: `tel:${legalEntity.phone.replace(/\s/g, '')}`,
   email: legalEntity.contactEmail,
   emailHref: `mailto:${legalEntity.contactEmail}`,
-  whatsapp: `https://wa.me/${legalEntity.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hello Guardemar, I would like to know more about caring for my home in the Algarve.')}`,
+  whatsapp: `https://wa.me/${legalEntity.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hello Guardemar, I would like to talk about a villa in the Algarve.')}`,
   addressLines: operationalContact.address.addressLines,
   territory: 'Western Algarve — from Carvoeiro to Sagres.',
   schema: { '@context': 'https://schema.org', '@graph': [
-    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Private estate care for villas and second homes in the Western Algarve, Portugal: documented inspections, controlled key holding and oversight of contractors and household staff; GUARDEMAR HOSTING manages holiday letting for a small number of luxury villas and quintas between Lagos and Sagres.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', priceRange: '€100–€300 per month incl. VAT; private estates and hosting by proposal', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
-    { '@type': 'WebSite', '@id': 'https://guardemar.com/#website', url: 'https://guardemar.com', name: 'GUARDEMAR', publisher: { '@id': 'https://guardemar.com/#business' }, inLanguage: 'en-GB' },
+    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Property management and Alojamento Local management for villas in the Western Algarve, from Carvoeiro to Sagres: garden, pool, cleaning and repair coordination, plus bookings and guests where the owner lets the villa. Booking-only management and on-demand concierge sit alongside.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', priceRange: '€86–€308 per month incl. VAT; letting by proposal', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
+    { '@type': 'WebSite', '@id': 'https://guardemar.com/#website', url: 'https://guardemar.com', name: 'GUARDEMAR', publisher: { '@id': 'https://guardemar.com/#business' }, inLanguage: ['en-GB', 'pt-PT', 'fr', 'de'] },
   ] },
 }
 
@@ -75,68 +75,63 @@ export const founder = {
     jobTitle: 'Founder',
     worksFor: { '@id': 'https://guardemar.com/#business' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Hertfordshire' },
-    knowsAbout: ['Second-home management', 'Risk management', 'International business', 'Travel technology'],
+    knowsAbout: ['Property management', 'Alojamento Local', 'Risk management', 'International business', 'Travel technology'],
   },
 } as const
 
 export const navigation = [
-  { label: 'Management', href: '/property-management-algarve/' },
-  { label: 'Inspections', href: '/home-watch-algarve/' },
-  { label: 'Plans', href: '/plans/' },
+  { label: 'Property care', href: '/property-management-algarve/' },
+  { label: 'Alojamento Local', href: '/hosting/' },
+  { label: 'Bookings', href: '/booking-management/' },
+  { label: 'Prices', href: '/plans/' },
   { label: 'Areas', href: '/areas/' },
-  { label: 'For agents', href: '/for-agents/' },
-  { label: 'How it works', href: '/how-it-works/' },
 ] as const
 
 export const footerLinks = [
   ...navigation,
-  { label: 'Hosting', href: '/hosting/' },
-  { label: 'Insights', href: '/blog/' },
   { label: 'Services', href: '/services/' },
+  { label: 'How it works', href: '/how-it-works/' },
+  { label: 'For agents', href: '/for-agents/' },
+  { label: 'Insights', href: '/blog/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'AI assistants', href: '/ai-assistants/' },
 ] as const
 
-export const trustPoints = ['Documented visits', 'Coded key holding', 'One accountable person', 'Staff and contractor coordination', 'Quotes approved by you first', 'Strict confidentiality']
+export const trustPoints = ['Villas only', 'Visits with a photo report', 'One accountable person', 'Trades coordinated, not replaced', 'Quotes approved by you first', 'Carvoeiro to Sagres']
 
-const planCard = (code: keyof typeof subscriptionPlans, visits: string, visitsPerYear: string, description: string, highlights: string[]) => {
-  const plan = subscriptionPlans[code]
-  return { name: plan.name, visits, visitsPerYear, price: plan.monthlyAmount / 100, annualPrice: plan.yearlyAmount / 100, annualSaving: plan.annualDiscountAmount / 100, grossPrice: withVat(plan.monthlyAmount / 100), grossAnnualPrice: withVat(plan.yearlyAmount / 100), grossAnnualSaving: withVat(plan.annualDiscountAmount / 100), description, highlights, items: plan.scope }
-}
-
+// Launch prices for property management. Net is the commercial figure; public
+// pages show the VAT-inclusive amount alongside, as required for consumers.
 export const plans = [
-  planCard('care', '1 documented visit per month', '12 visits a year', 'Monthly oversight for a well-kept home with straightforward systems.', ['Secure, coded key holding', 'Interior and exterior inspection', 'Dated photo report after every visit', 'Immediate notification of any issue']),
-  planCard('care_plus', '2 documented visits per month', '24 visits a year', 'Closer oversight for villas with pools, gardens and more to watch.', ['Everything in CARE', 'Ventilation, water and drainage checks', 'Pool, irrigation and gate checks', 'Contractor access and pre-arrival check']),
-  planCard('complete', 'Minimum 1 documented visit per week', '52+ visits a year', 'A weekly presence for larger villas with more systems, staff and contractors to coordinate.', ['Everything in CARE+', 'Priority response and post-storm inspection', 'Maintenance oversight and reminders', 'Arrival preparation and monthly condition summary']),
+  { id: 'monthly', name: 'Monthly visit', visits: '1 visit a month', visitsPerYear: '12 visits a year', price: 70, grossPrice: withVat(70), description: 'A monthly presence for a villa whose garden, pool and house need a steady eye.', highlights: ['One coordination visit a month', 'Dated photo report after the visit', 'Garden, pool and cleaning companies coordinated', 'Repairs arranged only after you approve the quote'], items: ['Scheduled visit and photo report', 'Access for the gardener, pool company and cleaners you use', 'A written note of anything that needs a decision', 'Repair and maintenance coordination after your approval'] },
+  { id: 'fortnightly', name: 'Twice monthly', visits: '2 visits a month', visitsPerYear: '24 visits a year', price: 130, grossPrice: withVat(130), description: 'Closer coordination for a villa with a pool, a garden and more people coming and going.', highlights: ['Two coordination visits a month', 'Everything in the monthly visit', 'Follow-up after pool, garden or cleaning visits', 'A pre-arrival check when you are travelling'], items: ['Two scheduled visits and photo reports', 'Follow-up after contractor visits', 'Pre-arrival check of water, power, pool and garden', 'Repair coordination after your approval'] },
+  { id: 'weekly', name: 'Weekly visit', visits: '1 visit a week', visitsPerYear: '52 visits a year', price: 250, grossPrice: withVat(250), description: 'A weekly presence for a larger villa with more systems, staff and contractors to keep in step.', highlights: ['A coordination visit every week', 'Everything in the twice-monthly visit', 'Priority after storms, when access is safe', 'A short monthly condition note'], items: ['Weekly visit and photo report', 'Coordination of household staff and contractors', 'Priority post-storm visual check', 'Monthly written condition note'] },
 ] as const
 
-export const documentedVisitDefinition = 'Every documented visit is an on-site inspection by Guardemar, followed by a dated photo report with the status of each area, sent to you the same day.'
+export const documentedVisitDefinition = 'Each visit is time on the property by Guardemar, followed by a dated photo report sent the same day. The visit is how we coordinate the garden, the pool, the cleaning and any repair you have approved.'
 
-// Bespoke tier, quoted after a private assessment. Not sold online and not a Stripe plan.
-export const privateEstate = {
-  name: 'GUARDEMAR PRIVATE ESTATE',
-  visits: 'Visit schedule set to the estate',
-  pricing: 'By private proposal',
-  description: 'For estates, large villas and collections that need a single accountable person on the ground.',
-  highlights: ['Bespoke visit schedule, including several visits a week', 'Coordination of household staff, gardeners and pool teams', 'Independent, dated records of renovation works', 'Annual preventive maintenance plan for every system', 'A complete evidence file of every visit', 'Quarterly condition review'],
+export const coordinationBilling = 'The coordination fee is paid each month by bank transfer or card. It is not a subscription. Gardeners, pool companies, cleaners and other trades are billed separately at their own cost, with no surcharge. The coordination fee covers the cost of taking payment.'
+
+// Alojamento Local management. Property care, plus bookings, guests and the
+// legal requirements of AL. Commission is quoted per villa. Villas from
+// Carvoeiro to Sagres. No annual intake cap.
+export const hosting = {
+  name: 'Alojamento Local',
+  path: '/hosting/',
+  territory: 'From Carvoeiro to Sagres',
+  pricing: 'Commission by proposal',
+  acceptance: 'Every villa is accepted after an on-site visit and a written proposal.',
+  description: 'Property management plus bookings, guests and the legal requirements of Alojamento Local, for villas from Carvoeiro to Sagres.',
+  criteria: ['Detached villa or rural quinta', 'Private pool or a garden that needs regular care', 'Located from Carvoeiro to Sagres', 'Alojamento Local registration, or a clear route to obtaining one'],
+  highlights: ['Everything in property management', 'Listings, pricing and the calendar', 'Guest messages, check-in and check-out', 'Housekeeping coordinated between stays', 'Alojamento Local requirements followed with you', 'A photo report after each stay', 'Commission agreed in the proposal'],
+  notIncluded: ['Regulated technical work, which stays with licensed trades', 'Tax returns, fiscal representation or legal advice', 'A surcharge on gardener, pool or cleaning invoices'],
 } as const
 
-// GUARDEMAR HOSTING: managed holiday letting for a small number of luxury
-// villas and rural quintas between Lagos and Sagres. No published price:
-// every property is quoted case by case, and only after Guardemar has
-// accepted it following an on-site survey and a commercial assessment.
-export const hosting = {
-  name: 'GUARDEMAR HOSTING',
-  path: '/hosting/',
-  territory: 'Between Lagos and Sagres',
-  pricing: 'Fees set case by case, by private proposal',
-  capacity: 'Three to five new properties a year',
-  acceptance: 'Every property is subject to acceptance by Guardemar following an on-site survey and a commercial assessment of the property.',
-  description: 'Full holiday-letting management for a small number of luxury villas and rural quintas between Lagos and Sagres, run to the same standard as our private care.',
-  criteria: ['Luxury detached villa or rural quinta', 'Minimum of three bedrooms', 'Private pool and well-kept outdoor areas', 'Located between Lagos and Sagres, including the rural interior', 'Valid Alojamento Local registration, or a clear route to obtaining one', 'Finished and equipped to a high standard, or an owner willing to bring it there'],
-  highlights: ['Preparation, styling advice and professional photography', 'Listings, direct enquiries, pricing and calendar', 'Guest screening before every confirmed stay', 'In-person check-in and check-out, every time', 'Hotel-standard housekeeping and linen', 'Inspection and dated photo report after every stay', 'Maintenance and contractor coordination', 'Monthly owner statement and annual review'],
-  notIncluded: ['Apartments, townhouses and semi-detached homes', 'Properties outside the Lagos to Sagres area', 'Regulated technical work, which stays with licensed trades', 'Fiscal representation, tax returns or legal advice', 'Hosting without an on-site survey first'],
+export const bookingManagement = {
+  name: 'Booking management',
+  path: '/booking-management/',
+  pricing: 'A percentage of each booking, agreed case by case',
+  description: 'We run the online reservations. Your own local team looks after the guests and the house.',
 } as const
 
 export const services = [
@@ -144,24 +139,20 @@ export const services = [
 ]
 
 export const faqs = [
-  ['Is Guardemar a property management company?', 'Yes — for second homes you use yourself. We look after the house while you are away: scheduled inspections, key holding, a written photo report after every visit, and coordination of the pool, garden or cleaning companies you already use. Holiday letting is handled separately, through GUARDEMAR HOSTING, for a small number of luxury villas and quintas between Lagos and Sagres.'],
-  ['What is a home watch visit?', 'It is the scheduled inspection at the heart of every plan: a walk-through of the property, photographs and a written status of good, attention or urgent for each area.'],
-  ['How often do you visit?', 'Each plan has a fixed visit frequency: CARE includes one documented visit per month, CARE+ two per month and COMPLETE a minimum of one per week. After the initial assessment we confirm which plan suits the house. Estates and properties with household staff receive a Private Estate proposal.'],
-  ['What happens if you find a leak?', 'We photograph it, tell you straight away, take the reasonable first steps you have agreed to limit the damage and, with your approval, bring in a qualified plumber.'],
-  ['Can you arrange a plumber or electrician?', 'Yes. We coordinate licensed, qualified tradespeople — or the ones you already trust — and send you their quote before any work starts. The technical work itself is always done by them.'],
-  ['Can you let contractors into my property?', 'Yes, with your prior authorisation. We open up, record who attended and can check and photograph the property afterwards.'],
-  ['How do you hold keys?', 'Keys are coded rather than labelled with an address, stored securely and used only for purposes you have authorised. Every use is recorded.'],
-  ['Do you check pools and gardens?', 'Yes, visually: water condition, equipment, irrigation and obvious problems. Pool maintenance and gardening stay with your providers, and we coordinate them.'],
-  ['Can you prepare the house before we arrive?', 'Yes. A pre-arrival check, included in CARE+ and COMPLETE, covers ventilation, water, power, hot water, air conditioning, pool and garden, so any problem is raised while there is still time to fix it.'],
-  ['Do you check the house after a storm?', 'Yes. CARE+ includes a visual check after severe weather, and COMPLETE gives those checks priority. We go as soon as access is safe; for CARE, a storm check can be added as an optional service.'],
-  ['What does the report look like?', 'A digital report for every visit: date and time, the status of each area, photographs, observations and a recommended next step. You can see past reports in the client portal at any time.'],
+  ['What is property management with Guardemar?', 'It is the maintenance of the villa: the garden, the pool, the cleaning, and repairs coordinated with licensed trades. We visit on the agreed rhythm, send a photo report, and let your providers in. We do not do the technical work ourselves.'],
+  ['What does Alojamento Local management add?', 'Everything in property management, plus bookings, guests and the legal requirements of Alojamento Local. Commission is set in a proposal for that villa. The area is the same: Carvoeiro to Sagres.'],
+  ['How often do you visit?', 'Property management is published at three rhythms: one visit a month, two visits a month, or a weekly visit. The right rhythm is confirmed after we have seen the villa.'],
+  ['How do I pay?', 'The coordination fee is paid each month by bank transfer or card. It is not a subscription. Garden, pool, cleaning and repair invoices are paid separately at the provider’s cost, with no surcharge. The coordination fee covers the cost of taking payment.'],
+  ['Do you add a fee for paying by card?', 'No. There is no separate charge for the payment method. The coordination fee is the same whether you pay by bank transfer or by card.'],
+  ['What happens if you find a leak?', 'We photograph it, tell you straight away, take the first steps you have already authorised, and, with your approval, bring in a qualified plumber.'],
+  ['Can you arrange a plumber or electrician?', 'Yes. We coordinate licensed trades, or the people you already trust, and send you their quote before any work starts. The technical work is theirs.'],
+  ['Which villas do you take?', 'Villas and rural quintas from Carvoeiro to Sagres. We do not take other property types.'],
   ['Which areas do you cover?', 'The Western Algarve, from Carvoeiro to Sagres, including Ferragudo, Portimão, Alvor, Lagos, Praia da Luz, Burgau, Salema and Vila do Bispo.'],
-  ['What kind of homes do you look after?', 'Mainly villas, country houses and estates in private use, often with pools, gardens, technical systems or household staff. We take on a limited number of properties so that every house is known in detail.'],
-  ['Is my information kept confidential?', 'Yes. Keys are coded, never labelled with an address, client and property details are shared only with people you have authorised, and we do not use your home or your name in marketing.'],
-  ['Can you work with my existing gardener or pool company?', 'Yes, and we encourage it. We coordinate access and communication with the people who already know the house.'],
-  ['What happens in an emergency?', 'We attend to see what is happening, contact you and call the right emergency or specialist service with your authorisation. We are a small local team, so emergency attendance depends on availability rather than a 24/7 guarantee.'],
-  ['Is there a minimum contract term?', 'Yes. Plans run on a 12-month service agreement. You can pay monthly, or annually in advance with a 10% discount. Renewal and ending terms are set out in the Service Order and General Terms.'],
-  ['Do you manage holiday rentals?', 'Only through GUARDEMAR HOSTING, a separate and deliberately small service for luxury villas and rural quintas with at least three bedrooms between Lagos and Sagres. Each property is accepted only after an on-site survey and a commercial assessment, and fees are set case by case. Our CARE, CARE+, COMPLETE and Private Estate plans remain for homes in private use.'],
+  ['Can you work with my existing gardener or pool company?', 'Yes. We coordinate access and communication with the people who already know the house. Their invoices are passed on at cost.'],
+  ['What is booking management only?', 'We manage the online reservations, changes and cancellations. Your own local team handles arrivals, housekeeping and the property. The fee is a percentage of each booking, agreed for that villa.'],
+  ['What are Micro-Services?', 'On-demand concierge: bike hire, boat trips, a private chef, babysitting and pre-arrival groceries. We confirm the provider, the price and the cancellation terms before you approve.'],
+  ['Is my information kept confidential?', 'Yes. Keys are coded, never labelled with an address. Details are shared only with people you have authorised, and we do not use your home or your name in marketing.'],
+  ['Do you give legal or tax advice?', 'No. For Alojamento Local we follow the practical requirements of the registration with you. Tax returns, fiscal representation and legal advice stay with your own advisers.'],
 ] as const
 
 export const planFaqs = [
@@ -173,15 +164,14 @@ export const planFaqs = [
 ] as const
 
 export const areas = {
-  carvoeiro: { name: 'Carvoeiro', profile: 'Clifftop villas, established residential developments and apartments used seasonally by international owners.', propertyTypes: 'Detached villas with pools and landscaped gardens are common around Carvoeiro, alongside apartments and townhouses in managed developments. Each creates a different access and oversight routine.', risks: 'Pool and irrigation faults, coastal humidity, vacant-period plumbing issues and exterior wear can develop quietly between visits.', absence: 'Many homes are occupied intensively during holiday periods and then stand quiet for several weeks or months, making a documented baseline particularly useful.', nearby: 'Ferragudo, Lagoa, Portimão and surrounding coastal communities.', guide: { slug: 'looking-after-second-home-carvoeiro', title: 'Looking After a Second Home in Carvoeiro' } },
-  ferragudo: { name: 'Ferragudo', profile: 'Village homes, riverside apartments and villas on the slopes above the Arade, many used as seasonal second homes.', propertyTypes: 'Traditional village properties can have compact access and shared walls, whilst hillside villas add gates, terraces, pools and gardens. Riverside apartments may also depend on condominium access arrangements.', risks: 'Marine air, shutters, external metalwork, visible drainage and longer vacant periods are practical inspection priorities.', absence: 'Properties may be busy during summer and quiet for extended periods outside peak visits, when a scheduled local check provides a current visual record.', nearby: 'Carvoeiro, Lagoa, Portimão and surrounding Arade communities.', guide: { slug: 'ferragudo-riverside-hillside-villas', title: 'Ferragudo Riverside and Hillside Villas' } },
-  portimao: { name: 'Portimão', profile: 'A varied mix of city apartments, riverside homes and properties around Praia da Rocha, often with shared building systems.', propertyTypes: 'City apartments may depend on condominium access and shared services, whilst riverside and coastal homes add balconies, shutters and marine exposure.', risks: 'Mail accumulation, water leaks, ventilation and coordination with condominium or building management are common priorities.', absence: 'Owners may use these homes for shorter visits throughout the year, so access instructions and a current property record help between stays.', nearby: 'Alvor, Ferragudo, Carvoeiro and Lagos.', guide: { slug: 'empty-apartments-portimao-praia-da-rocha', title: 'Empty Apartments in Portimão and Praia da Rocha' } },
-  alvor: { name: 'Alvor', profile: 'Modern apartments, resort properties and villas close to the estuary and coast, many occupied only during part of the year.', propertyTypes: 'The local mix includes apartments in shared developments, townhouses and villas with pools or gardens. Exterior responsibilities should be clear where a condominium or resort operator is involved.', risks: 'Marine air, humidity, balconies, shutters and seasonal vacancy all benefit from structured visual checks.', absence: 'Seasonal ownership often creates long quiet periods outside summer and shorter gaps between winter visits.', nearby: 'Portimão, Mexilhoeira Grande, Lagos and surrounding communities.', guide: { slug: 'caring-for-second-home-alvor', title: 'Caring for a Second Home in Alvor' } },
-  lagos: { name: 'Lagos', profile: 'Historic-centre apartments, marina properties and contemporary villas across Porto de Mós, Boavista and nearby residential areas.', propertyTypes: 'Apartments in the historic centre and Lagos Marina have different access and shared-building considerations from townhouses and villas in Porto de Mós, Boavista, Meia Praia, Odiáxere or Bensafrim.', risks: 'Different property types bring different needs: condominium access, coastal exposure, pool systems, gardens and longer vacant periods.', absence: 'International owners often combine several longer stays with months abroad. A repeatable inspection record helps distinguish a new issue from the property’s normal condition.', nearby: 'Porto de Mós, Meia Praia, Praia da Luz, Alvor, Odiáxere, Bensafrim and Burgau.', guide: { slug: 'second-home-lagos-maintenance-guide', title: 'Owning a Second Home in Lagos: A Practical Maintenance Guide' } },
-  'praia-da-luz': { name: 'Praia da Luz', profile: 'An established international second-home community with coastal villas, townhouses and apartments, many with pools or gardens.', propertyTypes: 'Homes range from lock-up-and-leave apartments to detached villas with irrigation, external gates and pool equipment. The inspection scope should match those moving parts.', risks: 'Coastal humidity, Atlantic weather, seasonal vacancy, irrigation and pool condition are particularly relevant for absentee owners.', absence: 'Properties can be occupied regularly in summer yet remain closed for long stretches outside holiday periods, when airflow, visible moisture and exterior condition need attention.', nearby: 'Lagos, Porto de Mós, Burgau and Espiche.', guide: { slug: 'property-care-praia-da-luz-guide', title: 'Property Care in Praia da Luz: A Guide for Overseas Owners' } },
-  burgau: { name: 'Burgau', profile: 'Village properties, hillside villas and modern homes in a smaller coastal setting popular with overseas owners.', propertyTypes: 'Compact village homes may have constrained access, whilst hillside villas add terraces, pools, gardens and more exposed external areas.', risks: 'Salt-laden air, access coordination, shutter condition and longer quiet-season vacancies merit a reliable local presence.', absence: 'A smaller village environment can feel reassuring, but a second home may still remain unopened outside holiday periods without a structured check.', nearby: 'Praia da Luz, Salema, Barão de São Miguel and Lagos.', guide: { slug: 'home-watch-burgau-salema', title: 'Home Watch in Burgau and Salema' } },
-  salema: { name: 'Salema', profile: 'Coastal apartments and villas, including elevated properties that may be unoccupied outside holiday visits.', propertyTypes: 'Apartments near the village and elevated villas face different access, drainage and exterior responsibilities, particularly where pools or terraced gardens are present.', risks: 'Atlantic exposure, salt, wind-driven rain, exterior drainage and the practical distance from an owner abroad can make early reporting valuable.', absence: 'Seasonal use can leave homes quiet through unsettled winter periods, when remote owners benefit from dated photographs and clear issue priority.', nearby: 'Burgau, Figueira, Vila do Bispo and Praia da Luz.', guide: { slug: 'home-watch-burgau-salema', title: 'Home Watch in Burgau and Salema' } },
-  'vila-do-bispo': { name: 'Vila do Bispo', profile: 'Village homes, rural properties and coastal second homes spread across a broad, less densely developed municipality.', propertyTypes: 'The area includes traditional village properties, detached rural homes and coastal villas, sometimes with longer drives, external land or multiple access points.', risks: 'Distance between properties, wind, weather exposure, gardens and longer vacancy periods increase the value of planned inspections.', absence: 'Owners living abroad may have fewer informal eyes nearby, making agreed access, contractor attendance and documented follow-up more important.', nearby: 'Salema, Raposeira, Sagres and the surrounding west coast.', guide: { slug: 'rural-village-homes-vila-do-bispo', title: 'Rural and Village Homes in Vila do Bispo' } },
-  sagres: { name: 'Sagres', profile: 'Apartments, townhouses and detached homes in one of the Algarve’s most Atlantic-exposed locations.', propertyTypes: 'Properties range from village apartments to detached homes with gardens and exposed external areas. Shutters, gates, terraces and drainage deserve a consistent visual record.', risks: 'Strong wind, salt, driving rain and seasonal vacancy make exterior condition, shutters, drainage and post-weather checks especially relevant.', absence: 'Remote ownership and winter weather can coincide with long periods when nobody would otherwise enter the home.', nearby: 'Vila do Bispo, Raposeira, Salema and west-coast communities by assessment.', guide: { slug: 'property-care-sagres-west-coast', title: 'Property Care in Sagres and the West Coast' } },
+  carvoeiro: { name: 'Carvoeiro', profile: 'Clifftop villas and landscaped gardens used by owners who live abroad for much of the year.', propertyTypes: 'Detached villas with pools and gardens. Guardemar looks after villas here, not other property types.', risks: 'Pool and irrigation faults, coastal humidity and exterior wear can develop quietly between visits.', absence: 'Many villas are full in holiday weeks and quiet for long stretches afterwards.', nearby: 'Ferragudo, Lagoa, Portimão and the coast between them.', guide: { slug: 'salt-air-shutters-outdoor-metalwork-algarve', title: 'Salt Air, Shutters and Outdoor Metalwork' } },
+  ferragudo: { name: 'Ferragudo', profile: 'Hillside villas above the Arade, with gates, terraces, pools and gardens.', propertyTypes: 'Detached and hillside villas. Shared walls and compact village houses are outside the service.', risks: 'Marine air, shutters, external metalwork and visible drainage need a regular look.', absence: 'Summer is busy. The months after are often quiet, which is when the garden and the pool still need someone.', nearby: 'Carvoeiro, Lagoa, Portimão and the Arade.', guide: { slug: 'salt-air-shutters-outdoor-metalwork-algarve', title: 'Salt Air, Shutters and Outdoor Metalwork' } },
+  portimao: { name: 'Portimão', profile: 'Villas around Praia da Rocha and the residential edges of Portimão, with pools, shutters and marine exposure.', propertyTypes: 'Detached villas. Guardemar does not manage homes inside shared buildings.', risks: 'Salt air, shutters, balconies on a villa and the coordination of pool and garden companies.', absence: 'Owners often use these villas in shorter stays through the year, with quiet weeks between.', nearby: 'Alvor, Ferragudo, Carvoeiro and Lagos.', guide: { slug: 'exterior-painting-salt-air-algarve', title: 'Exterior Painting and Upkeep in a Salt-Air Climate' } },
+  alvor: { name: 'Alvor', profile: 'Villas near the estuary and the coast, many with a pool or a garden and long quiet months outside summer.', propertyTypes: 'Detached villas with pools or gardens.', risks: 'Marine air, humidity, shutters and a pool left between visits.', absence: 'Seasonal use leaves long quiet periods outside summer.', nearby: 'Portimão, Mexilhoeira Grande, Lagos and the coast between them.', guide: { slug: 'leaving-pool-while-away-algarve', title: 'Leaving a Pool While You Are Away' } },
+  lagos: { name: 'Lagos', profile: 'Contemporary villas across Porto de Mós, Boavista, Meia Praia, Odiáxere and Bensafrim.', propertyTypes: 'Detached villas with pools, gardens and gates. The historic centre is outside this service.', risks: 'Coastal exposure, pool plant, irrigation and longer periods with nobody in the house.', absence: 'Owners often combine a few longer stays with months abroad.', nearby: 'Porto de Mós, Meia Praia, Praia da Luz, Alvor, Odiáxere, Bensafrim and Burgau.', guide: { slug: 'alojamento-local-villa-lagos-vila-do-bispo', title: 'Alojamento Local for a Villa in Lagos or Vila do Bispo' } },
+  'praia-da-luz': { name: 'Praia da Luz', profile: 'An established community of coastal villas, many with pools, irrigation and gates.', propertyTypes: 'Detached villas with outdoor systems. That is the property Guardemar takes on here.', risks: 'Coastal humidity, Atlantic weather, irrigation and pool condition.', absence: 'Villas can be lived in through summer and closed for long stretches afterwards.', nearby: 'Lagos, Porto de Mós, Burgau and Espiche.', guide: { slug: 'leaving-pool-while-away-algarve', title: 'Leaving a Pool While You Are Away' } },
+  burgau: { name: 'Burgau', profile: 'Hillside villas above a small coastal village, with terraces, pools and gardens in the salt air.', propertyTypes: 'Hillside and detached villas with outdoor areas.', risks: 'Salt-laden air, shutters and access that has to be arranged before a contractor can work.', absence: 'A small village can feel looked-after, and a villa can still sit closed for months.', nearby: 'Praia da Luz, Salema, Barão de São Miguel and Lagos.', guide: { slug: 'leaving-pool-while-away-algarve', title: 'Leaving a Pool While You Are Away' } },
+  salema: { name: 'Salema', profile: 'Elevated villas west of the village, exposed to wind, salt and winter rain.', propertyTypes: 'Detached villas with terraces, pools or gardens.', risks: 'Atlantic exposure, salt, wind-driven rain and exterior drainage.', absence: 'Seasonal use leaves villas quiet through unsettled winter weeks.', nearby: 'Burgau, Figueira, Vila do Bispo and Praia da Luz.', guide: { slug: 'saharan-dust-calima-algarve-homes', title: 'Saharan Dust and Calima on Algarve Homes' } },
+  'vila-do-bispo': { name: 'Vila do Bispo', profile: 'Rural quintas and coastal villas spread across a wide municipality, often with land and a longer drive.', propertyTypes: 'Detached rural homes and coastal villas, including quintas.', risks: 'Wind, weather, gardens and the distance between properties.', absence: 'Owners abroad often have fewer informal eyes nearby, so the visit and the contractor access matter more.', nearby: 'Salema, Raposeira, Sagres and the west coast.', guide: { slug: 'alojamento-local-villa-lagos-vila-do-bispo', title: 'Alojamento Local for a Villa in Lagos or Vila do Bispo' } },
+  sagres: { name: 'Sagres', profile: 'Detached villas on one of the most Atlantic stretches of the Algarve.', propertyTypes: 'Detached villas with gardens, shutters and exposed external areas.', risks: 'Strong wind, salt, driving rain and drainage after winter weather.', absence: 'Remote ownership and winter weather often coincide with long periods when nobody enters the villa.', nearby: 'Vila do Bispo, Raposeira, Salema and the west coast.', guide: { slug: 'salt-air-shutters-outdoor-metalwork-algarve', title: 'Salt Air, Shutters and Outdoor Metalwork' } },
 } as const
-import { subscriptionPlans } from './subscriptions.ts'

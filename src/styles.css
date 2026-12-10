@@ -14,7 +14,10 @@ button,input,select,textarea { font:inherit; }
 .header-inner { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
 .wordmark { display:flex; align-items:center; flex:0 0 auto; }
 .wordmark img { display:block; width:180px; height:auto; }
-.main-nav { display:flex; align-items:center; gap:1.5rem; font-size:.82rem; font-weight:600; }
+.main-nav { display:flex; align-items:center; gap:1.15rem; font-size:.82rem; font-weight:600; }
+.lang-switcher { display:flex; gap:.45rem; font-size:.72rem; letter-spacing:.04em; }
+.lang-switcher a { color:var(--slate); }
+.lang-switcher a[aria-current="true"] { color:var(--navy); }
 .main-nav>a:not(.nav-cta) { padding:2rem 0; border-bottom:2px solid transparent; }
 .main-nav>a.active { color:var(--ocean); border-color:var(--ocean); }
 .nav-cta { background:var(--navy); color:#fff; padding:.85rem 1rem; }

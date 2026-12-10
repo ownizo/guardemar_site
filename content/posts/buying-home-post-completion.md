@@ -29,7 +29,7 @@ Take dated photographs and notes. They are useful for your lawyer's questions no
 
 ## Documents to ask your lawyer about
 
-Your lawyer will run the legal checks, but it helps to know what to ask for. Typical documents include the land registry certificate (*certidão permanente*), the tax registration (*caderneta predial*), the habitation licence (*licença de utilização*), the energy certificate, and — for apartments and managed developments — the condominium's statement of any outstanding charges and recent meeting minutes. Ask whether any extensions, pools or annexes appear on the approved plans.
+Your lawyer will run the legal checks, but it helps to know what to ask for. Typical documents include the land registry certificate (*certidão permanente*), the tax registration (*caderneta predial*), the habitation licence (*licença de utilização*), the energy certificate, and, where the land is held with other owners, their statement of any outstanding charges and recent meeting minutes. Ask whether any extensions, pools or annexes appear on the approved plans.
 
 ## After completion: before you return abroad
 

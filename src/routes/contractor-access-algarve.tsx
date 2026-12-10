@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { DeepServicePage } from '@/components/service-page'
-import { servicePages } from '@/config/services'
-import { pageHead } from '@/lib/seo'
-const service = servicePages['contractor-access-algarve']
-export const Route = createFileRoute('/contractor-access-algarve')({ head: () => pageHead({ title: service.seoTitle, description: service.description, path: `/${service.slug}/` }), component: () => <DeepServicePage service={service} /> })
+import { ArticleView, pageSchema } from '@/components/marketing/pages'
+import { articleFor } from '@/i18n'
+import { localizedHead } from '@/lib/seo'
+export const Route = createFileRoute('/contractor-access-algarve')({
+  head: () => { const article = articleFor('en', 'contractor'); return localizedHead('en', article.metaTitle, article.metaDescription, '/contractor-access-algarve/') },
+  component: () => <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema('en', 'contractor')) }} /><ArticleView locale="en" page="contractor" /></>,
+})

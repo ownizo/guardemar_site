@@ -28,7 +28,7 @@ A plumber can only act once they have access and know what they may do. If you h
 
 ## 4. Tell the neighbours or condominium where relevant
 
-In apartments, water rarely stays in one unit. The administrator may need to know, and the flat below may already be affected. Early, factual contact usually reduces disputes later.
+Water rarely stays where it starts. A neighbour may need to know, and the property below may already be affected. Early, factual contact usually reduces disputes later.
 
 ## 5. Notify your insurer promptly
 

@@ -7,14 +7,14 @@ import { optionalServiceGroups, optionalServices, optionalServicesInGroup } from
 const source = (path: string) => readFile(new URL(path, import.meta.url), 'utf8')
 
 const expectedFees = [
-  ['Mail Care', '€15/month + VAT', undefined],
+  ['Mail Care', 'On request + VAT', undefined],
   ['Pre-Arrival Shopping', '€80 + VAT', 'shopping expenses additional'],
   ['Airport Transfer Coordination', '€25 + VAT', 'transfer cost additional'],
   ['Property Deep Clean Coordination', '€35 + VAT', 'provider cost additional'],
   ['Laundry & Linen Service', '€25 + VAT', 'provider cost additional'],
   ['Maintenance Visit & Contractor Access', '€50 + VAT', undefined],
   ['Delivery & Installation Attendance', '€40 + VAT', undefined],
-  ['Vehicle Care', '€25/month + VAT', undefined],
+  ['Vehicle Care', 'On request + VAT', undefined],
   ['Pool & Garden Contractor Check', '€30 + VAT', undefined],
   ['Key Handover', '€40 + VAT', undefined],
   ['Emergency Call-Out', '€75 + VAT', undefined],
@@ -40,29 +40,24 @@ test('optional service groups cover each service once', () => {
   assert.deepEqual([...grouped].sort(), [...optionalServices.map((service) => service.id)].sort())
 })
 
-test('Services presents the catalogue without prices or transactional controls', async () => {
-  const page = await source('../src/routes/services.tsx')
+test('Services presents the catalogue without a purchase button', async () => {
+  const page = await source('../src/components/marketing/pages.tsx')
   const component = await source('../src/components/optional-services.tsx')
-  assert.match(page, /showPrice=\{false\}/)
-  assert.match(page, /OptionalServicesCatalogue/)
-  assert.doesNotMatch(page, /€\d+/)
-  assert.doesNotMatch(page, /\bVAT\b/)
+  assert.match(page, /page === 'services' && <section className="section warm-section"><div className="shell"><OptionalServicesCatalogue showPrice \/><\/div><\/section>/)
   assert.doesNotMatch(component, /\b(Buy now|Subscribe|Activate|Add to cart|Book now|Request service|Checkout|Pay now)\b/i)
   assert.doesNotMatch(component, /<button/)
 })
 
-test('Plans presents the catalogue with prices after the core care plans', async () => {
-  const page = await source('../src/routes/plans.tsx')
-  assert.match(page, /<PlanCards detailed \/>/)
+test('Plans presents the coordination fees from the shared price cards', async () => {
+  const page = await source('../src/components/marketing/pages.tsx')
   const cards = await source('../src/components/plan-cards.tsx')
+  assert.match(page, /page === 'plans'/)
+  assert.match(page, /<PlanCards detailed/)
   assert.match(cards, /plans\.map/)
-  assert.match(cards, /Request an assessment/)
-  assert.match(page, /OptionalServicesCatalogue/)
-  assert.match(page, /showPrice/)
-  assert.match(page, /Optional services are available in addition to your Guardemar care plan/)
-  const optionalSection = page.indexOf('optional-services-section')
-  const careGrid = page.indexOf('<PlanCards detailed')
-  assert.ok(careGrid >= 0 && optionalSection > careGrid)
+  assert.match(cards, /formatEuro\(plan\.grossPrice\)/)
+  assert.match(cards, /formatEuro\(plan\.price\)/)
+  assert.match(cards, /\+ VAT at 23%/)
+  assert.doesNotMatch(cards, /card fee/i)
 })
 
 test('presentation files do not add purchasing, Stripe or data-store behaviour', async () => {

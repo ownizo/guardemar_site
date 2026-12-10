@@ -1,10 +1,19 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
-import { FutureLocalePage, isFutureLocale } from '@/components/future-locale-page'
-import { pageHead } from '@/lib/seo'
+import { HomeView } from '@/components/marketing/pages'
+import { catalogue } from '@/i18n'
+import { isLocale, type Locale } from '@/lib/i18n'
+import { localizedHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/$locale/')({
-  loader: ({ params }) => { if (!isFutureLocale(params.locale)) throw notFound(); return { locale: params.locale } },
-  head: ({ loaderData }) => pageHead({ title: `GUARDEMAR | Private Property Care | ${loaderData?.locale.toUpperCase()}`, description: 'Reserved route for a future professional translation of the Guardemar homepage.', path: `/${loaderData?.locale}/`, noindex: true }),
-  component: () => <FutureLocalePage locale={Route.useLoaderData().locale} page="home" />,
+  loader: ({ params }) => {
+    if (!isLocale(params.locale) || params.locale === 'en') throw notFound()
+    return { locale: params.locale as Locale }
+  },
+  head: ({ loaderData }) => {
+    const locale = loaderData?.locale ?? 'pt'
+    const home = catalogue(locale).home
+    return localizedHead(locale, home.metaTitle, home.metaDescription, '/')
+  },
+  component: () => <HomeView locale={Route.useLoaderData().locale} />,
 })

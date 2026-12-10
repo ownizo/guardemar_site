@@ -76,10 +76,13 @@ test('public tools answer without touching the database', async () => {
   const services: any = await handleRpc({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'get_guardemar_services', arguments: {} } }, noDatabase)
   assert.equal(services.result.isError, false)
   const catalog = services.result.structuredContent
-  assert.equal(catalog.propertyCarePlans.length, 3)
+  assert.equal(catalog.propertyManagement.length, 3)
+  assert.deepEqual(catalog.propertyManagement.map((plan: { monthlyPriceNet: number }) => plan.monthlyPriceNet), [70, 130, 250])
   assert.deepEqual(catalog.services.map((service: { id: string }) => service.id), [
-    'home_watch', 'property_management', 'hosting', 'booking_management', 'micro_services',
+    'property_management', 'alojamento_local', 'booking_management', 'micro_services',
   ])
+  assert.equal(JSON.stringify(catalog).includes('apartment'), false)
+  assert.equal(JSON.stringify(catalog).includes('home_watch'), false)
   const booking = catalog.services.find((service: { id: string }) => service.id === 'booking_management')
   assert.match(booking.pricing, /percentage of each booking.*estimated annual booking revenue/)
   const micro = catalog.services.find((service: { id: string }) => service.id === 'micro_services')
@@ -100,8 +103,8 @@ test('public tools answer without touching the database', async () => {
   assert.deepEqual({ propertyCare: area.result.structuredContent.propertyCare, hosting: area.result.structuredContent.hosting }, { propertyCare: true, hosting: true })
 })
 
-test('service areas: hosting only between Lagos and Sagres', () => {
-  assert.deepEqual(serviceAreaFor('Carvoeiro'), { propertyCare: true, hosting: false })
+test('service areas: property management and Alojamento Local both run from Carvoeiro to Sagres', () => {
+  assert.deepEqual(serviceAreaFor('Carvoeiro'), { propertyCare: true, hosting: true })
   assert.deepEqual(serviceAreaFor('Vila do Bispo'), { propertyCare: true, hosting: true })
   assert.deepEqual(serviceAreaFor('Barão de São João'), { propertyCare: true, hosting: true })
   assert.deepEqual(serviceAreaFor('Lisboa'), { propertyCare: false, hosting: false })

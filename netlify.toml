@@ -13,91 +13,638 @@
   force = true
 
 [[redirects]]
-  from = "/home-watch"
-  to = "/home-watch-algarve/"
+  from = "/posts/:slug"
+  to = "/blog/:slug/"
   status = 301
+
+[[redirects]]
+  from = "/category/:category"
+  to = "/blog/category/:category/"
+  status = 301
+
+[[redirects]]
+  from = "/home-watch"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/home-watch/"
-  to = "/home-watch-algarve/"
+  to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/property-handover"
-  to = "/property-handover-algarve/"
+  from = "/home-watch-algarve"
+  to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/property-handover/"
-  to = "/property-handover-algarve/"
+  from = "/home-watch-algarve/"
+  to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/arrival-preparation"
-  to = "/arrival-preparation-algarve/"
+  from = "/key-holding-algarve"
+  to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/arrival-preparation/"
-  to = "/arrival-preparation-algarve/"
+  from = "/key-holding-algarve/"
+  to = "/property-management-algarve/"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/holiday-home-checks-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/holiday-home-checks-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vacant-property-inspections-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vacant-property-inspections-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/property-care"
   to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/property-care/"
   to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/second-home-care-algarve"
   to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/second-home-care-algarve/"
   to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/holiday-home-care"
   to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/holiday-home-care/"
   to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/holiday-home-checks-algarve"
-  to = "/home-watch-algarve/"
+  from = "/de/home-watch-algarve"
+  to = "/de/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/holiday-home-checks-algarve/"
-  to = "/home-watch-algarve/"
+  from = "/de/home-watch-algarve/"
+  to = "/de/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/vacant-property-inspections-algarve"
-  to = "/home-watch-algarve/"
+  from = "/fr/home-watch-algarve"
+  to = "/fr/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/vacant-property-inspections-algarve/"
-  to = "/home-watch-algarve/"
+  from = "/fr/home-watch-algarve/"
+  to = "/fr/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/posts/:slug"
-  to = "/blog/:slug"
+  from = "/nl"
+  to = "/property-management-algarve/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/category/:category"
-  to = "/blog/category/:category"
+  from = "/nl/"
+  to = "/property-management-algarve/"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/nl/home-watch-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nl/home-watch-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nl/plans"
+  to = "/plans/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nl/plans/"
+  to = "/plans/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/home-watch-burgau-salema"
+  to = "/areas/burgau/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/home-watch-burgau-salema/"
+  to = "/areas/burgau/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/home-watch-vs-property-management"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/home-watch-vs-property-management/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-brief-property-care-company-algarve"
+  to = "/how-it-works/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-brief-property-care-company-algarve/"
+  to = "/how-it-works/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/cameras-alarms-vs-physical-property-visit"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/cameras-alarms-vs-physical-property-visit/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/closing-algarve-home-after-summer"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/closing-algarve-home-after-summer/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/empty-apartments-portimao-praia-da-rocha"
+  to = "/areas/portimao/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/empty-apartments-portimao-praia-da-rocha/"
+  to = "/areas/portimao/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/empty-algarve-villa-six-months"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/empty-algarve-villa-six-months/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/evidence-file-vacant-algarve-home"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/evidence-file-vacant-algarve-home/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ferragudo-riverside-hillside-villas"
+  to = "/areas/ferragudo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ferragudo-riverside-hillside-villas/"
+  to = "/areas/ferragudo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/holiday-home-inspection-checklist-algarve"
+  to = "/inspection-checklist/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/holiday-home-inspection-checklist-algarve/"
+  to = "/inspection-checklist/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-often-inspect-empty-property-portugal"
+  to = "/plans/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-often-inspect-empty-property-portugal/"
+  to = "/plans/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/key-holding-portugal-overseas-owners"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/key-holding-portugal-overseas-owners/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-leave-empty-algarve-home"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-leave-empty-algarve-home/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/neighbour-housesitter-or-professional-keyholder"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/neighbour-housesitter-or-professional-keyholder/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-photo-report-should-contain"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-photo-report-should-contain/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/property-care-praia-da-luz-guide"
+  to = "/areas/praia-da-luz/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/property-care-praia-da-luz-guide/"
+  to = "/areas/praia-da-luz/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/property-care-sagres-west-coast"
+  to = "/areas/sagres/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/property-care-sagres-west-coast/"
+  to = "/areas/sagres/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/protect-algarve-home-living-abroad"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/protect-algarve-home-living-abroad/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/caring-for-second-home-alvor"
+  to = "/areas/alvor/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/caring-for-second-home-alvor/"
+  to = "/areas/alvor/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/looking-after-second-home-carvoeiro"
+  to = "/areas/carvoeiro/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/looking-after-second-home-carvoeiro/"
+  to = "/areas/carvoeiro/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/second-home-lagos-maintenance-guide"
+  to = "/areas/lagos/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/second-home-lagos-maintenance-guide/"
+  to = "/areas/lagos/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/second-home-management-western-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/second-home-management-western-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/unoccupied-property-clauses-documented-inspections"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/unoccupied-property-clauses-documented-inspections/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/villa-vs-apartment-what-to-check"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/villa-vs-apartment-what-to-check/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/rural-village-homes-vila-do-bispo"
+  to = "/areas/vila-do-bispo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/rural-village-homes-vila-do-bispo/"
+  to = "/areas/vila-do-bispo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/winter-algarve-holiday-home"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/winter-algarve-holiday-home/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/looking-after-holiday-home-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/looking-after-holiday-home-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mail-bins-deliveries-empty-home"
+  to = "/services/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mail-bins-deliveries-empty-home/"
+  to = "/services/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/household-staff-absent-owner-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/household-staff-absent-owner-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/property-management-cost-algarve"
+  to = "/plans/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/property-management-cost-algarve/"
+  to = "/plans/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/guardemar-hosting-luxury-villas-lagos-sagres"
+  to = "/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/guardemar-hosting-luxury-villas-lagos-sagres/"
+  to = "/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/condominium-building-insurance-vs-contents-policy"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/condominium-building-insurance-vs-contents-policy/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/garages-storage-rooms-algarve-condominiums"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/garages-storage-rooms-algarve-condominiums/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/small-water-leaks-vacant-homes"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/small-water-leaks-vacant-homes/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/burglary-prevention-holiday-homes-western-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/burglary-prevention-holiday-homes-western-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/art-wine-collections-empty-villa-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/art-wine-collections-empty-villa-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/privacy-discretion-significant-homes-algarve"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/privacy-discretion-significant-homes-algarve/"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Content-Type = "image/svg+xml"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/assets/*.svg"
+  [headers.values]
+    Content-Type = "image/svg+xml"
+    Cache-Control = "public, max-age=31536000, immutable"

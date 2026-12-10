@@ -1,14 +1,30 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
+import '@fontsource/dm-sans/latin-400.css'
+import '@fontsource/dm-sans/latin-500.css'
+import '@fontsource/dm-sans/latin-600.css'
+import '@fontsource/dm-sans/latin-ext-400.css'
+import '@fontsource/dm-sans/latin-ext-500.css'
+import '@fontsource/dm-sans/latin-ext-600.css'
+import '@fontsource/manrope/latin-400.css'
+import '@fontsource/manrope/latin-500.css'
+import '@fontsource/manrope/latin-600.css'
+import '@fontsource/manrope/latin-700.css'
+import '@fontsource/manrope/latin-ext-400.css'
+import '@fontsource/manrope/latin-ext-500.css'
+import '@fontsource/manrope/latin-ext-600.css'
+import '@fontsource/manrope/latin-ext-700.css'
 
 import { AnalyticsLink } from '@/components/site'
 import { CookieConsent } from '@/components/cookie-consent'
 import { GoogleAnalytics } from '@/components/google-analytics'
 import { SiteVisitCounter } from '@/components/site-visit-counter'
 import { WhatsAppButton } from '@/components/whatsapp-button'
-import { business, footerLinks, legalEntity, navigation, socialProfiles } from '@/config/site'
+import { catalogue } from '@/i18n'
+import { business, legalEntity, socialProfiles } from '@/config/site'
 import { openCookieSettings } from '@/lib/consent'
+import { englishPathFromLocalized, hasTranslation, localeCodes, localeFromPath, localeMeta, localePath } from '@/lib/i18n'
 import '../styles.css'
 
 export const Route = createRootRoute({
@@ -16,17 +32,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Guardemar | Second-home care, Western Algarve' },
+      { title: 'Guardemar | Villas, Western Algarve' },
       { name: 'theme-color', content: '#18252A' },
       { property: 'og:site_name', content: 'GUARDEMAR' },
-      { property: 'og:locale', content: 'en_GB' },
     ],
     links: [
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap' },
     ],
     scripts: [{ type: 'application/ld+json', children: JSON.stringify(business.schema) }],
   }),
@@ -35,18 +47,35 @@ export const Route = createRootRoute({
   component: () => <Outlet />,
 })
 
-function Header() {
+function LanguageSwitcher({ pathname }: { pathname: string }) {
+  const current = localeFromPath(pathname)
+  const english = englishPathFromLocalized(pathname)
+  const translated = hasTranslation(english)
+  return (
+    <nav className="lang-switcher" aria-label="Language">
+      {localeCodes.map((code) => {
+        const href = translated ? localePath(code, english) : localePath(code, '/')
+        return <a key={code} href={href} hrefLang={localeMeta[code].hrefLang} lang={localeMeta[code].htmlLang} aria-current={code === current ? 'true' : undefined}>{localeMeta[code].switchLabel}</a>
+      })}
+    </nav>
+  )
+}
+
+function Header({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false)
+  const locale = localeFromPath(pathname)
+  const chrome = catalogue(locale).chrome
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link to="/" className="wordmark" aria-label="Guardemar home">
-          <img src="/guardemar-wordmark-light.svg" alt="GUARDEMAR — second-home management, Western Algarve" width="200" height="21" />
-        </Link>
+        <a href={localePath(locale, '/')} className="wordmark" aria-label="Guardemar home">
+          <img src="/guardemar-wordmark-light.svg" alt="GUARDEMAR" width="200" height="21" />
+        </a>
         <nav className={open ? 'main-nav open' : 'main-nav'} aria-label="Primary navigation">
-          {navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>)}
-          <Link to="/portal/login" className="client-login-link" onClick={() => setOpen(false)}>Client Login</Link>
-          <a href="/contact/" className="nav-cta" onClick={() => setOpen(false)}>Request an Assessment</a>
+          {chrome.nav.map((item) => <a key={item.href} href={localePath(locale, item.href)} onClick={() => setOpen(false)}>{item.label}</a>)}
+          <LanguageSwitcher pathname={pathname} />
+          <Link to="/portal/login" className="client-login-link" onClick={() => setOpen(false)}>{chrome.clientLogin}</Link>
+          <a href={localePath(locale, '/contact/')} className="nav-cta" onClick={() => setOpen(false)}>{chrome.request}</a>
         </nav>
         <div className="mobile-actions">
           <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
@@ -74,27 +103,41 @@ function SocialLinks() {
   )
 }
 
-function Footer() {
+function Footer({ pathname }: { pathname: string }) {
+  const locale = localeFromPath(pathname)
+  const chrome = catalogue(locale).chrome
+  const extra = [
+    { label: locale === 'pt' ? 'Serviços' : locale === 'fr' ? 'Services' : locale === 'de' ? 'Leistungen' : 'Services', href: '/services/' },
+    { label: locale === 'pt' ? 'Como funciona' : locale === 'fr' ? 'Déroulement' : locale === 'de' ? 'Ablauf' : 'How it works', href: '/how-it-works/' },
+    { label: locale === 'pt' ? 'Agentes' : locale === 'fr' ? 'Agents' : locale === 'de' ? 'Makler' : 'For agents', href: '/for-agents/' },
+    { label: locale === 'pt' ? 'Artigos' : locale === 'fr' ? 'Guides' : locale === 'de' ? 'Beiträge' : 'Insights', href: '/blog/' },
+    { label: locale === 'pt' ? 'Sobre' : locale === 'fr' ? 'À propos' : locale === 'de' ? 'Über uns' : 'About', href: '/about/' },
+    { label: chrome.contact, href: '/contact/' },
+  ]
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
-        <div><img className="footer-logo" src="/guardemar-logo-light.svg" alt="GUARDEMAR — Private Property Care" width="240" height="38" /><p>Second-home management</p><p className="footer-tagline">Here when you&apos;re away.</p><p>Western Algarve, Carvoeiro to Sagres.</p><SocialLinks /></div>
-        <div><h2>Explore</h2>{footerLinks.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}<Link to="/portal/login">Client Login</Link></div>
-        <div><h2>Service area</h2><p>Western Algarve<br />from Carvoeiro to Sagres.</p><a href="/areas/">View all areas</a></div>
-        <div><h2>Contact</h2><AnalyticsLink href={business.phoneHref} event="phone_click">{business.phone}</AnalyticsLink><AnalyticsLink href={business.emailHref} event="email_click">{business.email}</AnalyticsLink><p>{business.addressLines.join(', ')}</p></div>
+        <div><img className="footer-logo" src="/guardemar-logo-light.svg" alt="GUARDEMAR" width="240" height="38" /><p>{chrome.brandLine}</p><p className="footer-tagline">{chrome.footerTagline}</p><p>{chrome.serviceArea}</p><SocialLinks /></div>
+        <div><h2>{chrome.explore}</h2>{chrome.nav.map((item) => <a key={item.href} href={localePath(locale, item.href)}>{item.label}</a>)}{extra.map((item) => <a key={item.href} href={item.href === '/blog/' ? '/blog/' : localePath(locale, item.href)}>{item.label}</a>)}<Link to="/portal/login">{chrome.clientLogin}</Link></div>
+        <div><h2>{chrome.serviceAreaLabel}</h2><p>{chrome.serviceArea}</p><a href={localePath(locale, '/areas/')}>{chrome.viewAreas}</a></div>
+        <div><h2>{chrome.contact}</h2><AnalyticsLink href={business.phoneHref} event="phone_click">{business.phone}</AnalyticsLink><AnalyticsLink href={business.emailHref} event="email_click">{business.email}</AnalyticsLink><p>{business.addressLines.join(', ')}</p></div>
       </div>
-      <div className="shell footer-identity">GUARDEMAR is a commercial brand of {legalEntity.legalName} · NIPC {legalEntity.taxId}</div>
-      <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Guardemar</span><div><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a><a href="/cookie-policy/">Cookie Policy</a><button type="button" className="footer-cookie-button" onClick={openCookieSettings}>Cookie Settings</button></div></div>
+      <div className="shell footer-identity">GUARDEMAR · {legalEntity.legalName} · NIPC {legalEntity.taxId}</div>
+      <div className="shell footer-bottom"><span>© {new Date().getFullYear()} {chrome.rights}</span><div><a href="/privacy-policy/">{chrome.privacy}</a><a href="/terms/">{chrome.terms}</a><a href="/cookie-policy/">{chrome.cookies}</a><button type="button" className="footer-cookie-button" onClick={openCookieSettings}>{chrome.cookieSettings}</button></div></div>
     </footer>
   )
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const locale = localeFromPath(pathname)
+  const chrome = catalogue(locale).chrome
   const isPrivateArea = pathname.startsWith('/portal') || pathname.startsWith('/admin') || pathname.startsWith('/reset-password')
-  return <html lang="en-GB"><head><HeadContent /></head><body>{isPrivateArea ? <main id="main">{children}</main> : <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">{children}</main><Footer /><CookieConsent /><WhatsAppButton /><GoogleAnalytics /><SiteVisitCounter /></>}<Scripts /></body></html>
+  return <html lang={localeMeta[locale].htmlLang}><head><HeadContent /></head><body>{isPrivateArea ? <main id="main">{children}</main> : <><a className="skip-link" href="#main">{chrome.skip}</a><Header pathname={pathname} /><main id="main">{children}</main><Footer pathname={pathname} /><CookieConsent /><WhatsAppButton /><GoogleAnalytics /><SiteVisitCounter /></>}<Scripts /></body></html>
 }
 
 function NotFound() {
-  return <div className="not-found shell"><p className="eyebrow">404</p><h1>This page is away.</h1><p>The page you need may have moved.</p><Link to="/" className="button primary">Return home</Link></div>
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const chrome = catalogue(localeFromPath(pathname)).chrome
+  return <div className="not-found shell"><p className="eyebrow">{chrome.notFoundEyebrow}</p><h1>{chrome.notFoundTitle}</h1><p>{chrome.notFoundText}</p><a href={localePath(localeFromPath(pathname), '/')} className="button primary">{chrome.returnHome}</a></div>
 }
