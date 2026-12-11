@@ -9,7 +9,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 
 import { addonServiceCatalogue } from '../../src/config/optional-services.ts'
-import { bookingManagement, business, coordinationBilling, documentedVisitDefinition, hosting, plans } from '../../src/config/site.ts'
+import { bookingManagement, business, coordinationBilling, documentedVisitDefinition, formatEuro, hosting, plans } from '../../src/config/site.ts'
 import { subscriptionTerms } from '../../src/config/subscriptions.ts'
 import { notifyStaff } from './_hosting-shared.mts'
 
@@ -151,7 +151,7 @@ export const agentTools: AgentTool[] = [
           },
           {
             id: 'micro_services',
-            name: 'Micro-Services',
+            name: 'On-demand services',
             description: 'On-demand concierge before arrival or during a stay. Guardemar checks availability with local providers and confirms the total price, inclusions and cancellation terms before the guest approves the booking.',
             options: microServices,
             url: 'https://guardemar.com/#micro-services',
@@ -164,7 +164,7 @@ export const agentTools: AgentTool[] = [
         bookingManagement: { name: bookingManagement.name, pricing: bookingManagement.pricing, description: bookingManagement.description, url: `https://guardemar.com${bookingManagement.path}` },
         optionalServices: addonServiceCatalogue.filter((service: any) => !service.adminOnly).map((service: any) => ({ id: service.id, name: service.name, fee: service.fee, description: service.description })),
       }
-      return { text: `GUARDEMAR looks after villas from Carvoeiro to Sagres: property management from ${plans[0].grossPrice} € per month including VAT, Alojamento Local by proposal, booking-only management and on-demand Micro-Services.`, data }
+      return { text: `GUARDEMAR looks after villas from Carvoeiro to Sagres: property management from ${formatEuro(plans[0].grossPrice)} a month including VAT (${formatEuro(plans[0].price)} + VAT), Alojamento Local by proposal, booking-only management and on-demand services.`, data }
     },
   },
   {
@@ -179,7 +179,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'request_proposal', openWorld: true, title: 'Request a proposal', audience: 'public', readOnly: false,
-    description: 'Sends a proposal or assessment request to Guardemar on behalf of a property owner (property care plan, private estate, full holiday-letting management via GUARDEMAR HOSTING, AL booking-only management, Micro-Services, or another optional service). Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
+    description: 'Sends a proposal or assessment request to Guardemar on behalf of a property owner (property management, Alojamento Local management, booking-only management, an on-demand service, or another optional service). Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
     input: z.object({
       service: z.enum(['property_management', 'alojamento_local', 'booking_management', 'micro_services', 'optional_service', 'other']),
       name: z.string().trim().min(2).max(200),
@@ -188,7 +188,7 @@ export const agentTools: AgentTool[] = [
       property_locality: z.string().trim().min(2).max(120),
       property_type: z.enum(['villa', 'quinta']).optional(),
       bedrooms: z.number().int().min(0).max(50).optional(),
-      message: z.string().trim().min(5).max(4000).describe('What the owner needs. For booking-only management, include estimated annual booking revenue if known. For Micro-Services, include the requested service, dates and preferences.'),
+      message: z.string().trim().min(5).max(4000).describe('What the owner needs. For booking-only management, include estimated annual booking revenue if known. For on-demand services, include the requested service, dates and preferences.'),
       preferred_language: z.string().trim().max(40).optional(),
     }),
     async handler(args, { database }) {
@@ -210,7 +210,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'get_guest_stay_link', title: 'Guest stay page', audience: 'public', readOnly: true,
-    description: 'For guests staying at, or about to stay at, a villa managed by GUARDEMAR HOSTING. Returns the link to the Guardemar guest stay page, where the guest signs in with the details Guardemar sent them and sees check-in details, the house guide and local recommendations, and can report a problem, request extras or message Guardemar. No booking details are taken or returned by this tool.',
+    description: 'For guests staying at, or about to stay at, a villa whose Alojamento Local Guardemar manages. Returns the link to the Guardemar guest stay page, where the guest signs in with the details Guardemar sent them and sees check-in details, the house guide and local recommendations, and can report a problem, request extras or message Guardemar. No booking details are taken or returned by this tool.',
     input: z.object({}),
     async handler() {
       const data = { url: 'https://guardemar.com/stay/', contact: { email: business.email, phone: business.phone }, emergency: '112' }
@@ -230,7 +230,7 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Owners ------------------------------
   {
     name: 'owner_list_properties', title: 'My properties', audience: 'owner', readOnly: true,
-    description: 'Lists the owner\'s properties cared for by Guardemar, with the care plan status and, for holiday-let villas, the GUARDEMAR HOSTING listing status.',
+    description: 'Lists the owner\'s properties cared for by Guardemar, with the care plan status and, for holiday-let villas, the Alojamento Local listing status.',
     input: z.object({}),
     async handler(_args, context) {
       const { database } = context
@@ -289,14 +289,14 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'owner_get_hosting_calendar', title: 'Holiday-let calendar and income', audience: 'owner', readOnly: true,
-    description: 'For an owner whose villa is managed by GUARDEMAR HOSTING: bookings (dates, nights, channel, number of guests, stay amount) and blocked dates for a date range. Guest identities are not shared.',
+    description: 'For an owner whose villa Guardemar manages as Alojamento Local: bookings (dates, nights, channel, number of guests, stay amount) and blocked dates for a date range. Guest identities are not shared.',
     input: z.object({ property_id: z.string().uuid(), from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }),
     async handler(args, context) {
       const { database } = context
       const client = await requireOwner(context)
       const property = await requireOwnerProperty(database, client.ids, args.property_id)
       const listing = must(await database.from('hosting_listings').select('id,code,status').eq('property_id', property.id).maybeSingle(), 'owner listing')
-      if (!listing) throw new AgentError('This property is not managed by GUARDEMAR HOSTING.')
+      if (!listing) throw new AgentError('Guardemar does not manage Alojamento Local for this property.')
       const from = args.from ?? todayLisbon()
       const to = args.to ?? addDays(from, 180)
       const [bookings, blocks] = await Promise.all([
@@ -310,7 +310,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'owner_block_dates', openWorld: true, title: 'Block dates for my own stay', audience: 'owner', readOnly: false,
-    description: 'Blocks dates on a GUARDEMAR HOSTING villa for the owner\'s own use. Fails if the dates overlap an existing guest booking. Guardemar is alerted to close the same dates on every booking channel.',
+    description: 'Blocks dates on an Alojamento Local villa managed by Guardemar for the owner\'s own use. Fails if the dates overlap an existing guest booking. Guardemar is alerted to close the same dates on every booking channel.',
     input: z.object({ property_id: z.string().uuid(), start_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Departure day (the night before is the last blocked night).'), notes: z.string().trim().max(500).optional() }),
     async handler(args, context) {
       const { database } = context
@@ -319,7 +319,7 @@ export const agentTools: AgentTool[] = [
       const client = await requireOwner(context)
       const property = await requireOwnerProperty(database, client.ids, args.property_id)
       const listing = must(await database.from('hosting_listings').select('id,code').eq('property_id', property.id).maybeSingle(), 'owner listing')
-      if (!listing) throw new AgentError('This property is not managed by GUARDEMAR HOSTING.')
+      if (!listing) throw new AgentError('Guardemar does not manage Alojamento Local for this property.')
       const overlap = must(await database.from('hosting_bookings').select('arrival_date,departure_date').eq('listing_id', listing.id).neq('status', 'cancelled').lt('arrival_date', args.end_date).gt('departure_date', args.start_date).limit(1), 'owner overlap') ?? []
       if (overlap.length) throw new AgentError(`These dates overlap a guest booking (${overlap[0].arrival_date} to ${overlap[0].departure_date}). Contact Guardemar to discuss.`)
       must(await database.from('hosting_blocks').insert({ listing_id: listing.id, start_date: args.start_date, end_date: args.end_date, reason: 'owner', notes: args.notes ?? 'Requested by the owner through the Guardemar agent' }), 'owner block')
@@ -332,7 +332,7 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Guests ------------------------------
   {
     name: 'guest_verify_stay', title: 'Find my stay', audience: 'guest', readOnly: true,
-    description: 'For guests staying at a villa managed by GUARDEMAR HOSTING. Confirms the stay using the guest access code and surname, and returns the property, dates and check-in/check-out times. The other guest_ tools take the same two details.',
+    description: 'For guests staying at a villa whose Alojamento Local Guardemar manages. Confirms the stay using the guest access code and surname, and returns the property, dates and check-in/check-out times. The other guest_ tools take the same two details.',
     input: z.object(guestIdentity),
     async handler({ access_code, last_name }, { database }) {
       const { booking, listing, property } = await requireGuest(database, access_code, last_name)
@@ -425,7 +425,7 @@ export const agentTools: AgentTool[] = [
 ]
 
 export const serverInstructions = `GUARDEMAR maintains villas and runs Alojamento Local from Carvoeiro to Sagres. It also offers booking-only management and on-demand concierge. Villas and quintas only.
-- Use get_guardemar_services for property management, Alojamento Local, booking-only management and Micro-Services. Villas and quintas only, from Carvoeiro to Sagres. Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
+- Use get_guardemar_services for property management, Alojamento Local, booking-only management and on-demand services. Villas and quintas only, from Carvoeiro to Sagres. Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
 - Owner tools (owner_*) require the Guardemar customer to be signed in through OAuth with their Guardemar client portal account. They are also available on https://guardemar.com/mcp/owners, which asks for sign-in when connecting.
 - Guests of Guardemar villas: get_guest_stay_link returns the link to the guest stay page on guardemar.com.
 - 112 is the emergency number in Portugal. Prices, extras and bookings are confirmed by Guardemar by email. ${contactLine}`
