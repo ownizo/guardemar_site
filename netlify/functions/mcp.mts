@@ -15,7 +15,7 @@ import { MCP_RESOURCE, OWNER_SCOPE, OWNERS_RESOURCE, resourceMetadataUrl, verify
 import { serviceDatabase } from './_subscription-shared.mts'
 
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
-const SERVER_INFO = { name: 'guardemar', title: 'GUARDEMAR — Algarve property care & villa hosting', version: '1.2.0', websiteUrl: 'https://guardemar.com/' }
+const SERVER_INFO = { name: 'guardemar', title: 'GUARDEMAR — Algarve villa management & Alojamento Local', version: '1.3.0', websiteUrl: 'https://guardemar.com/' }
 
 type JsonRpcRequest = { jsonrpc: '2.0'; id?: string | number | null; method: string; params?: Record<string, any> }
 export type Endpoint = 'main' | 'public' | 'owners' | 'guests'

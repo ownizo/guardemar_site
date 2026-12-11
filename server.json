@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ownizo/guardemar",
-  "title": "GUARDEMAR — Algarve property care & villa hosting",
-  "description": "Western Algarve property care and villa holiday-letting: services, owner reports, guest support.",
-  "version": "1.1.0",
+  "title": "GUARDEMAR — Algarve villa management & Alojamento Local",
+  "description": "Western Algarve villa management and Alojamento Local: prices, proposals, owner reports, guest stay link.",
+  "version": "1.3.0",
   "websiteUrl": "https://guardemar.com/ai-assistants/",
   "icons": [
     {
