@@ -115,7 +115,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
         <div>
           <p>{home.founderText}</p>
-          <ButtonLink to={localePath(locale, '/about/hugo-goncalves/')} variant="text">{home.founderCta} <ArrowRight size={16} /></ButtonLink>
+          <ButtonLink to={localePath(locale, '/about/')} variant="text">{home.founderCta} <ArrowRight size={16} /></ButtonLink>
         </div>
       </section>
       <TrustSection locale={locale} />

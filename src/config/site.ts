@@ -73,7 +73,7 @@ export const founder = {
   name: 'Hugo Gonçalves',
   role: 'Founder, Guardemar',
   profileUrl: 'https://guardemar.com/about/hugo-goncalves/',
-  shortBio: 'Entrepreneur and founder of Guardemar. Hugo has a background in international business, travel technology and risk management, including almost two decades in global travel technology and the founding of Adler & Rochefort in Portugal.',
+  shortBio: 'Entrepreneur and founder of Guardemar. Hugo has a background in international business, travel technology and risk management, including 20 years in travel, in commercial roles at Hotelbeds / HBX Group, and the founding of Adler & Rochefort in Portugal.',
   schema: {
     '@context': 'https://schema.org',
     '@type': 'Person',
