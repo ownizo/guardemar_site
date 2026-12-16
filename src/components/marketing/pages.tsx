@@ -150,6 +150,19 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
           </div>
         </section>
       )}
+      {page === 'about' && (
+        <section className="section shell team-photos">
+          {[
+            { src: '/rita-quintino.webp', name: 'Rita Quintino', width: 320, height: 400, role: { en: 'Guest and owner experience', pt: 'Experiência de hóspedes e proprietários', fr: 'Expérience voyageurs et propriétaires', de: 'Gäste- und Eigentümerbetreuung' } },
+            { src: '/hugo-goncalves.webp', name: 'Hugo Gonçalves', width: 792, height: 1056, role: { en: 'Operations and risk', pt: 'Operações e risco', fr: 'Opérations et risque', de: 'Betrieb und Risiko' } },
+          ].map((person) => (
+            <figure key={person.name}>
+              <img className="author-photo large" src={person.src} alt={person.name} width={person.width} height={person.height} loading="lazy" />
+              <figcaption><strong>{person.name}</strong><span>{person.role[locale]}</span></figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
       {article.blocks.length > 0 && (
         <section className="section shell content-wrap">
           {article.blocks.map((block) => (

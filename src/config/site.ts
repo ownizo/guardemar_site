@@ -106,7 +106,7 @@ export const footerLinks = [
   { label: 'AI assistants', href: '/ai-assistants/' },
 ] as const
 
-export const trustPoints = ['Villas only', 'Visits with a photo report', 'One accountable person', 'Trades coordinated, not replaced', 'Quotes approved by you first', 'Carvoeiro to Sagres']
+export const trustPoints = ['Villas only', 'Visits with a photo report', 'Two named managers', 'Trades coordinated, not replaced', 'Quotes approved by you first', 'Carvoeiro to Sagres']
 
 // Launch prices for property management. Net is the commercial figure; public
 // pages show the VAT-inclusive amount alongside, as required for consumers.
