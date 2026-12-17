@@ -1,0 +1,10 @@
+# IndexNow (Guardemar)
+
+The public domain-ownership key is in `public/`; a DNS TXT record is not needed. Keep the existing dynamically generated sitemap and robots.txt. The Netlify local build plugin has no extra dependencies and runs only on hosted production builds.
+
+- Before deployment the plugin records the previous live sitemap and source catalog, and publishes a new catalog of hashes of public route, translation, shared frontend and listed Markdown article sources. The public catalog contains no page bodies or client data and is marked noindex. No static sitemap or per-page HTML is assumed in `dist/client`.
+- After a successful deployment it verifies the catalog belongs to the actual live deployment and the key is accessible on `https://guardemar.com/`; only then does it read the actual live dynamic sitemap, compare it with the previous version, and POST changes to IndexNow. Canonical trailing-slash URLs are preserved. Private/admin/portal/auth/API and other excluded route patterns are rejected even if accidentally included in the sitemap. No submissions from local builds or deploy previews.
+- Existing URLs without a changed sitemap lastmod are baselined on first installation rather than submitting historical unchanged content. New/retired URLs and revised lastmod can be detected immediately. Later deploys also track changes to the corresponding public source fingerprints, including individual article bodies. Shared template/data changes can affect multiple URLs; dynamic runtime data is not continuously crawled.
+- Netlify build logs contain `[IndexNow]` messages. HTTP 200 or 202 means the API accepted the request, not guaranteed indexing. Temporary failures are retried during the deployment; persistent failures are logged without breaking the website. If the previous production state is unavailable, the plugin establishes a baseline rather than reporting false removals. Check Bing Webmaster Tools → IndexNow after a production deploy containing page changes.
+
+Run `node --experimental-strip-types --test tests/indexnow.test.mts` (also covered by `npm test`). The full Netlify build and live API check require a deployed site.

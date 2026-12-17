@@ -1,3 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "vite build"
   publish = "dist/client"
@@ -648,3 +650,13 @@
   [headers.values]
     Content-Type = "image/svg+xml"
     Cache-Control = "public, max-age=31536000, immutable"
+
+# IndexNow: notify participating search engines only after production deploys.
+[[plugins]]
+  package = "./netlify/plugins/indexnow"
+
+[[headers]]
+  for = "/indexnow-manifest.json"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-cache"
