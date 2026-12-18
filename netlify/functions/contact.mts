@@ -21,6 +21,9 @@ const enquirySchema = z.object({
   property_location: z.string().trim().min(2).max(160),
   property_type: z.string().trim().min(1).max(80),
   property_size: optionalText(80),
+  project_type: optionalText(40),
+  project_timing: optionalText(160),
+  project_budget: optionalText(100),
   pool: optionalText(20),
   garden: optionalText(20),
   occupancy: optionalText(80),
@@ -38,7 +41,7 @@ const enquirySchema = z.object({
   utm_term: optionalText(200),
   started_at: z.coerce.number().int().positive(),
   bot_field: optionalText(200),
-})
+}).refine((value) => !value.services.includes('Renovations & Interiors') || (['Refresh', 'Renovation', 'Interiors', 'Turnkey', 'Undecided'].includes(value.project_type) && value.message.length >= 5), { message: 'Please describe the renovation project.' })
 
 export type Enquiry = z.infer<typeof enquirySchema>
 
@@ -98,6 +101,9 @@ function parseEnquiry(body: string) {
     property_location: params.get('property_location') ?? '',
     property_type: params.get('property_type') ?? '',
     property_size: params.get('property_size') ?? '',
+    project_type: params.get('project_type') ?? '',
+    project_timing: params.get('project_timing') ?? '',
+    project_budget: params.get('project_budget') ?? '',
     pool: params.get('pool') ?? '',
     garden: params.get('garden') ?? '',
     occupancy: params.get('occupancy') ?? '',
@@ -142,6 +148,9 @@ function labelledRows(enquiry: Enquiry, submittedAt: string) {
     ['Property', enquiry.property_location],
     ['Property type', enquiry.property_type],
     ['Approximate property size', enquiry.property_size],
+    ['Project type', enquiry.project_type ?? ''],
+    ['Preferred timeframe', enquiry.project_timing ?? ''],
+    ['Indicative budget', enquiry.project_budget ?? ''],
     ['Pool', enquiry.pool],
     ['Garden', enquiry.garden],
     ['Occupancy status', enquiry.occupancy],
@@ -177,11 +186,11 @@ export function renderNotificationEmail(enquiry: Enquiry, submittedAt: string) {
   }
 }
 
-export function renderConfirmationEmail(firstName: string) {
+export function renderConfirmationEmail(firstName: string, renovation = false) {
   const safeFirstName = escapeHtml(firstName)
   return {
-    html: `<!doctype html><html><body style="margin:0;padding:0;background:#f4f6f8;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background:#ffffff;border:1px solid #dfe5ea;"><tr><td style="background:#06275A;padding:24px 28px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;"><div style="font-size:22px;font-weight:bold;letter-spacing:2px;">GUARDEMAR</div><div style="color:#b8cfdd;font-size:11px;letter-spacing:2px;margin-top:4px;">PRIVATE PROPERTY CARE</div></td></tr><tr><td style="padding:28px;color:#263247;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;"><p style="margin:0 0 16px;">Hi ${safeFirstName},</p><p>Thank you for contacting Guardemar.</p><p>We've received your enquiry and will review the information you've sent.</p><p>We'll get back to you as soon as possible regarding your property and the most suitable level of care.</p><p style="color:#06275A;font-weight:bold;margin:24px 0 0;">GUARDEMAR</p><p style="margin:0;">Private Property Care<br>Here when you're away.</p><p><a href="tel:+351928316913" style="color:#568AA8;">+351 928 316 913</a><br><a href="mailto:info@guardemar.com" style="color:#568AA8;">info@guardemar.com</a><br><a href="https://guardemar.com" style="color:#568AA8;">guardemar.com</a></p></td></tr></table></td></tr></table></body></html>`,
-    text: `Hi ${firstName},\n\nThank you for contacting Guardemar.\n\nWe've received your enquiry and will review the information you've sent.\n\nWe'll get back to you as soon as possible regarding your property and the most suitable level of care.\n\nGUARDEMAR\nPrivate Property Care\nHere when you're away.\n\n+351 928 316 913\ninfo@guardemar.com\nguardemar.com`,
+    html: `<!doctype html><html><body style="margin:0;padding:0;background:#f4f6f8;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background:#ffffff;border:1px solid #dfe5ea;"><tr><td style="background:#06275A;padding:24px 28px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;"><div style="font-size:22px;font-weight:bold;letter-spacing:2px;">GUARDEMAR</div><div style="color:#b8cfdd;font-size:11px;letter-spacing:2px;margin-top:4px;">PRIVATE PROPERTY CARE</div></td></tr><tr><td style="padding:28px;color:#263247;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;"><p style="margin:0 0 16px;">Hi ${safeFirstName},</p><p>Thank you for contacting Guardemar.</p><p>We've received your enquiry and will review the information you've sent.</p><p>We'll get back to you as soon as possible regarding your property and ${renovation ? 'the next steps for your renovation and interior design project' : 'the most suitable level of care'}.</p><p style="color:#06275A;font-weight:bold;margin:24px 0 0;">GUARDEMAR</p><p style="margin:0;">Private Property Care<br>Here when you're away.</p><p><a href="tel:+351928316913" style="color:#568AA8;">+351 928 316 913</a><br><a href="mailto:info@guardemar.com" style="color:#568AA8;">info@guardemar.com</a><br><a href="https://guardemar.com" style="color:#568AA8;">guardemar.com</a></p></td></tr></table></td></tr></table></body></html>`,
+    text: `Hi ${firstName},\n\nThank you for contacting Guardemar.\n\nWe've received your enquiry and will review the information you've sent.\n\nWe'll get back to you as soon as possible regarding your property and ${renovation ? 'the next steps for your renovation and interior design project' : 'the most suitable level of care'}.\n\nGUARDEMAR\nPrivate Property Care\nHere when you're away.\n\n+351 928 316 913\ninfo@guardemar.com\nguardemar.com`,
   }
 }
 
@@ -232,11 +241,12 @@ export function createContactHandler(dependencies: ContactDependencies) {
     })
     const notification = renderNotificationEmail(enquiry, submittedAt)
     const propertyLocation = cleanSubjectValue(enquiry.property_location)
+    const renovation = enquiry.services.includes('Renovations & Interiors')
 
     try {
       await dependencies.sendNotification({
         replyTo: enquiry.email,
-        subject: propertyLocation ? `New Guardemar enquiry — ${propertyLocation}` : 'New Guardemar website enquiry',
+        subject: renovation ? `New Guardemar renovation enquiry — ${propertyLocation}` : propertyLocation ? `New Guardemar enquiry — ${propertyLocation}` : 'New Guardemar website enquiry',
         ...notification,
       }, `guardemar-notification-${enquiry.submission_id}`)
       console.info('contact_notification_accepted', { submissionId: enquiry.submission_id })
@@ -249,7 +259,7 @@ export function createContactHandler(dependencies: ContactDependencies) {
       return jsonResponse({ error: DELIVERY_FAILURE_MESSAGE }, 502)
     }
 
-    const confirmation = renderConfirmationEmail(enquiry.first_name)
+    const confirmation = renderConfirmationEmail(enquiry.first_name, renovation)
     try {
       await dependencies.sendConfirmation({
         to: enquiry.email,

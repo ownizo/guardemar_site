@@ -167,3 +167,35 @@ test('notification email omits empty optional fields', () => {
   assert.doesNotMatch(email.html, /Telephone/)
   assert.match(email.html, /Property type/)
 })
+
+test('renovation contact requests include project scope, budget and timing in the notification', async () => {
+  const notifications: Array<Record<string, unknown>> = []
+  const confirmations: Array<Record<string, unknown>> = []
+  const handler = createContactHandler({
+    now: () => now,
+    sendNotification: async (message) => { notifications.push(message) },
+    sendConfirmation: async (message) => { confirmations.push(message) },
+  })
+  const response = await handler(request(validBody({
+    services: ['Renovations & Interiors'],
+    project_type: 'Turnkey',
+    property_size: '180 m²',
+    project_timing: 'May 2027',
+    project_budget: '€25,000',
+    message: 'Paint the villa and refurbish the kitchen.',
+  })))
+  assert.equal(response.status, 200)
+  assert.equal(notifications[0].subject, 'New Guardemar renovation enquiry — Lagos')
+  for (const value of ['Turnkey', '180 m²', 'May 2027', '€25,000', 'Paint the villa']) assert.ok(String(notifications[0].text).includes(value))
+  assert.match(String(confirmations[0].text), /renovation and interior design project/)
+})
+
+test('renovation requests require a project type and description', async () => {
+  const handler = createContactHandler({
+    now: () => now,
+    sendNotification: async () => assert.fail('invalid request must not send'),
+    sendConfirmation: async () => assert.fail('invalid request must not send'),
+  })
+  const response = await handler(request(validBody({ services: ['Renovations & Interiors'], project_type: '', message: '' })))
+  assert.equal(response.status, 400)
+})

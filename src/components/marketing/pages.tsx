@@ -1,4 +1,4 @@
-import { ArrowRight, ClipboardCheck, House } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, House, PaintRoller } from 'lucide-react'
 
 import { PlanCards } from '@/components/plan-cards'
 import { AssessmentForm } from '@/components/assessment-form'
@@ -7,9 +7,10 @@ import { AnalyticsLink, AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, Page
 import { areas, business, faqs, legalEntity, operationalContact, whatsappHref } from '@/config/site'
 import { areaBody } from '@/i18n/area-bodies'
 import { articleFor, catalogue, fillArea, pagePaths, type PageKey } from '@/i18n/index'
+import { renovationFormCopy } from '@/i18n/renovations'
 import { localePath, type Locale } from '@/lib/i18n'
 
-const icons = [ClipboardCheck, House]
+const icons = [ClipboardCheck, House, PaintRoller]
 
 export function HomeView({ locale }: { locale: Locale }) {
   const copy = catalogue(locale)
@@ -142,7 +143,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
   return (
     <>
       <Breadcrumbs items={[{ label: homeLabel, to: localePath(locale, '/') }, { label: article.eyebrow }]} />
-      <PageHero locale={locale} eyebrow={article.eyebrow} title={article.heading} text={article.lede} aside={article.aside} />
+      <PageHero locale={locale} eyebrow={article.eyebrow} title={article.heading} text={article.lede} aside={article.aside} {...(page === 'renovations' ? { ctaTo: '#renovation-enquiry', ctaLabel: renovationFormCopy[locale].cta, whatsappMessage: renovationFormCopy[locale].whatsapp } : {})} />
       {page === 'plans' && (
         <section className="section warm-section">
           <div className="shell">
@@ -172,6 +173,14 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
               {block.bullets && <ul>{block.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
             </div>
           ))}
+        </section>
+      )}
+      {page === 'renovations' && (
+        <section className="section warm-section" id="renovation-enquiry">
+          <div className="shell renovation-enquiry">
+            <h2>{renovationFormCopy[locale].title}</h2>
+            <AssessmentForm locale={locale} renovation />
+          </div>
         </section>
       )}
       {page === 'services' && <section className="section warm-section"><div className="shell"><OptionalServicesCatalogue showPrice locale={locale} /></div></section>}
@@ -212,7 +221,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
       )}
       {page === 'hugo' && <section className="section shell"><img className="author-photo large" src="/hugo-goncalves.webp" alt="Hugo Gonçalves" width="792" height="1056" /></section>}
       {(page === 'plans' || page === 'property' || page === 'hosting') && <FAQSection locale={locale} items={locale === 'en' ? faqs : copy.faqs} />}
-      {page !== 'thanks' && page !== 'contact' && <AssessmentCta locale={locale} />}
+      {page !== 'thanks' && page !== 'contact' && page !== 'renovations' && <AssessmentCta locale={locale} />}
     </>
   )
 }

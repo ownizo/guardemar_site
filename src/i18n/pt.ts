@@ -1,10 +1,12 @@
 import type { Catalogue } from './types.ts'
+import { renovationArticles, renovationPath } from './renovations.ts'
 
 export const pt: Catalogue = {
   chrome: {
     nav: [
       { label: 'Manutenção', href: '/property-management-algarve/' },
       { label: 'Alojamento Local', href: '/hosting/' },
+      { label: 'Remodelações', href: renovationPath },
       { label: 'Reservas', href: '/booking-management/' },
       { label: 'Preços', href: '/plans/' },
       { label: 'Zonas', href: '/areas/' },
@@ -26,25 +28,26 @@ export const pt: Catalogue = {
     terms: 'Termos e condições',
     cookies: 'Política de cookies',
     cookieSettings: 'Definições de cookies',
-    brandLine: 'Manutenção de vivendas e Alojamento Local',
+    brandLine: 'Manutenção, alojamento local e remodelações',
     footerTagline: 'Vivendas, tratadas como deve ser.',
     whatsappLabel: 'Falar com a Guardemar no WhatsApp',
     whatsappMessage: 'Olá Guardemar, gostaria de saber mais sobre a gestão da minha villa.',
   },
   home: {
-    metaTitle: 'Manutenção e Alojamento Local | Guardemar',
-    metaDescription: 'Manutenção de vivendas e gestão de Alojamento Local, de Carvoeiro a Sagres, mais reservas e serviços pontuais. Os preços incluem IVA.',
+    metaTitle: 'Manutenção, AL e Remodelações Algarve | Guardemar',
+    metaDescription: 'Manutenção, Alojamento Local e remodelações de vivendas de Carvoeiro a Sagres, com pinturas, cerâmica, design de interiores e coordenação de projetos.',
     eyebrow: 'Vivendas · Barlavento',
-    heading: 'Manutenção da vivenda e alojamento local, de Carvoeiro a Sagres.',
-    lede: 'Dois serviços para vivendas entre Carvoeiro e Sagres. Tratamos da casa, ou tratamos da casa e do alojamento local. A gestão só de reservas e a ajuda a pedido ficam ao lado, se for só disso que precisa.',
+    heading: 'Manutenção, alojamento local e remodelações no Barlavento Algarvio.',
+    lede: 'Cuidamos de vivendas, gerimos o alojamento local e coordenamos obras de remodelação e design de interiores, de Carvoeiro a Sagres. Também gerimos reservas e serviços a pedido.',
     primaryCta: 'Falar sobre a vivenda',
     secondaryCta: 'Escrever à Guardemar',
-    territory: 'Só vivendas · De Carvoeiro a Sagres · Mensalidade, sem fidelização',
+    territory: 'Vivendas e quintas · De Carvoeiro a Sagres · Remodelações por orçamento',
     servicesTitle: 'O que fazemos',
-    servicesIntro: 'A manutenção é o jardim, a piscina, a limpeza e as reparações. O Alojamento Local é essa manutenção, mais as reservas, os hóspedes e o registo. A comissão é proposta para cada vivenda.',
+    servicesIntro: 'Três áreas de serviço para vivendas: gestão de manutenção, Alojamento Local e projetos de remodelação com design de interiores.',
     cards: [
       { title: 'Gestão de manutenção', text: 'Jardim, piscina, limpeza e reparações coordenadas com ofícios habilitados. Uma visita com ritmo fixo e um relatório fotográfico.', href: '/property-management-algarve/', cta: 'Ver a manutenção' },
       { title: 'Alojamento Local', text: 'A manutenção, mais as reservas, os hóspedes e as obrigações práticas do registo. Comissão por proposta. A mesma costa, de Carvoeiro a Sagres.', href: '/hosting/', cta: 'Ver o Alojamento Local' },
+      { title: 'Remodelações e design de interiores', text: 'Pinturas, azulejos, cozinhas, casas de banho, pequenas obras e design de interiores, do conceito à entrega.', href: renovationPath, cta: 'Ver remodelações e interiores' },
     ],
     pricesEyebrow: 'Manutenção',
     pricesTitle: 'Uma visita por mês, duas, ou todas as semanas',
@@ -93,7 +96,7 @@ export const pt: Catalogue = {
     villa: 'Vivenda',
     quinta: 'Quinta',
     message: 'Mensagem',
-    messagePlaceholder: 'Manutenção, Alojamento Local, reservas ou um micro-serviço.',
+    messagePlaceholder: 'Manutenção, Alojamento Local, reservas, remodelações, design de interiores ou serviços a pedido.',
     privacy: 'Ao enviar este formulário, pede à Guardemar que o contacte sobre o pedido. Os dados são tratados de acordo com a Política de privacidade.',
     commitment: 'A Guardemar lê cada pedido e responde com o passo seguinte assim que for possível.',
     submit: 'Pedir uma avaliação',
@@ -104,6 +107,7 @@ export const pt: Catalogue = {
   tierNames: ['Visita mensal', 'Duas visitas por mês', 'Visita semanal'],
   planCta: 'Pedir uma avaliação',
   pages: {
+    renovations: renovationArticles.pt,
     property: {
       metaTitle: 'Manutenção de vivendas no Algarve | Guardemar',
       metaDescription: 'Manutenção de vivendas de Carvoeiro a Sagres: jardim, piscina, limpeza e coordenação de reparações, com relatório fotográfico. Os preços incluem IVA.',

@@ -16,6 +16,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SecondHomeCareAlgarveRouteImport } from './routes/second-home-care-algarve'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RenovationsInteriorsAlgarveRouteImport } from './routes/renovations-interiors-algarve'
 import { Route as PropertyManagementAlgarveRouteImport } from './routes/property-management-algarve'
 import { Route as PropertyHandoverAlgarveRouteImport } from './routes/property-handover-algarve'
 import { Route as PropertyHandoverRouteImport } from './routes/property-handover'
@@ -125,6 +126,12 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RenovationsInteriorsAlgarveRoute =
+  RenovationsInteriorsAlgarveRouteImport.update({
+    id: '/renovations-interiors-algarve',
+    path: '/renovations-interiors-algarve',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PropertyManagementAlgarveRoute =
   PropertyManagementAlgarveRouteImport.update({
     id: '/property-management-algarve',
@@ -517,6 +524,7 @@ export interface FileRoutesByFullPath {
   '/property-handover': typeof PropertyHandoverRoute
   '/property-handover-algarve': typeof PropertyHandoverAlgarveRoute
   '/property-management-algarve': typeof PropertyManagementAlgarveRoute
+  '/renovations-interiors-algarve': typeof RenovationsInteriorsAlgarveRoute
   '/reset-password': typeof ResetPasswordRoute
   '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
   '/services': typeof ServicesRoute
@@ -594,6 +602,7 @@ export interface FileRoutesByTo {
   '/property-handover': typeof PropertyHandoverRoute
   '/property-handover-algarve': typeof PropertyHandoverAlgarveRoute
   '/property-management-algarve': typeof PropertyManagementAlgarveRoute
+  '/renovations-interiors-algarve': typeof RenovationsInteriorsAlgarveRoute
   '/reset-password': typeof ResetPasswordRoute
   '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
   '/services': typeof ServicesRoute
@@ -676,6 +685,7 @@ export interface FileRoutesById {
   '/property-handover': typeof PropertyHandoverRoute
   '/property-handover-algarve': typeof PropertyHandoverAlgarveRoute
   '/property-management-algarve': typeof PropertyManagementAlgarveRoute
+  '/renovations-interiors-algarve': typeof RenovationsInteriorsAlgarveRoute
   '/reset-password': typeof ResetPasswordRoute
   '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
   '/services': typeof ServicesRoute
@@ -759,6 +769,7 @@ export interface FileRouteTypes {
     | '/property-handover'
     | '/property-handover-algarve'
     | '/property-management-algarve'
+    | '/renovations-interiors-algarve'
     | '/reset-password'
     | '/second-home-care-algarve'
     | '/services'
@@ -836,6 +847,7 @@ export interface FileRouteTypes {
     | '/property-handover'
     | '/property-handover-algarve'
     | '/property-management-algarve'
+    | '/renovations-interiors-algarve'
     | '/reset-password'
     | '/second-home-care-algarve'
     | '/services'
@@ -917,6 +929,7 @@ export interface FileRouteTypes {
     | '/property-handover'
     | '/property-handover-algarve'
     | '/property-management-algarve'
+    | '/renovations-interiors-algarve'
     | '/reset-password'
     | '/second-home-care-algarve'
     | '/services'
@@ -999,6 +1012,7 @@ export interface RootRouteChildren {
   PropertyHandoverRoute: typeof PropertyHandoverRoute
   PropertyHandoverAlgarveRoute: typeof PropertyHandoverAlgarveRoute
   PropertyManagementAlgarveRoute: typeof PropertyManagementAlgarveRoute
+  RenovationsInteriorsAlgarveRoute: typeof RenovationsInteriorsAlgarveRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SecondHomeCareAlgarveRoute: typeof SecondHomeCareAlgarveRoute
   ServicesRoute: typeof ServicesRoute
@@ -1066,6 +1080,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/renovations-interiors-algarve': {
+      id: '/renovations-interiors-algarve'
+      path: '/renovations-interiors-algarve'
+      fullPath: '/renovations-interiors-algarve'
+      preLoaderRoute: typeof RenovationsInteriorsAlgarveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/property-management-algarve': {
@@ -1712,6 +1733,7 @@ const rootRouteChildren: RootRouteChildren = {
   PropertyHandoverRoute: PropertyHandoverRoute,
   PropertyHandoverAlgarveRoute: PropertyHandoverAlgarveRoute,
   PropertyManagementAlgarveRoute: PropertyManagementAlgarveRoute,
+  RenovationsInteriorsAlgarveRoute: RenovationsInteriorsAlgarveRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SecondHomeCareAlgarveRoute: SecondHomeCareAlgarveRoute,
   ServicesRoute: ServicesRoute,

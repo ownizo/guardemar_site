@@ -122,6 +122,7 @@ export type Catalogue = {
   pages: {
     property: ArticleCopy
     hosting: ArticleCopy
+    renovations: ArticleCopy
     booking: ArticleCopy
     plans: ArticleCopy
     services: ArticleCopy

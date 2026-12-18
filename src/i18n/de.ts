@@ -1,10 +1,12 @@
 import type { Catalogue } from './types.ts'
+import { renovationArticles, renovationPath } from './renovations.ts'
 
 export const de: Catalogue = {
   chrome: {
     nav: [
       { label: 'Unterhalt', href: '/property-management-algarve/' },
       { label: 'Alojamento Local', href: '/hosting/' },
+      { label: 'Renovierung', href: renovationPath },
       { label: 'Buchungen', href: '/booking-management/' },
       { label: 'Preise', href: '/plans/' },
       { label: 'Gebiete', href: '/areas/' },
@@ -26,25 +28,26 @@ export const de: Catalogue = {
     terms: 'Allgemeine Bedingungen',
     cookies: 'Cookie-Hinweis',
     cookieSettings: 'Cookie-Einstellungen',
-    brandLine: 'Villenunterhalt und Alojamento Local',
+    brandLine: 'Villenunterhalt, Vermietung und Renovierung',
     footerTagline: 'Villen, ordentlich geführt.',
     whatsappLabel: 'Guardemar auf WhatsApp schreiben',
     whatsappMessage: 'Hallo Guardemar, ich möchte mehr über die Betreuung meiner Villa erfahren.',
   },
   home: {
-    metaTitle: 'Villenunterhalt und Vermietung | Guardemar',
-    metaDescription: 'Unterhalt und Alojamento-Local-Verwaltung für Villen von Carvoeiro bis Sagres, dazu reine Buchungsverwaltung und Concierge. Preise inklusive MwSt.',
+    metaTitle: 'Villenunterhalt, Vermietung & Renovierung | Guardemar',
+    metaDescription: 'Villenunterhalt, Ferienvermietung und Renovierung von Carvoeiro bis Sagres: Malerarbeiten, Fliesen, Innenraumgestaltung und Projektkoordination.',
     eyebrow: 'Villen · Westliche Algarve',
-    heading: 'Unterhalt der Villa und Ferienvermietung, von Carvoeiro bis Sagres.',
-    lede: 'Zwei Leistungen für Villen zwischen Carvoeiro und Sagres. Wir halten das Haus instand, oder wir halten es instand und führen die Ferienvermietung. Die reine Buchungsverwaltung und Hilfe auf Abruf stehen daneben, wenn Sie nur das brauchen.',
+    heading: 'Villenunterhalt, Ferienvermietung und Renovierung an der westlichen Algarve.',
+    lede: 'Wir betreuen Villen, führen die Ferienvermietung und koordinieren Renovierung und Inneneinrichtung von Carvoeiro bis Sagres. Auch reine Buchungsverwaltung und Hilfe auf Abruf sind möglich.',
     primaryCta: 'Über Ihre Villa sprechen',
     secondaryCta: 'Guardemar schreiben',
-    territory: 'Nur Villen · Von Carvoeiro bis Sagres · Monatlich gezahlt, ohne Bindung',
+    territory: 'Villen und Quintas · Carvoeiro bis Sagres · Renovierung nach Angebot',
     servicesTitle: 'Was wir tun',
-    servicesIntro: 'Unterhalt ist Garten, Pool, Reinigung und Reparaturen. Alojamento Local ist derselbe Unterhalt, plus Buchungen, Gäste und die Registrierung. Die Provision wird für jede Villa angeboten.',
+    servicesIntro: 'Drei Kernleistungen für Villen: laufender Unterhalt, Alojamento Local und Renovierungsprojekte mit Innenraumgestaltung.',
     cards: [
       { title: 'Unterhalt', text: 'Garten, Pool, Reinigung und Reparaturen, koordiniert mit zugelassenen Gewerken. Ein Besuch im festen Rhythmus und ein Fotobericht danach.', href: '/property-management-algarve/', cta: 'Unterhalt ansehen' },
       { title: 'Alojamento Local', text: 'Der Unterhalt, plus Buchungen, Gäste und die praktischen Pflichten der Registrierung. Provision nach Angebot. Dieselbe Küste, von Carvoeiro bis Sagres.', href: '/hosting/', cta: 'Alojamento Local ansehen' },
+      { title: 'Renovierung und Inneneinrichtung', text: 'Malerarbeiten, Fliesen, Küchen, Bäder, kleinere Arbeiten und Interior Design – vom Konzept bis zur Übergabe koordiniert.', href: renovationPath, cta: 'Renovierung entdecken' },
     ],
     pricesEyebrow: 'Unterhalt',
     pricesTitle: 'Ein Besuch im Monat, zwei, oder jede Woche',
@@ -93,7 +96,7 @@ export const de: Catalogue = {
     villa: 'Villa',
     quinta: 'Quinta',
     message: 'Nachricht',
-    messagePlaceholder: 'Unterhalt, Alojamento Local, Buchungen oder ein Micro-Service.',
+    messagePlaceholder: 'Unterhalt, Alojamento Local, Buchungen, Renovierung, Inneneinrichtung oder Hilfe auf Abruf.',
     privacy: 'Mit dem Absenden bitten Sie Guardemar, Sie zu dieser Anfrage zu kontaktieren. Ihre Angaben werden nach der Datenschutzerklärung behandelt.',
     commitment: 'Guardemar liest jede Anfrage und antwortet mit dem nächsten Schritt, sobald das praktisch möglich ist.',
     submit: 'Besichtigung anfragen',
@@ -104,6 +107,7 @@ export const de: Catalogue = {
   tierNames: ['Monatlicher Besuch', 'Zwei Besuche im Monat', 'Wöchentlicher Besuch'],
   planCta: 'Besichtigung anfragen',
   pages: {
+    renovations: renovationArticles.de,
     property: {
       metaTitle: 'Villenunterhalt an der Algarve | Guardemar',
       metaDescription: 'Unterhalt für Villen von Carvoeiro bis Sagres: Garten, Pool, Reinigung und Reparaturkoordination, mit Fotobericht nach jedem Besuch. Preise inklusive MwSt.',

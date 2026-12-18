@@ -14,6 +14,7 @@ export function catalogue(locale: Locale): Catalogue {
 export const pagePaths = {
   property: '/property-management-algarve/',
   hosting: '/hosting/',
+  renovations: '/renovations-interiors-algarve/',
   booking: '/booking-management/',
   plans: '/plans/',
   services: '/services/',

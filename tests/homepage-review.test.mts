@@ -7,12 +7,12 @@ import { catalogue } from '../src/i18n/index.ts'
 
 const locales = ['en', 'pt', 'fr', 'de'] as const
 
-test('the homepage states two villa services, the published prices, and no lock-in', () => {
+test('the homepage states three villa services, the published prices, and no lock-in', () => {
   assert.deepEqual(plans.map((plan) => plan.price), [70, 130, 250])
   for (const locale of locales) {
     const home = catalogue(locale).home
-    assert.equal(home.cards.length, 2, locale)
-    assert.deepEqual(home.cards.map((card) => card.href), ['/property-management-algarve/', '/hosting/'])
+    assert.equal(home.cards.length, 3, locale)
+    assert.deepEqual(home.cards.map((card) => card.href), ['/property-management-algarve/', '/hosting/', '/renovations-interiors-algarve/'])
     assert.equal(home.howSteps.length, 3, locale)
     const blob = JSON.stringify(home)
     assert.doesNotMatch(blob, /four ways|quatro formas|quatre façons|vier wege/i)
