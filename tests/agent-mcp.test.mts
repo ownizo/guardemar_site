@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFile } from 'node:fs/promises'
 
 import { agentTools, normaliseName, serviceAreaFor } from '../netlify/functions/_agent-tools.mts'
 import { handleRpc, toolList } from '../netlify/functions/mcp.mts'
@@ -12,6 +13,14 @@ test('initialize negotiates a supported protocol version and advertises tools', 
   assert.deepEqual(reply.result.capabilities, { tools: { listChanged: false } })
   const fallback: any = await handleRpc({ jsonrpc: '2.0', id: 2, method: 'initialize', params: { protocolVersion: '1999-01-01' } }, noDatabase)
   assert.equal(fallback.result.protocolVersion, '2025-06-18')
+})
+
+test('official registry metadata fits the registry description limit and matches runtime version', async () => {
+  const metadata = JSON.parse(await readFile(new URL('../server.json', import.meta.url), 'utf8'))
+  assert.ok(metadata.description.length > 0 && metadata.description.length <= 100)
+  const reply: any = await handleRpc({ jsonrpc: '2.0', id: 3, method: 'initialize', params: { protocolVersion: '2025-06-18' } }, noDatabase)
+  assert.equal(reply.result.serverInfo.version, metadata.version)
+  assert.equal(reply.result.serverInfo.title, metadata.title)
 })
 
 test('notifications get no response body', async () => {
