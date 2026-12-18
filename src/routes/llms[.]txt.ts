@@ -10,6 +10,7 @@ const siteUrl = 'https://guardemar.com'
 const keyPages: Array<[string, string, string]> = [
   ['/property-management-algarve/', 'Property management', 'Garden, pool, cleaning and repair coordination for villas, with a photo report after each visit.'],
   ['/hosting/', 'Alojamento Local', hosting.description],
+  ['/renovations-interiors-algarve/', 'Renovations & Interiors', 'Painting, tiling, small works, kitchen and bathroom upgrades, interior design and furnishings, coordinated with qualified contractors. Individual written proposal.'],
   ['/booking-management/', 'Booking management only', 'Online reservations for owners who already have a local team. A percentage of each booking, agreed case by case.'],
   ['/plans/', 'Property management prices', `Monthly coordination fees of ${plans.map((plan) => `${formatEuro(plan.grossPrice)} incl. VAT (${formatEuro(plan.price)} + VAT)`).join(', ')}.`],
   ['/services/', 'On-demand services', 'Contractor access, arrival preparation, storm checks and concierge. Mail care and vehicle care are on demand, not subscriptions.'],
@@ -27,7 +28,7 @@ export function buildLlmsTxt() {
   const lines: Array<string> = []
   lines.push('# GUARDEMAR')
   lines.push('')
-  lines.push('> GUARDEMAR maintains villas in the Western Algarve, from Carvoeiro to Sagres, and manages Alojamento Local for villas on the same coast. It also offers booking-only management and on-demand concierge. It does not sell home-watch subscriptions.')
+  lines.push('> GUARDEMAR maintains villas in the Western Algarve, from Carvoeiro to Sagres, and manages Alojamento Local for villas on the same coast. It also coordinates renovations and interior design, and offers booking-only management and on-demand concierge. It does not sell home-watch subscriptions.')
   lines.push('')
   lines.push('Important facts:')
   lines.push('')
@@ -38,6 +39,7 @@ export function buildLlmsTxt() {
   lines.push(`- Property management: ${plans.map((plan) => `${plan.name} ${formatEuro(plan.grossPrice)}/month incl. VAT (${formatEuro(plan.price)} + VAT, ${plan.visits.toLowerCase()})`).join('; ')}. ${vatNote} ${coordinationBilling}`)
   lines.push(`- Alojamento Local: ${hosting.pricing}. Territory: ${hosting.territory}. No annual cap on new villas.`)
   lines.push('- Booking management only: a percentage of each booking, negotiated case by case.')
+  lines.push('- Renovations & Interiors: Refresh, Renovation, Interiors and Turnkey projects, by individual written proposal. Guardemar coordinates qualified contractors; technical work remains their responsibility.')
   lines.push('- Villas and quintas only.')
   lines.push('')
   lines.push('## Key pages')

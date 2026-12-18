@@ -8,6 +8,7 @@ export const locales = ['pt', 'fr', 'de'] as const
 export const translatedSlugs = [
   'property-management-algarve',
   'hosting',
+  'renovations-interiors-algarve',
   'booking-management',
   'plans',
   'services',
@@ -29,6 +30,7 @@ const staticEnglish = new Set<string>([
   '',
   'property-management-algarve',
   'hosting',
+  'renovations-interiors-algarve',
   'booking-management',
   'plans',
   'services',

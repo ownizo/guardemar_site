@@ -1,10 +1,12 @@
 import type { Catalogue } from './types.ts'
+import { renovationArticles, renovationPath } from './renovations.ts'
 
 export const en: Catalogue = {
   chrome: {
     nav: [
       { label: 'Property care', href: '/property-management-algarve/' },
       { label: 'Alojamento Local', href: '/hosting/' },
+      { label: 'Renovations & interiors', href: renovationPath },
       { label: 'Bookings', href: '/booking-management/' },
       { label: 'Prices', href: '/plans/' },
       { label: 'Areas', href: '/areas/' },
@@ -26,25 +28,26 @@ export const en: Catalogue = {
     terms: 'Terms & Conditions',
     cookies: 'Cookie Policy',
     cookieSettings: 'Cookie settings',
-    brandLine: 'Property care and Alojamento Local',
+    brandLine: 'Property care, letting and renovations',
     footerTagline: 'Villas, properly looked after.',
     whatsappLabel: 'Message Guardemar on WhatsApp',
     whatsappMessage: "Hello Guardemar, I'd like to know more about managing my villa.",
   },
   home: {
-    metaTitle: 'Villa Care and Holiday Letting | Guardemar',
-    metaDescription: 'Property care and Alojamento Local for villas from Carvoeiro to Sagres, plus booking-only management and on-demand concierge. Prices include VAT.',
+    metaTitle: 'Villa Care, Letting & Renovations | Guardemar',
+    metaDescription: 'Property care, holiday letting and villa renovations from Carvoeiro to Sagres, including painting, tiling, interior design and project coordination.',
     eyebrow: 'Villas · Western Algarve',
-    heading: 'Property care and holiday letting, from Carvoeiro to Sagres.',
-    lede: 'Two services for villas between Carvoeiro and Sagres. We maintain the house, or we maintain it and run the holiday letting. Booking-only management and on-demand help sit alongside, if that is all you need.',
+    heading: 'Property care, holiday letting and renovations in the Western Algarve.',
+    lede: 'We care for villas, manage holiday letting and coordinate renovations and interior design, from Carvoeiro to Sagres. Booking-only management and on-demand help are also available.',
     primaryCta: 'Discuss your villa',
     secondaryCta: 'Message Guardemar',
-    territory: 'Villas only · Carvoeiro to Sagres · Paid monthly, no lock-in',
+    territory: 'Villas & quintas · Carvoeiro to Sagres · Renovations by proposal',
     servicesTitle: 'What we do',
-    servicesIntro: 'Property management is the garden, the pool, the cleaning and the repairs. Alojamento Local is that same maintenance, plus bookings, guests and the registration. The commission is proposed for each villa.',
+    servicesIntro: 'Three core services for villas: ongoing property management, Alojamento Local and renovation projects with interior design.',
     cards: [
       { title: 'Property management', text: 'Garden, pool, cleaning, and repairs coordinated with licensed trades. A visit on a fixed rhythm, and a photo report after each one.', href: '/property-management-algarve/', cta: 'See property management' },
       { title: 'Alojamento Local', text: 'Property management, plus bookings, guests and the practical requirements of the registration. Commission by proposal. The same coast, from Carvoeiro to Sagres.', href: '/hosting/', cta: 'See Alojamento Local' },
+      { title: 'Renovations & interiors', text: 'Painting, tiling, kitchen and bathroom upgrades, small works and interior design, coordinated from concept to handover.', href: renovationPath, cta: 'Explore renovations & interiors' },
     ],
     pricesEyebrow: 'Property management',
     pricesTitle: 'One visit a month, two, or every week',
@@ -93,7 +96,7 @@ export const en: Catalogue = {
     villa: 'Villa',
     quinta: 'Quinta',
     message: 'Message',
-    messagePlaceholder: 'Property care, Alojamento Local, bookings, or a Micro-Service.',
+    messagePlaceholder: 'Villa care, Alojamento Local, bookings, renovations, interior design or on-demand help.',
     privacy: 'By submitting this form, you ask Guardemar to contact you about your enquiry. Your information is handled in accordance with our Privacy Policy.',
     commitment: 'Guardemar reads every enquiry and replies with the next step as soon as practical.',
     submit: 'Request an assessment',
@@ -104,6 +107,7 @@ export const en: Catalogue = {
   tierNames: ['Monthly visit', 'Twice monthly', 'Weekly visit'],
   planCta: 'Request an assessment',
   pages: {
+    renovations: renovationArticles.en,
     property: {
       metaTitle: 'Villa Property Management, Algarve | Guardemar',
       metaDescription: 'Property management for villas from Carvoeiro to Sagres: garden, pool, cleaning and repairs, with a photo report. The price shown includes VAT.',

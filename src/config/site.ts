@@ -16,7 +16,7 @@ export const legalEntity = {
 
 export const operationalContact = {
   name: 'GUARDEMAR',
-  descriptor: 'Property care and Alojamento Local',
+  descriptor: 'Property care, Alojamento Local and renovations',
   // Base locality only. Guardemar holds client keys, so no street address
   // for the operational base is ever published on the site or in schema.
   address: {
@@ -64,7 +64,7 @@ export const business = {
   addressLines: operationalContact.address.addressLines,
   territory: 'Western Algarve — from Carvoeiro to Sagres.',
   schema: { '@context': 'https://schema.org', '@graph': [
-    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Property management and Alojamento Local management for villas in the Western Algarve, from Carvoeiro to Sagres: garden, pool, cleaning and repair coordination, plus bookings and guests where the owner lets the villa. Booking-only management and on-demand concierge sit alongside.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', priceRange: '€86–€308 per month incl. VAT; letting by proposal', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
+    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Property management and Alojamento Local management for villas in the Western Algarve, from Carvoeiro to Sagres: garden, pool, cleaning and repair coordination, plus bookings and guests where the owner lets the villa. Renovations, interior design, booking-only management and on-demand concierge sit alongside.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', priceRange: '€86–€308 per month incl. VAT; letting by proposal', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
     { '@type': 'WebSite', '@id': 'https://guardemar.com/#website', url: 'https://guardemar.com', name: 'GUARDEMAR', publisher: { '@id': 'https://guardemar.com/#business' }, inLanguage: ['en-GB', 'pt-PT', 'fr', 'de'] },
   ] },
 }
@@ -90,6 +90,7 @@ export const founder = {
 export const navigation = [
   { label: 'Property care', href: '/property-management-algarve/' },
   { label: 'Alojamento Local', href: '/hosting/' },
+  { label: 'Renovations & interiors', href: '/renovations-interiors-algarve/' },
   { label: 'Bookings', href: '/booking-management/' },
   { label: 'Prices', href: '/plans/' },
   { label: 'Areas', href: '/areas/' },

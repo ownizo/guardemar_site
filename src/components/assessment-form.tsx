@@ -1,11 +1,12 @@
 import { Send } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 
+import { renovationFormCopy } from '@/i18n/renovations'
 import { catalogue } from '@/i18n'
 import { localePath, type Locale } from '@/lib/i18n'
 import { trackEvent } from '@/lib/analytics'
 
-export function AssessmentForm({ locale = 'en' }: { locale?: Locale }) {
+export function AssessmentForm({ locale = 'en', renovation = false }: { locale?: Locale; renovation?: boolean }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const started = useRef(false)
   const startedAt = useRef<number | null>(null)
@@ -45,9 +46,11 @@ export function AssessmentForm({ locale = 'en' }: { locale?: Locale }) {
   }
 
   const labels = catalogue(locale).form
+  const project = renovationFormCopy[locale]
   return <form className="assessment-form" name="property-assessment" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit} onFocus={noteStart}>
     <input type="hidden" name="form-name" value="property-assessment" />
-    <input type="hidden" name="subject" value="New Guardemar property assessment enquiry" />
+    <input type="hidden" name="subject" value={renovation ? "New Guardemar renovation enquiry" : "New Guardemar property assessment enquiry"} />
+    {renovation && <input type="hidden" name="services" value="Renovations & Interiors" />}
     <p className="hidden-field"><label>Leave this field empty<input name="bot-field" /></label></p>
     <p className="required-note"><span aria-hidden="true">*</span> {labels.required}</p>
     <div className="form-grid two">
@@ -62,10 +65,18 @@ export function AssessmentForm({ locale = 'en' }: { locale?: Locale }) {
       <label>{labels.location} <span aria-hidden="true">*</span><input name="property_location" required placeholder={labels.locationPlaceholder} /></label>
       <label>{labels.propertyType} <span aria-hidden="true">*</span><select name="property_type" required defaultValue=""><option value="" disabled>{labels.select}</option><option value="Villa">{labels.villa}</option><option value="Quinta">{labels.quinta}</option></select></label>
     </div>
-    <label>{labels.message}<textarea name="message" rows={5} placeholder={labels.messagePlaceholder} /></label>
+    {renovation && <>
+      <label>{project.project} <span aria-hidden="true">*</span><select name="project_type" required defaultValue=""><option value="" disabled>{labels.select}</option>{project.options.map((option, index) => <option value={['Refresh', 'Renovation', 'Interiors', 'Turnkey', 'Undecided'][index]} key={option}>{option}</option>)}</select></label>
+      <div className="form-grid two">
+        <label>{project.size}<input name="property_size" maxLength={80} /></label>
+        <label>{project.timing}<input name="project_timing" maxLength={160} /></label>
+      </div>
+      <label>{project.budget}<input name="project_budget" maxLength={100} /></label>
+    </>}
+    <label>{renovation ? project.message : labels.message}{renovation && <span aria-hidden="true"> *</span>}<textarea name="message" rows={5} placeholder={renovation ? project.placeholder : labels.messagePlaceholder} required={renovation} maxLength={5000} /></label>
     <p className="form-privacy-notice">{labels.privacy}</p>
     <p className="response-commitment">{labels.commitment}</p>
-    <button className="button primary" disabled={status === 'sending'}>{status === 'sending' ? labels.sending : <>{labels.submit} <Send size={16} /></>}</button>
+    <button className="button primary" disabled={status === 'sending'}>{status === 'sending' ? labels.sending : <>{renovation ? project.cta : labels.submit} <Send size={16} /></>}</button>
     <div aria-live="polite">{status === 'error' && <p className="form-error">{labels.error}</p>}</div>
   </form>
 }

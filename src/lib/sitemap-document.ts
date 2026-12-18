@@ -9,6 +9,7 @@ export const staticPages = [
   '/property-management-algarve/',
   '/plans/',
   '/hosting/',
+  '/renovations-interiors-algarve/',
   '/booking-management/',
   '/services/',
   '/property-handover-algarve/',
@@ -47,7 +48,7 @@ function urlEntry(path: string, lastmod: string) {
 export function buildSitemap(posts: Array<{ slug: string; date: string; updated?: string }>) {
   const latestPost = posts.map((post) => post.updated ?? post.date).sort().at(-1) ?? pagesLastReviewed
   const english = [
-    ...staticPages.map((path) => ({ path, lastmod: path === '/blog/' ? latestPost : pagesLastReviewed })),
+    ...staticPages.map((path) => ({ path, lastmod: path === '/blog/' ? latestPost : path === '/renovations-interiors-algarve/' || path === '/' ? '2026-12-18' : pagesLastReviewed })),
     ...Object.keys(areas).map((slug) => ({ path: `/areas/${slug}/`, lastmod: pagesLastReviewed })),
     ...posts.map((post) => ({ path: `/blog/${post.slug}/`, lastmod: post.updated ?? post.date })),
   ]

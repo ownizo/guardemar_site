@@ -79,7 +79,7 @@ test('public tools answer without touching the database', async () => {
   assert.equal(catalog.propertyManagement.length, 3)
   assert.deepEqual(catalog.propertyManagement.map((plan: { monthlyPriceNet: number }) => plan.monthlyPriceNet), [70, 130, 250])
   assert.deepEqual(catalog.services.map((service: { id: string }) => service.id), [
-    'property_management', 'alojamento_local', 'booking_management', 'micro_services',
+    'property_management', 'alojamento_local', 'renovations_interiors', 'booking_management', 'micro_services',
   ])
   assert.equal(JSON.stringify(catalog).includes('apartment'), false)
   assert.equal(JSON.stringify(catalog).includes('home_watch'), false)
@@ -93,7 +93,7 @@ test('public tools answer without touching the database', async () => {
     }).success, true, id)
   }
   const proposal = agentTools.find((tool) => tool.name === 'request_proposal')!
-  for (const service of ['booking_management', 'micro_services']) {
+  for (const service of ['booking_management', 'micro_services', 'renovations_interiors']) {
     assert.equal(proposal.input.safeParse({
       service, name: 'Example Owner', email: 'owner@example.com',
       property_locality: 'Lagos', message: 'Test proposal request',
@@ -104,10 +104,10 @@ test('public tools answer without touching the database', async () => {
 })
 
 test('service areas: property management and Alojamento Local both run from Carvoeiro to Sagres', () => {
-  assert.deepEqual(serviceAreaFor('Carvoeiro'), { propertyCare: true, hosting: true })
-  assert.deepEqual(serviceAreaFor('Vila do Bispo'), { propertyCare: true, hosting: true })
-  assert.deepEqual(serviceAreaFor('Barão de São João'), { propertyCare: true, hosting: true })
-  assert.deepEqual(serviceAreaFor('Lisboa'), { propertyCare: false, hosting: false })
+  assert.deepEqual(serviceAreaFor('Carvoeiro'), { propertyCare: true, hosting: true, renovationsInteriors: true })
+  assert.deepEqual(serviceAreaFor('Vila do Bispo'), { propertyCare: true, hosting: true, renovationsInteriors: true })
+  assert.deepEqual(serviceAreaFor('Barão de São João'), { propertyCare: true, hosting: true, renovationsInteriors: true })
+  assert.deepEqual(serviceAreaFor('Lisboa'), { propertyCare: false, hosting: false, renovationsInteriors: false })
 })
 
 test('surname matching ignores accents, case and punctuation', () => {

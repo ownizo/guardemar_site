@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
-import { AreaView, ArticleView } from '@/components/marketing/pages'
+import { AreaView, ArticleView, pageSchema } from '@/components/marketing/pages'
 import { areas } from '@/config/site'
 import { articleFor, catalogue, fillArea, pagePaths, type PageKey } from '@/i18n'
 import { isLocale, type Locale } from '@/lib/i18n'
@@ -9,6 +9,7 @@ import { localizedHead } from '@/lib/seo'
 const pages: Record<string, PageKey> = {
   'property-management-algarve': 'property',
   hosting: 'hosting',
+  'renovations-interiors-algarve': 'renovations',
   'booking-management': 'booking',
   plans: 'plans',
   services: 'services',
@@ -52,6 +53,6 @@ export const Route = createFileRoute('/$locale/$')({
   component: function LocalizedPage() {
     const data = Route.useLoaderData()
     if (data.kind === 'area') return <AreaView locale={data.locale} slug={data.slug} />
-    return <ArticleView locale={data.locale} page={data.page} />
+    return <>{data.page === 'renovations' && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema(data.locale, data.page)) }} />}<ArticleView locale={data.locale} page={data.page} /></>
   },
 })

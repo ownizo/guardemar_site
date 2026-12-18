@@ -950,3 +950,20 @@ body:has(.cookie-banner) .whatsapp-float { bottom:max(9rem, calc(env(safe-area-i
 
 .team-photos{display:flex;flex-wrap:wrap;gap:2.5rem;padding-bottom:0}.team-photos figure{margin:0;display:flex;flex-direction:column;gap:.75rem}.team-photos figcaption{display:flex;flex-direction:column;gap:.2rem}.team-photos figcaption strong{font:600 1.05rem Manrope;color:var(--navy)}.team-photos figcaption span{font-size:.8rem;color:var(--slate)}
 @media(max-width:640px){.team-photos{gap:1.5rem}.team-photos figure{flex:1 1 140px}.team-photos .author-photo.large{width:100%;max-width:none}}
+
+/* Three core property services; keep the project request visually consistent. */
+@media (min-width: 981px) {
+  .offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.renovation-enquiry { max-width: 880px; }
+.renovation-enquiry > h2 { margin-bottom: 1.5rem; }
+#renovation-enquiry { scroll-margin-top: 100px; }
+@media (min-width: 981px) and (max-width: 1250px) {
+  .header-inner { gap: 1rem; }
+  .main-nav { gap: .75rem; font-size: .75rem; }
+  .wordmark img { width: 150px; }
+  .nav-cta { padding-inline: .65rem; }
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  .offer-grid article:last-child { grid-column: 1 / -1; }
+}
