@@ -2,7 +2,12 @@ import { allPosts } from 'content-collections'
 
 import { redirectedBlogSlugs } from './public-redirects.ts'
 
-// Articles kept online for existing links but excluded from the index,
-// category pages, related articles and the sitemap (marked noindex).
-// Home-watch essays are redirected and are not listed.
-export const listedPosts = allPosts.filter((post) => !post.noindex && !redirectedBlogSlugs.has(post.slug))
+// Selected articles about stand-alone watch, vehicle checks and insurance are
+// archived rather than deleted. Existing links remain readable with noindex.
+import { archivedEditorialSlugs } from './editorial-policy.ts'
+export { archivedEditorialSlugs } from './editorial-policy.ts'
+
+export function isListedPost(post: { slug: string; noindex?: boolean }) {
+  return !post.noindex && !redirectedBlogSlugs.has(post.slug) && !archivedEditorialSlugs.has(post.slug)
+}
+export const listedPosts = allPosts.filter(isListedPost)

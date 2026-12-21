@@ -45,12 +45,14 @@ export function pageHead({ title, description, path, image = defaultImage, type 
   }
 }
 
+const supportPaths = new Set(["/plans/","/services/","/booking-management/","/property-handover-algarve/","/arrival-preparation-algarve/","/storm-property-checks-algarve/","/contractor-access-algarve/","/inspection-checklist/"])
 export function localizedHead(locale: Locale, title: string, description: string, englishPath: string) {
   return pageHead({
     title,
     description,
     path: localePath(locale, englishPath),
-    alternates: alternatesFor(englishPath),
+    noindex: supportPaths.has(englishPath),
+    alternates: supportPaths.has(englishPath) ? [] : alternatesFor(englishPath),
     ogLocale: localeMeta[locale].ogLocale,
   })
 }

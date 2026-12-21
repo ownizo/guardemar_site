@@ -1,16 +1,16 @@
-import { ArrowRight, ClipboardCheck, House, PaintRoller } from 'lucide-react'
+import { ArrowRight, House, PaintRoller } from 'lucide-react'
 
-import { PlanCards } from '@/components/plan-cards'
 import { AssessmentForm } from '@/components/assessment-form'
-import { OptionalServicesCatalogue } from '@/components/optional-services'
 import { AnalyticsLink, AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero, TrustSection } from '@/components/site'
 import { areas, business, faqs, legalEntity, operationalContact, whatsappHref } from '@/config/site'
 import { areaBody } from '@/i18n/area-bodies'
 import { articleFor, catalogue, fillArea, pagePaths, type PageKey } from '@/i18n/index'
 import { renovationFormCopy } from '@/i18n/renovations'
 import { localePath, type Locale } from '@/lib/i18n'
+import { archivedEditorialSlugs } from '@/lib/editorial-policy'
+import { redirectedBlogSlugs } from '@/lib/public-redirects'
 
-const icons = [ClipboardCheck, House, PaintRoller]
+const icons = [House, PaintRoller]
 
 export function HomeView({ locale }: { locale: Locale }) {
   const copy = catalogue(locale)
@@ -55,43 +55,18 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-      <section className="section" aria-labelledby="home-prices">
-        <div className="shell">
-          <p className="eyebrow">{home.pricesEyebrow}</p>
-          <h2 id="home-prices">{home.pricesTitle}</h2>
-          <p className="section-text">{home.pricesText}</p>
-          <PlanCards locale={locale} linkTo={localePath(locale, '/plans/')} buttonLabel={home.pricesCta} />
-        </div>
-      </section>
       <section className="section warm-section" aria-labelledby="home-how">
         <div className="shell">
           <p className="eyebrow">{home.howEyebrow}</p>
           <h2 id="home-how">{home.howTitle}</h2>
           <ol className="how-steps">
             {home.howSteps.map((step, index) => (
-              <li key={step.title}><span>0{index + 1}</span><strong>{step.title}</strong><p>{step.text}</p></li>
+              <li key={step.title}><span>{index + 1}</span><strong>{step.title}</strong><p>{step.text}</p></li>
             ))}
           </ol>
           <div className="button-row">
             <ButtonLink to={localePath(locale, '/how-it-works/')} variant="outline">{home.howCta}</ButtonLink>
-            <ButtonLink to={localePath(locale, '/inspection-checklist/')} variant="text">{home.visitCta} <ArrowRight size={16} /></ButtonLink>
           </div>
-        </div>
-      </section>
-      <section className="section shell" aria-labelledby="home-complement">
-        <p className="eyebrow">{home.complementEyebrow}</p>
-        <h2 id="home-complement">{home.complementTitle}</h2>
-        <div className="complement-grid">
-          <article id="booking-management">
-            <h3>{home.bookingTitle}</h3>
-            <p>{home.bookingText}</p>
-            <ButtonLink to={localePath(locale, '/booking-management/')} variant="text">{home.bookingCta} <ArrowRight size={16} /></ButtonLink>
-          </article>
-          <article id="micro-services">
-            <h3>{home.microTitle}</h3>
-            <p>{home.microText}</p>
-            <ButtonLink to={localePath(locale, '/services/')} variant="text">{home.microCta} <ArrowRight size={16} /></ButtonLink>
-          </article>
         </div>
       </section>
       <section className="section warm-section" aria-labelledby="home-area">
@@ -144,13 +119,6 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
     <>
       <Breadcrumbs items={[{ label: homeLabel, to: localePath(locale, '/') }, { label: article.eyebrow }]} />
       <PageHero locale={locale} eyebrow={article.eyebrow} title={article.heading} text={article.lede} aside={article.aside} {...(page === 'renovations' ? { ctaTo: '#renovation-enquiry', ctaLabel: renovationFormCopy[locale].cta, whatsappMessage: renovationFormCopy[locale].whatsapp } : {})} />
-      {page === 'plans' && (
-        <section className="section warm-section">
-          <div className="shell">
-            <PlanCards detailed locale={locale} linkTo={localePath(locale, '/contact/')} buttonLabel={copy.planCta} billingNote={copy.billingNote} />
-          </div>
-        </section>
-      )}
       {page === 'about' && (
         <section className="section shell team-photos">
           {[
@@ -183,7 +151,6 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
           </div>
         </section>
       )}
-      {page === 'services' && <section className="section warm-section"><div className="shell"><OptionalServicesCatalogue showPrice locale={locale} /></div></section>}
       {page === 'areas' && (
         <section className="section shell">
           <div className="area-grid">
@@ -248,7 +215,7 @@ export function AreaView({ locale, slug }: { locale: Locale; slug: string }) {
 }
 
 function listedGuide(guide: { slug: string; title: string }) {
-  return !['home-watch-burgau-salema', 'property-care-praia-da-luz-guide', 'property-care-sagres-west-coast', 'caring-for-second-home-alvor', 'looking-after-second-home-carvoeiro', 'second-home-lagos-maintenance-guide', 'rural-village-homes-vila-do-bispo', 'empty-apartments-portimao-praia-da-rocha', 'ferragudo-riverside-hillside-villas'].includes(guide.slug)
+  return !archivedEditorialSlugs.has(guide.slug) && !redirectedBlogSlugs.has(guide.slug)
 }
 
 export function pageSchema(locale: Locale, page: PageKey) {

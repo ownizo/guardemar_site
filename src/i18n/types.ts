@@ -22,23 +22,10 @@ export type HomeCopy = {
   servicesTitle: string
   servicesIntro: string
   cards: Array<{ title: string; text: string; href: string; cta: string }>
-  pricesEyebrow: string
-  pricesTitle: string
-  pricesText: string
-  pricesCta: string
   howEyebrow: string
   howTitle: string
   howSteps: Array<{ title: string; text: string }>
   howCta: string
-  visitCta: string
-  complementEyebrow: string
-  complementTitle: string
-  bookingTitle: string
-  bookingText: string
-  bookingCta: string
-  microTitle: string
-  microText: string
-  microCta: string
   areaEyebrow: string
   areaTitle: string
   areaText: string

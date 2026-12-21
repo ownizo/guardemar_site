@@ -16,7 +16,7 @@ export const legalEntity = {
 
 export const operationalContact = {
   name: 'GUARDEMAR',
-  descriptor: 'Property care, Alojamento Local and renovations',
+  descriptor: 'Private property management, renovations & interiors',
   // Base locality only. Guardemar holds client keys, so no street address
   // for the operational base is ever published on the site or in schema.
   address: {
@@ -56,7 +56,7 @@ export function showPublicWhatsApp(pathname: string) {
 export const business = {
   name: 'GUARDEMAR',
   descriptor: operationalContact.descriptor,
-  tagline: 'Villas, properly looked after.',
+  tagline: 'Your villa, thoughtfully managed.',
   phone: legalEntity.phone,
   phoneHref: `tel:${legalEntity.phone.replace(/\s/g, '')}`,
   email: legalEntity.contactEmail,
@@ -64,7 +64,7 @@ export const business = {
   addressLines: operationalContact.address.addressLines,
   territory: 'Western Algarve — from Carvoeiro to Sagres.',
   schema: { '@context': 'https://schema.org', '@graph': [
-    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Property management and Alojamento Local management for villas in the Western Algarve, from Carvoeiro to Sagres: garden, pool, cleaning and repair coordination, plus bookings and guests where the owner lets the villa. Renovations, interior design, booking-only management and on-demand concierge sit alongside.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', priceRange: '€86–€308 per month incl. VAT; letting by proposal', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
+    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Private villa management, Alojamento Local management, high-end renovations and interior design in the Western Algarve, from Carvoeiro to Sagres. Services and projects by written proposal.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
     { '@type': 'WebSite', '@id': 'https://guardemar.com/#website', url: 'https://guardemar.com', name: 'GUARDEMAR', publisher: { '@id': 'https://guardemar.com/#business' }, inLanguage: ['en-GB', 'pt-PT', 'fr', 'de'] },
   ] },
 }
@@ -88,17 +88,14 @@ export const founder = {
 } as const
 
 export const navigation = [
-  { label: 'Property care', href: '/property-management-algarve/' },
-  { label: 'Alojamento Local', href: '/hosting/' },
+  { label: 'Property management', href: '/property-management-algarve/' },
   { label: 'Renovations & interiors', href: '/renovations-interiors-algarve/' },
-  { label: 'Bookings', href: '/booking-management/' },
-  { label: 'Prices', href: '/plans/' },
+  { label: 'Alojamento Local', href: '/hosting/' },
   { label: 'Areas', href: '/areas/' },
 ] as const
 
 export const footerLinks = [
   ...navigation,
-  { label: 'Services', href: '/services/' },
   { label: 'How it works', href: '/how-it-works/' },
   { label: 'For agents', href: '/for-agents/' },
   { label: 'Insights', href: '/blog/' },
@@ -148,20 +145,12 @@ export const services = [
 ]
 
 export const faqs = [
-  ['What is property management with Guardemar?', 'It is the maintenance of the villa: the garden, the pool, the cleaning, and repairs coordinated with licensed trades. We visit on the agreed rhythm, send a photo report, and let your providers in. We do not do the technical work ourselves.'],
-  ['What does Alojamento Local management add?', 'Everything in property management, plus bookings, guests and the legal requirements of Alojamento Local. Commission is set in a proposal for that villa. The area is the same: Carvoeiro to Sagres.'],
-  ['How often do you visit?', 'Property management is published at three rhythms: one visit a month, two visits a month, or a weekly visit. The right rhythm is confirmed after we have seen the villa.'],
-  ['How do I pay?', 'The coordination fee is paid each month by bank transfer or card. It is not a subscription, and there is no lock-in. Garden, pool, cleaning and repair invoices are paid separately at the provider’s cost, with no surcharge. The coordination fee covers the cost of taking payment.'],
-  ['Do you add a fee for paying by card?', 'No. There is no separate charge for the payment method. The coordination fee is the same whether you pay by bank transfer or by card.'],
-  ['What happens if you find a leak?', 'We photograph it, tell you straight away, take the first steps you have already authorised, and, with your approval, bring in a qualified plumber.'],
-  ['Can you arrange a plumber or electrician?', 'Yes. We coordinate licensed trades, or the people you already trust, and send you their quote before any work starts. The technical work is theirs.'],
-  ['Which villas do you take?', 'Villas and rural quintas from Carvoeiro to Sagres. We do not take other property types.'],
-  ['Which areas do you cover?', 'The Western Algarve, from Carvoeiro to Sagres, including Ferragudo, Portimão, Alvor, Lagos, Praia da Luz, Burgau, Salema and Vila do Bispo.'],
-  ['Can you work with my existing gardener or pool company?', 'Yes. We coordinate access and communication with the people who already know the house. Their invoices are passed on at cost.'],
-  ['What is booking management only?', 'We manage the online reservations, changes and cancellations. Your own local team handles arrivals, housekeeping and the property. The fee is a percentage of each booking, agreed for that villa.'],
-  ['What are the on-demand services?', 'Help alongside the regular visit: mail care, vehicle care, a contractor visit, and, for guests, bike hire, boat trips, a private chef, babysitting and pre-arrival groceries. We confirm the provider, the price and the cancellation terms before you approve.'],
-  ['Is my information kept confidential?', 'Yes. Keys are coded, never labelled with an address. Details are shared only with people you have authorised, and we do not use your home or your name in marketing.'],
-  ['Do you give legal or tax advice?', 'No. For Alojamento Local we follow the practical requirements of the registration with you. Tax returns, fiscal representation and legal advice stay with your own advisers.'],
+  ['Which properties do you manage?', 'Private villas and rural quintas from Carvoeiro to Sagres.'],
+  ['Can you manage a villa that I let to guests?', 'Yes. Alojamento Local management is available by proposal for suitable villas.'],
+  ['Can you coordinate renovations while I am abroad?', 'Yes. We agree the work, coordinate qualified contractors and share progress with you.'],
+  ['How are costs agreed?', 'The management or renovation scope and applicable fees are confirmed in a written proposal. Additional work requires your approval.'],
+  ['Can you work with my existing gardener or pool company?', 'Yes. We coordinate access and communication with the providers you already use.'],
+  ['Is my information kept confidential?', 'Keys are coded, never labelled with an address. Details are shared only with authorised people, and we do not use your home or name in marketing.'],
 ] as const
 
 export const planFaqs = [

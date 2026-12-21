@@ -40,19 +40,18 @@ test('optional service groups cover each service once', () => {
   assert.deepEqual([...grouped].sort(), [...optionalServices.map((service) => service.id)].sort())
 })
 
-test('Services presents the catalogue without a purchase button', async () => {
+test('Public marketing does not promote stand-alone optional services', async () => {
   const page = await source('../src/components/marketing/pages.tsx')
   const component = await source('../src/components/optional-services.tsx')
-  assert.match(page, /OptionalServicesCatalogue showPrice locale=\{locale\}/)
+  assert.doesNotMatch(page, /OptionalServicesCatalogue/)
   assert.doesNotMatch(component, /\b(Buy now|Subscribe|Activate|Add to cart|Book now|Request service|Checkout|Pay now)\b/i)
   assert.doesNotMatch(component, /<button/)
 })
 
-test('Plans presents the coordination fees from the shared price cards', async () => {
+test('Public marketing no longer renders entry-level visit plans; existing price data is retained', async () => {
   const page = await source('../src/components/marketing/pages.tsx')
   const cards = await source('../src/components/plan-cards.tsx')
-  assert.match(page, /page === 'plans'/)
-  assert.match(page, /<PlanCards detailed/)
+  assert.doesNotMatch(page, /<PlanCards/)
   assert.match(cards, /planPresentation\(locale\)/)
   const prices = await source('../src/i18n/plan-copy.ts')
   assert.match(prices, /formatMoney\(plans\[index\]\.grossPrice, locale\)/)

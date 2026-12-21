@@ -85,18 +85,15 @@ test('public tools answer without touching the database', async () => {
   const services: any = await handleRpc({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'get_guardemar_services', arguments: {} } }, noDatabase)
   assert.equal(services.result.isError, false)
   const catalog = services.result.structuredContent
-  assert.equal(catalog.propertyManagement.length, 3)
-  assert.deepEqual(catalog.propertyManagement.map((plan: { monthlyPriceNet: number }) => plan.monthlyPriceNet), [70, 130, 250])
+  assert.match(catalog.propertyManagement.pricing, /written proposal/i)
+  assert.ok(!JSON.stringify(catalog).includes('monthlyPriceNet'))
   assert.deepEqual(catalog.services.map((service: { id: string }) => service.id), [
-    'property_management', 'alojamento_local', 'renovations_interiors', 'booking_management', 'micro_services',
+    'property_management', 'alojamento_local', 'renovations_interiors',
   ])
   assert.equal(JSON.stringify(catalog).includes('apartment'), false)
   assert.equal(JSON.stringify(catalog).includes('home_watch'), false)
-  const booking = catalog.services.find((service: { id: string }) => service.id === 'booking_management')
-  assert.match(booking.pricing, /percentage of each booking.*estimated annual booking revenue/)
-  const micro = catalog.services.find((service: { id: string }) => service.id === 'micro_services')
   const guestExtra = agentTools.find((tool) => tool.name === 'guest_request_extra')!
-  for (const { id } of micro.options) {
+  for (const id of ['bike_hire', 'boat_trip', 'private_chef', 'babysitting', 'grocery_delivery']) {
     assert.equal(guestExtra.input.safeParse({
       access_code: 'TESTCODE', last_name: 'Example', extra: id, details: 'Test request',
     }).success, true, id)

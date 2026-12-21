@@ -107,7 +107,6 @@ function Footer({ pathname }: { pathname: string }) {
   const locale = localeFromPath(pathname)
   const chrome = catalogue(locale).chrome
   const extra = [
-    { label: locale === 'pt' ? 'Serviços' : locale === 'fr' ? 'Services' : locale === 'de' ? 'Leistungen' : 'Services', href: '/services/' },
     { label: locale === 'pt' ? 'Como funciona' : locale === 'fr' ? 'Déroulement' : locale === 'de' ? 'Ablauf' : 'How it works', href: '/how-it-works/' },
     { label: locale === 'pt' ? 'Agentes' : locale === 'fr' ? 'Agents' : locale === 'de' ? 'Makler' : 'For agents', href: '/for-agents/' },
     { label: locale === 'pt' ? 'Artigos' : locale === 'fr' ? 'Guides' : locale === 'de' ? 'Beiträge' : 'Insights', href: '/blog/' },
