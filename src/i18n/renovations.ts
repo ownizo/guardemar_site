@@ -8,8 +8,8 @@ export const renovationArticles: Record<Locale, ArticleCopy> = {
     metaTitle: 'Villa Renovations & Interior Design Algarve | Guardemar',
     metaDescription: 'Villa renovations and interior design from Carvoeiro to Sagres. Painting, tiling, kitchens, bathrooms, furnishings and project coordination by proposal.',
     eyebrow: 'Guardemar Renovations & Interiors',
-    heading: 'Renovations and interior design for your Algarve villa.',
-    lede: 'From refreshing a room to coordinating a complete renovation and furnishing project, Guardemar helps you improve your villa with one local point of contact, even while you are abroad.',
+    heading: "High-end villa renovations and interior design in the Algarve.",
+    lede: "Refined finishes, thoughtful layouts and coordinated renovation and furnishing projects for distinctive villas. Guardemar provides one local point of contact, including for owners who live abroad.",
     aside: 'Villas and quintas · Carvoeiro to Sagres · Individual written proposals.',
     blocks: [
       { title: 'Renovation and finishing works', paragraphs: ['Give your villa a new lease of life with carefully planned improvements and finishes, coordinated with qualified local professionals.'], bullets: ['Interior and exterior painting, wall and ceiling repairs, moisture treatment and decorative finishes', 'Tiles, ceramics, natural stone, vinyl and floating floors', 'Kitchen and bathroom upgrades, cabinetry, worktops, sanitaryware and taps', 'Minor masonry, plasterboard, suspended ceilings, carpentry, doors and windows', 'Plumbing, electrical and lighting work by qualified trades', 'Terrace, patio, facade and pool-area refurbishment'] },
@@ -23,8 +23,8 @@ export const renovationArticles: Record<Locale, ArticleCopy> = {
     metaTitle: 'Remodelações e Design de Interiores Algarve | Guardemar',
     metaDescription: 'Remodelações de vivendas e design de interiores de Carvoeiro a Sagres. Pinturas, azulejos, cozinhas, casas de banho e coordenação de obras por orçamento.',
     eyebrow: 'Guardemar · Remodelações e Interiores',
-    heading: 'Remodelações e design de interiores para a sua vivenda no Algarve.',
-    lede: 'De uma simples renovação de uma divisão à coordenação de um projeto integral de remodelação e decoração, a Guardemar ajuda a valorizar a sua propriedade com um único interlocutor local, mesmo quando está no estrangeiro.',
+    heading: "Remodelações de prestígio e design de interiores no Algarve.",
+    lede: "Acabamentos de qualidade, espaços cuidadosamente planeados e projetos de remodelação e mobiliário para villas de prestígio. A Guardemar é o seu interlocutor local, mesmo quando está no estrangeiro.",
     aside: 'Vivendas e quintas · De Carvoeiro a Sagres · Orçamento personalizado.',
     blocks: [
       { title: 'Obras de remodelação e acabamentos', paragraphs: ['Renove a sua vivenda através de melhorias e acabamentos cuidadosamente planeados, coordenados com profissionais locais habilitados.'], bullets: ['Pinturas interiores e exteriores, reparação de paredes e tetos, tratamento de humidades e acabamentos decorativos', 'Azulejos, cerâmicas, pedra natural, pavimentos vinílicos e flutuantes', 'Remodelação de cozinhas e casas de banho, mobiliário, bancadas, louças sanitárias e torneiras', 'Pequenos trabalhos de alvenaria, pladur, tetos falsos, carpintaria, portas e janelas', 'Canalização, eletricidade e iluminação por profissionais habilitados', 'Renovação de terraços, pátios, fachadas e zonas de piscina'] },
@@ -38,8 +38,8 @@ export const renovationArticles: Record<Locale, ArticleCopy> = {
     metaTitle: 'Rénovation & décoration intérieure Algarve | Guardemar',
     metaDescription: 'Rénovation et décoration de villas de Carvoeiro à Sagres : peinture, carrelage, cuisines, salles de bains, mobilier et coordination sur devis personnalisé.',
     eyebrow: 'Guardemar · Rénovation et intérieur',
-    heading: 'Rénovation et décoration intérieure de votre villa en Algarve.',
-    lede: 'Du rafraîchissement d’une pièce à la coordination de la rénovation et de l’ameublement de votre villa, Guardemar vous accompagne avec un interlocuteur local unique, même lorsque vous êtes à l’étranger.',
+    heading: "Rénovation haut de gamme et décoration intérieure en Algarve.",
+    lede: "Finitions soignées, aménagements réfléchis et projets coordonnés de rénovation et d’ameublement de villas de prestige. Guardemar est votre interlocuteur local, même à distance.",
     aside: 'Villas et quintas · De Carvoeiro à Sagres · Devis personnalisé.',
     blocks: [
       { title: 'Travaux de rénovation et finitions', paragraphs: ['Valorisez votre villa grâce à des améliorations soigneusement planifiées, coordonnées avec des professionnels locaux qualifiés.'], bullets: ['Peinture intérieure et extérieure, réparation des murs et plafonds, traitement de l’humidité et finitions décoratives', 'Carrelage, céramique, pierre naturelle, sols vinyles et flottants', 'Rénovation des cuisines et salles de bains, meubles, plans de travail, sanitaires et robinetterie', 'Petite maçonnerie, plaques de plâtre, faux plafonds, menuiserie, portes et fenêtres', 'Plomberie, électricité et éclairage par des professionnels qualifiés', 'Rénovation de terrasses, patios, façades et abords de piscine'] },
@@ -53,8 +53,8 @@ export const renovationArticles: Record<Locale, ArticleCopy> = {
     metaTitle: 'Renovierung & Inneneinrichtung Algarve | Guardemar',
     metaDescription: 'Villenrenovierung und Inneneinrichtung von Carvoeiro bis Sagres: Malerarbeiten, Fliesen, Küchen, Bäder, Möbel und Projektkoordination nach Angebot.',
     eyebrow: 'Guardemar · Renovierung und Interieur',
-    heading: 'Renovierung und Inneneinrichtung für Ihre Villa an der Algarve.',
-    lede: 'Vom Auffrischen eines Raums bis zur Koordination einer umfassenden Renovierung mit Einrichtung: Guardemar begleitet Ihr Projekt mit einem Ansprechpartner vor Ort, auch wenn Sie im Ausland sind.',
+    heading: "Hochwertige Villenrenovierung und Interior Design an der Algarve.",
+    lede: "Durchdachte Raumgestaltung, hochwertige Oberflächen sowie koordinierte Renovierungs- und Einrichtungsprojekte für besondere Villen. Guardemar ist Ihr Ansprechpartner vor Ort, auch wenn Sie im Ausland leben.",
     aside: 'Villen und Quintas · Carvoeiro bis Sagres · Individuelles Angebot.',
     blocks: [
       { title: 'Renovierungsarbeiten und Oberflächen', paragraphs: ['Modernisieren Sie Ihre Villa mit sorgfältig geplanten Verbesserungen, koordiniert mit qualifizierten Fachbetrieben vor Ort.'], bullets: ['Malerarbeiten innen und aussen, Wand- und Deckenreparaturen, Feuchtigkeitsbehandlung und dekorative Oberflächen', 'Fliesen, Keramik, Naturstein, Vinyl- und schwimmende Böden', 'Küchen- und Badmodernisierung, Möbel, Arbeitsplatten, Sanitärobjekte und Armaturen', 'Kleinere Maurerarbeiten, Trockenbau, abgehängte Decken, Schreinerarbeiten, Türen und Fenster', 'Sanitär, Elektro und Beleuchtung durch qualifizierte Fachkräfte', 'Renovierung von Terrassen, Innenhöfen, Fassaden und Poolbereichen'] },

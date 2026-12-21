@@ -1,0 +1,22 @@
+// Public editorial archive: preserve direct access without promoting retired topics.
+export const archivedEditorialSlugs = new Set([
+  "alarm-monitoring-algarve-what-happens",
+  "electricity-water-empty-holiday-home",
+  "heatwaves-closed-algarve-homes",
+  "irrigation-gardens-long-absence-algarve",
+  "leaving-car-portugal-while-abroad",
+  "leaving-pool-while-away-algarve",
+  "pest-signs-empty-algarve-home",
+  "power-cuts-tripped-breakers-empty-algarve-home",
+  "preparing-algarve-home-before-arrival",
+  "vehicle-checks-between-visits-algarve",
+  "what-check-after-storm-algarve",
+  "burst-pipe-leak-while-away-algarve",
+  "family-guests-using-holiday-home",
+  "holiday-home-insurance-portugal-what-is-covered",
+  "questions-to-ask-insurer-second-home-portugal",
+  "insurance-holiday-let-villa-portugal",
+  "storm-damage-claims-algarve-practical-sequence",
+  "water-damage-claims-documenting-algarve-home",
+  "cctv-algarve-home-portuguese-law",
+])

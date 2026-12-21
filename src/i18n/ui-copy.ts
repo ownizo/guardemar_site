@@ -32,12 +32,12 @@ export type UiCopy = {
 }
 
 const en: UiCopy = {
-  heroAssess: 'Request an assessment',
+  heroAssess: 'Request a proposal',
   heroMessage: 'Message Guardemar',
-  ctaEyebrow: 'First property assessment',
-  ctaTitle: 'Know exactly how your Algarve villa is.',
+  ctaEyebrow: 'Discuss your project',
+  ctaTitle: 'Discuss the future of your Algarve villa.',
   ctaText: 'Tell us about the villa and what you need. We will arrange a practical first conversation.',
-  ctaButton: 'Request a property assessment',
+  ctaButton: 'Request a proposal',
   ctaWhatsapp: 'WhatsApp us',
   faqEyebrow: 'Frequently asked questions',
   faqTitle: 'Clear answers before you hand over the keys.',
@@ -76,12 +76,12 @@ const en: UiCopy = {
 }
 
 const pt: UiCopy = {
-  heroAssess: 'Pedir uma avaliação',
+  heroAssess: 'Pedir proposta',
   heroMessage: 'Escrever à Guardemar',
-  ctaEyebrow: 'Primeira avaliação',
-  ctaTitle: 'Saiba como está a sua vivenda no Algarve.',
+  ctaEyebrow: 'Fale-nos do projeto',
+  ctaTitle: 'Fale-nos da gestão ou renovação da sua villa.',
   ctaText: 'Diga-nos o que a vivenda precisa. Marcamos uma primeira conversa prática.',
-  ctaButton: 'Pedir uma avaliação',
+  ctaButton: 'Pedir proposta',
   ctaWhatsapp: 'WhatsApp',
   faqEyebrow: 'Perguntas frequentes',
   faqTitle: 'Respostas claras antes de entregar as chaves.',
@@ -133,12 +133,12 @@ const pt: UiCopy = {
 }
 
 const fr: UiCopy = {
-  heroAssess: 'Demander une visite',
+  heroAssess: 'Demander une proposition',
   heroMessage: 'Écrire à Guardemar',
-  ctaEyebrow: 'Première visite',
-  ctaTitle: 'Sachez dans quel état est votre villa en Algarve.',
+  ctaEyebrow: 'Votre projet',
+  ctaTitle: 'Parlons de la gestion ou de la rénovation de votre villa.',
   ctaText: 'Dites-nous ce dont la villa a besoin. Nous organisons une première conversation concrète.',
-  ctaButton: 'Demander une visite',
+  ctaButton: 'Demander une proposition',
   ctaWhatsapp: 'WhatsApp',
   faqEyebrow: 'Questions fréquentes',
   faqTitle: 'Des réponses claires avant de remettre les clés.',
@@ -190,12 +190,12 @@ const fr: UiCopy = {
 }
 
 const de: UiCopy = {
-  heroAssess: 'Besichtigung anfragen',
+  heroAssess: 'Angebot anfragen',
   heroMessage: 'Guardemar schreiben',
-  ctaEyebrow: 'Erste Besichtigung',
-  ctaTitle: 'Wissen, wie es um Ihre Villa an der Algarve steht.',
+  ctaEyebrow: 'Ihr Projekt',
+  ctaTitle: 'Besprechen Sie die Verwaltung oder Renovierung Ihrer Villa.',
   ctaText: 'Sagen Sie uns, was die Villa braucht. Wir vereinbaren ein erstes praktisches Gespräch.',
-  ctaButton: 'Besichtigung anfragen',
+  ctaButton: 'Angebot anfragen',
   ctaWhatsapp: 'WhatsApp',
   faqEyebrow: 'Häufige Fragen',
   faqTitle: 'Klare Antworten, bevor Sie die Schlüssel übergeben.',

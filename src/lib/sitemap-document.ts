@@ -3,21 +3,14 @@ import { alternatesFor, hasTranslation, localePath, type Locale } from './i18n.t
 
 const siteUrl = 'https://guardemar.com'
 const pagesLastReviewed = '2026-12-10'
+const repositionedPages = new Set(['/', '/property-management-algarve/', '/renovations-interiors-algarve/', '/hosting/', '/how-it-works/', '/for-agents/', '/ai-assistants/'])
 
 export const staticPages = [
   '/',
   '/property-management-algarve/',
-  '/plans/',
   '/hosting/',
   '/renovations-interiors-algarve/',
-  '/booking-management/',
-  '/services/',
-  '/property-handover-algarve/',
-  '/arrival-preparation-algarve/',
-  '/storm-property-checks-algarve/',
-  '/contractor-access-algarve/',
   '/how-it-works/',
-  '/inspection-checklist/',
   '/areas/',
   '/for-agents/',
   '/ai-assistants/',
@@ -48,8 +41,8 @@ function urlEntry(path: string, lastmod: string) {
 export function buildSitemap(posts: Array<{ slug: string; date: string; updated?: string }>) {
   const latestPost = posts.map((post) => post.updated ?? post.date).sort().at(-1) ?? pagesLastReviewed
   const english = [
-    ...staticPages.map((path) => ({ path, lastmod: path === '/blog/' ? latestPost : path === '/renovations-interiors-algarve/' || path === '/' ? '2026-12-18' : pagesLastReviewed })),
-    ...Object.keys(areas).map((slug) => ({ path: `/areas/${slug}/`, lastmod: pagesLastReviewed })),
+    ...staticPages.map((path) => ({ path, lastmod: path === '/blog/' ? latestPost : repositionedPages.has(path) ? '2026-12-21' : pagesLastReviewed })),
+    ...Object.keys(areas).map((slug) => ({ path: `/areas/${slug}/`, lastmod: '2026-12-21' })),
     ...posts.map((post) => ({ path: `/blog/${post.slug}/`, lastmod: post.updated ?? post.date })),
   ]
   const localized = english

@@ -8,8 +8,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 
-import { addonServiceCatalogue } from '../../src/config/optional-services.ts'
-import { bookingManagement, business, coordinationBilling, documentedVisitDefinition, formatEuro, hosting, plans } from '../../src/config/site.ts'
+import { business, documentedVisitDefinition, hosting } from '../../src/config/site.ts'
 import { subscriptionTerms } from '../../src/config/subscriptions.ts'
 import { notifyStaff } from './_hosting-shared.mts'
 
@@ -56,7 +55,6 @@ async function recordRequest(database: Database, row: Record<string, unknown>) {
 const contactLine = `Guardemar: ${business.email} · ${business.phone}`
 const email = z.string().trim().email().max(254)
 
-const bookingManagementCommission = 'A percentage of each booking, negotiated case by case based on estimated annual booking revenue.'
 const microServices = [
   { id: 'bike_hire', name: 'Bike hire' },
   { id: 'boat_trip', name: 'Boat trips' },
@@ -134,39 +132,23 @@ const guestIdentity = {
 export const agentTools: AgentTool[] = [
   // ------------------------------ Public ------------------------------
   {
-    name: 'get_guardemar_services', title: 'Guardemar services and prices', audience: 'public', readOnly: true,
-    description: 'Lists Guardemar’s services for villas in the Western Algarve: property management with VAT-inclusive prices, Alojamento Local, renovations and interior design, booking-only management and on-demand concierge.',
+    name: 'get_guardemar_services', title: 'Guardemar private villa management and renovation services', audience: 'public', readOnly: true,
+    description: 'Use this when an owner seeks private villa management, holiday letting, high-end renovations or interior design in the Western Algarve. Scope and fees are agreed in a written proposal. Not a standalone home-watch service.',
     input: z.object({}),
     async handler() {
       const data = {
         company: { name: 'GUARDEMAR', territory: business.territory, contact: { email: business.email, phone: business.phone }, website: 'https://guardemar.com/' },
         services: [
-          { id: 'property_management', name: 'Property Management', description: 'Maintenance of the villa: garden, pool, cleaning and repair coordination, with a photo report after each visit. Villas only, from Carvoeiro to Sagres.', url: 'https://guardemar.com/property-management-algarve/' },
+          { id: 'property_management', name: 'Property Management', description: 'Private villa management: provider, maintenance and repair coordination with documented reporting, for private residences and second homes from Carvoeiro to Sagres. Scope and fees by written proposal.', url: 'https://guardemar.com/property-management-algarve/' },
           { id: 'alojamento_local', name: 'Alojamento Local', description: hosting.description, url: `https://guardemar.com${hosting.path}` },
           { id: 'renovations_interiors', name: 'Renovations & Interiors', description: 'Painting, tiling and ceramics, minor building works, kitchens, bathrooms, outdoor spaces, interior design and furnishings. Guardemar coordinates suitably qualified contractors from initial assessment to handover; contractors remain responsible for technical work.', pricing: 'Individual written proposal based on the scope, design and coordination fees, supplier costs and applicable VAT.', options: ['Guardemar Refresh', 'Guardemar Renovation', 'Guardemar Interiors', 'Guardemar Turnkey'], url: 'https://guardemar.com/renovations-interiors-algarve/' },
-          {
-            id: 'booking_management',
-            name: 'AL Booking Management Only',
-            description: 'Management of online reservations, amendments and cancellations through a channel manager that synchronises availability across major OTAs such as Airbnb, Booking.com and Vrbo. The owner’s local team handles guest arrivals, housekeeping and on-site support.',
-            pricing: bookingManagementCommission,
-            url: 'https://guardemar.com/#booking-management',
-          },
-          {
-            id: 'micro_services',
-            name: 'On-demand services',
-            description: 'On-demand concierge before arrival or during a stay. Guardemar checks availability with local providers and confirms the total price, inclusions and cancellation terms before the guest approves the booking.',
-            options: microServices,
-            url: 'https://guardemar.com/#micro-services',
-          },
         ],
-        propertyManagement: plans.map((plan) => ({ name: plan.name, visits: plan.visits, monthlyPriceInclVat: plan.grossPrice, monthlyPriceNet: plan.price, description: plan.description, includes: plan.items })),
-        billing: { summary: coordinationBilling, documentedVisit: documentedVisitDefinition, currency: 'EUR', vat: 'Prices are shown including VAT at 23%. The net amount is published alongside. Payment is a monthly coordination fee by bank transfer or card, not a subscription and with no lock-in. Third-party providers are billed at cost with no surcharge. The price is the same by bank transfer or by card.' },
+        propertyManagement: { pricing: 'Individual written proposal after assessment of the property and requested scope.', includes: ['Provider coordination', 'Maintenance and repair coordination', 'Agreed visits and reporting', 'Owner approvals for additional work'] },
+        billing: { documentedVisit: documentedVisitDefinition, currency: 'EUR', terms: 'Applicable fees, third-party costs and VAT are specified in the written proposal. Existing signed agreements remain in place.' },
         legacyTerms: { note: 'Service orders already accepted remain on General Terms version 2.5. New property-management agreements are not sold as Stripe subscriptions.', terms: `${subscriptionTerms.title}, version ${subscriptionTerms.version}` },
         alojamentoLocal: { name: hosting.name, territory: hosting.territory, pricing: hosting.pricing, acceptance: hosting.acceptance, description: hosting.description, criteria: hosting.criteria, includes: hosting.highlights, notIncluded: hosting.notIncluded },
-        bookingManagement: { name: bookingManagement.name, pricing: bookingManagement.pricing, description: bookingManagement.description, url: `https://guardemar.com${bookingManagement.path}` },
-        optionalServices: addonServiceCatalogue.filter((service: any) => !service.adminOnly).map((service: any) => ({ id: service.id, name: service.name, fee: service.fee, description: service.description })),
       }
-      return { text: `GUARDEMAR looks after villas from Carvoeiro to Sagres: property management from ${formatEuro(plans[0].grossPrice)} a month including VAT (${formatEuro(plans[0].price)} + VAT), Alojamento Local and renovations/interiors by proposal, booking-only management and on-demand services.`, data }
+      return { text: 'GUARDEMAR specialises in private villa management, holiday letting, high-end renovations and interior design from Carvoeiro to Sagres. Request a written proposal for your villa or project.', data }
     },
   },
   {
@@ -181,7 +163,7 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'request_proposal', openWorld: true, title: 'Request a proposal', audience: 'public', readOnly: false,
-    description: 'Sends a proposal or assessment request to Guardemar on behalf of a property owner (property management, Alojamento Local management, renovations and interior design, booking-only management, an on-demand service, or another optional service). Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
+    description: 'Sends a proposal or assessment request to Guardemar on behalf of a villa owner seeking private property management, Alojamento Local management, or renovation and interior design. Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
     input: z.object({
       service: z.enum(['property_management', 'alojamento_local', 'renovations_interiors', 'booking_management', 'micro_services', 'optional_service', 'other']),
       name: z.string().trim().min(2).max(200),
@@ -266,7 +248,7 @@ export const agentTools: AgentTool[] = [
   {
     name: 'owner_request_service', openWorld: true, title: 'Request a service', audience: 'owner', readOnly: false,
     description: 'Asks Guardemar for a service at one of the owner\'s properties: an extra visit, arrival preparation, contractor access, cleaning, key handover or any optional service. Guardemar confirms scope and any cost by email before doing anything.',
-    input: z.object({ property_id: z.string().uuid(), service: z.string().trim().min(2).max(80).describe('Optional service id from get_guardemar_services, or a short description such as "extra visit" or "arrival preparation".'), details: z.string().trim().min(5).max(4000), preferred_dates: z.string().trim().max(200).optional() }),
+    input: z.object({ property_id: z.string().uuid(), service: z.string().trim().min(2).max(80).describe('Service requested for your managed property, such as arrival preparation or a repair.'), details: z.string().trim().min(5).max(4000), preferred_dates: z.string().trim().max(200).optional() }),
     async handler(args, context) {
       const { database } = context
       const client = await requireOwner(context)
@@ -427,7 +409,7 @@ export const agentTools: AgentTool[] = [
 ]
 
 export const serverInstructions = `GUARDEMAR maintains villas and runs Alojamento Local from Carvoeiro to Sagres. It also coordinates renovations and interior design, and offers booking-only management and on-demand concierge. Villas and quintas only.
-- Use get_guardemar_services for property management, Alojamento Local, renovations and interior design, booking-only management and on-demand services. Villas and quintas only, from Carvoeiro to Sagres. Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
+- Use get_guardemar_services for private villa management, Alojamento Local, renovations and interior design by proposal. Villas and quintas only, from Carvoeiro to Sagres. Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
 - Owner tools (owner_*) require the Guardemar customer to be signed in through OAuth with their Guardemar client portal account. They are also available on https://guardemar.com/mcp/owners, which asks for sign-in when connecting.
 - Guests of Guardemar villas: get_guest_stay_link returns the link to the guest stay page on guardemar.com.
 - 112 is the emergency number in Portugal. Prices, extras and bookings are confirmed by Guardemar by email. ${contactLine}`
