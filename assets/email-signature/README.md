@@ -1,6 +1,6 @@
 # Hugo Gonçalves email signature
 
-Open `guardemar-hugo-goncalves.html` in a browser and copy the rendered signature, rather than copying the HTML source. Send a test email to yourself after installation to check spacing and links. An optional `guardemar-hugo-goncalves-with-logo.html` version uses the production-hosted logo while retaining all contact details as text; the text-only version is the most dependable across email clients.
+Open `guardemar-hugo-goncalves.html` in a browser and copy the rendered signature, rather than copying the HTML source. Send a test email to yourself after installation to check spacing and links. An optional `guardemar-hugo-goncalves-with-logo.html` version uses the production-hosted PNG logo (`public/guardemar-logo-email.png`, because Gmail and Outlook do not display SVG images) while retaining all contact details as text; the text-only version is the most dependable across email clients.
 
 ## Gmail
 
