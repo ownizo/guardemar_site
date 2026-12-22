@@ -177,17 +177,17 @@ export const pt: Catalogue = {
       blocks: [],
     },
     about: {
-      metaTitle: "Sobre a Guardemar: Rita Quintino e Hugo Gonçalves",
-      metaDescription: "A Guardemar é gerida por Rita Quintino e Hugo Gonçalves: hotelaria de luxo, turismo, imobiliário e risco, para vivendas de Carvoeiro a Sagres.",
+      metaTitle: "Sobre a Guardemar | Rita Quintino e Hugo Gonçalves",
+      metaDescription: "Conheça a Rita Quintino e o Hugo Gonçalves, a equipa da Guardemar. Gestão transparente de vivendas e quintas entre Carvoeiro e Sagres, por proposta escrita.",
       eyebrow: 'Sobre',
-      heading: "Duas pessoas responsáveis pela vivenda.",
-      lede: "A Guardemar é gerida por Rita Quintino e Hugo Gonçalves, para proprietários que vivem noutro sítio e precisam que a casa, ou o arrendamento, seja tratado com padrão de hotel.",
+      heading: "Quem somos: gestão transparente no Barlavento Algarvio.",
+      lede: "A Guardemar é uma empresa independente e local, gerida diretamente pela Rita Quintino e pelo Hugo Gonçalves. Trabalhamos com vivendas e quintas entre Carvoeiro e Sagres. Quando nos confia a sua casa, fala diretamente connosco.",
       aside: 'Ownizo Unipessoal Lda, com a marca GUARDEMAR. Base operacional em Lagos. Não publicamos morada de rua: guardamos chaves de clientes.',
       blocks: [
         { title: "Porque é que as pessoas contam", paragraphs: ["Juntos, a Rita e o Hugo trazem mais de 20 anos de hotelaria de luxo, turismo, imobiliário e risco. É disso que um proprietário precisa: pessoas que sabem como se recebe um hóspede de cinco estrelas, como uma casa se vende nas plataformas de reservas e o que acaba num sinistro."], bullets: ["Padrão de hotel para os hóspedes: a Rita passou uma década em vendas e eventos no Martinhal e no VILA VITA Parc.", "Distribuição e preço: o Hugo passou 20 anos no turismo, em funções comerciais na Hotelbeds / HBX Group.", "Risco presente em cada visita: o Hugo gere também a Adler & Rochefort, mediador de seguros registado na ASF.", "O mercado local: a Rita é diretora comercial de uma imobiliária em Lagos.", "Dois gestores com nome e uma carteira pequena: fala com a Rita ou com o Hugo, não com um call center."] },
-        { title: "Rita Quintino", paragraphs: ["A Rita é licenciada em Gestão Hoteleira pela Universidade Europeia. Começou no NH Hoteles em Lisboa e no Martinhal Beach Resort & Hotel em Sagres, e passou quase dez anos no Martinhal Luxury Resorts, até Sales Executive. Entre 2022 e 2024 coordenou grupos e eventos no VILA VITA Parc Resort & Spa.", "Desde outubro de 2024 é também diretora comercial da DealHomesAlgarve, uma imobiliária em Lagos. Na Guardemar lidera a experiência do proprietário e do hóspede: chegadas, partidas e o estado da casa entre umas e outras."] },
+        { title: "Rita Quintino", paragraphs: ["A Rita é licenciada em Gestão Hoteleira pela Universidade Europeia. Começou no NH Hoteles em Lisboa e no Martinhal Beach Resort & Hotel em Sagres, e passou quase dez anos no Martinhal Luxury Resorts, até Sales Executive. Entre 2022 e 2024 coordenou grupos e eventos no VILA VITA Parc Resort & Spa.", "É também diretora comercial da Luzi Homes, uma imobiliária em Lagos. Na Guardemar lidera a experiência do proprietário e do hóspede: chegadas, partidas e o estado da casa entre umas e outras."] },
         { title: "Hugo Gonçalves", paragraphs: ["Licenciatura em Gestão de Empresas na Universidade de Hertfordshire, depois 20 anos no turismo, incluindo funções comerciais na Hotelbeds / HBX Group, em alojamento e em fintech. Fundou a Adler & Rochefort, mediador de seguros registado na ASF, e tem formação contínua no Chartered Insurance Institute, em Londres. Na Guardemar lidera as operações, o risco e as ferramentas que mantêm os proprietários informados."] },
-        { title: 'O trabalho', paragraphs: ['A gestão de manutenção é a manutenção. O Alojamento Local acrescenta os hóspedes e o registo. A gestão de reservas é só as reservas, quando já existe equipa. Os micro-serviços são os extras.'] },
+        { title: "Como trabalhamos, e o que não fazemos", bullets: ["Propostas por escrito: o âmbito, a frequência das visitas e os honorários ficam acordados por escrito antes de começarmos.", "Sem margens escondidas: os técnicos e fornecedores são faturados ao preço deles. Recebe o orçamento e aprova-o primeiro.", "Não fazemos trabalho técnico: eletricidade, canalização, construção e piscinas ficam com profissionais locais habilitados. Nós coordenamos, abrimos a casa e acompanhamos no local.", "Prevenção em primeiro lugar: numa vivenda costeira fechada no inverno ou numa quinta no interior, o objetivo é detetar pequenos problemas antes que se tornem reparações caras."] },
       ],
     },
     hugo: {

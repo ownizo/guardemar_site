@@ -4,6 +4,7 @@ import { AssessmentForm } from '@/components/assessment-form'
 import { AnalyticsLink, AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero, TrustSection } from '@/components/site'
 import { areas, business, faqs, legalEntity, operationalContact, whatsappHref } from '@/config/site'
 import { areaBody } from '@/i18n/area-bodies'
+import { areaGuides, areaLocal, guideCopy, guides, renovationGuides, type GuideKey } from '@/i18n/area-local'
 import { articleFor, catalogue, fillArea, pagePaths, type PageKey } from '@/i18n/index'
 import { renovationFormCopy } from '@/i18n/renovations'
 import { localePath, type Locale } from '@/lib/i18n'
@@ -143,6 +144,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
           ))}
         </section>
       )}
+      {page === 'renovations' && <section className="section shell content-wrap"><GuideLinks locale={locale} keys={renovationGuides} /></section>}
       {page === 'renovations' && (
         <section className="section warm-section" id="renovation-enquiry">
           <div className="shell renovation-enquiry">
@@ -199,18 +201,30 @@ export function AreaView({ locale, slug }: { locale: Locale; slug: string }) {
   const body = areaBody(locale, slug, { profile: area.profile, propertyTypes: area.propertyTypes, risks: area.risks, absence: area.absence, nearby: area.nearby })
   const homeLabel = locale === 'pt' ? 'Início' : locale === 'fr' ? 'Accueil' : locale === 'de' ? 'Start' : 'Home'
   const name = area.name
+  const local = areaLocal(locale, slug)
   return (
     <>
       <Breadcrumbs items={[{ label: homeLabel, to: localePath(locale, '/') }, { label: catalogue(locale).pages.areas.eyebrow, to: localePath(locale, '/areas/') }, { label: name }]} />
       <PageHero locale={locale} eyebrow={fillArea(copy.eyebrow, name)} title={fillArea(copy.heading, name)} text={fillArea(copy.lede, name)} aside={copy.aside} />
       <section className="section shell content-wrap">
+        {local && <div className="content-block"><h2>{local.title}</h2>{local.items.map((item) => <div key={item.title}><h3>{item.title}</h3><p>{item.text}</p></div>)}<p><small>{guideCopy[locale].checked}</small></p></div>}
         <div className="content-block"><h2>{copy.propertyHeading}</h2><p>{body.profile}</p><p>{body.propertyTypes}</p></div>
         <div className="content-block"><h2>{copy.risksHeading}</h2><p>{body.risks}</p></div>
         <div className="content-block"><h2>{copy.absenceHeading}</h2><p>{body.absence}</p></div>
         <div className="content-block"><h2>{copy.nearbyHeading}</h2><p>{body.nearby}</p>{listedGuide(area.guide) && <p><a href={`/blog/${area.guide.slug}/`}>{area.guide.title}</a></p>}</div>
+        <GuideLinks locale={locale} keys={areaGuides(slug)} />
       </section>
       <AssessmentCta locale={locale} />
     </>
+  )
+}
+
+function GuideLinks({ locale, keys }: { locale: Locale; keys: readonly GuideKey[] }) {
+  return (
+    <div className="content-block">
+      <h2>{guideCopy[locale].heading}</h2>
+      <ul>{keys.map((key) => <li key={key}><a href={`/blog/${guides[key].slug}/`} hrefLang="en-GB">{guides[key].title[locale]}</a></li>)}</ul>
+    </div>
   )
 }
 

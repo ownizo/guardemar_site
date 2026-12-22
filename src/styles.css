@@ -965,3 +965,5 @@ body:has(.cookie-banner) .whatsapp-float { bottom:max(9rem, calc(env(safe-area-i
   .nav-cta { padding-inline: .65rem; }
 }
 
+
+.content-block h3 { margin: 20px 0 6px; font-size: 1.1rem; line-height: 1.35; letter-spacing: -.01em; font-weight: 600; }

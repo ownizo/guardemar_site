@@ -53,6 +53,19 @@ export function showPublicWhatsApp(pathname: string) {
   return !pathname.startsWith('/admin') && !pathname.startsWith('/portal') && !pathname.startsWith('/reset-password') && !pathname.includes('/checkout')
 }
 
+// Services are quoted in writing, so the catalogue carries no prices.
+const serviceCatalogue = [
+  { name: 'Private villa management', path: '/property-management-algarve/' },
+  { name: 'Alojamento Local management', path: '/hosting/' },
+  { name: 'Renovations and interior design', path: '/renovations-interiors-algarve/' },
+] as const
+
+// Emitted on every page so the author, founder and employee references resolve.
+const people = [
+  { '@type': 'Person', '@id': 'https://guardemar.com/about/hugo-goncalves/#person', name: 'Hugo Gonçalves', url: 'https://guardemar.com/about/hugo-goncalves/', image: 'https://guardemar.com/hugo-goncalves.webp', jobTitle: 'Founder, operations and risk', worksFor: { '@id': 'https://guardemar.com/#business' } },
+  { '@type': 'Person', '@id': 'https://guardemar.com/about/#rita-quintino', name: 'Rita Quintino', url: 'https://guardemar.com/about/', image: 'https://guardemar.com/rita-quintino.webp', jobTitle: 'Manager, owner and guest experience', description: 'Luxury hospitality background at Martinhal and VILA VITA Parc, and real-estate experience in Lagos.', worksFor: { '@id': 'https://guardemar.com/#business' } },
+] as const
+
 export const business = {
   name: 'GUARDEMAR',
   descriptor: operationalContact.descriptor,
@@ -64,8 +77,12 @@ export const business = {
   addressLines: operationalContact.address.addressLines,
   territory: 'Western Algarve — from Carvoeiro to Sagres.',
   schema: { '@context': 'https://schema.org', '@graph': [
-    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Private villa management, Alojamento Local management, high-end renovations and interior design in the Western Algarve, from Carvoeiro to Sagres. Services and projects by written proposal.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: ['Carvoeiro', 'Ferragudo', 'Portimão', 'Alvor', 'Lagos', 'Praia da Luz', 'Burgau', 'Salema', 'Vila do Bispo', 'Sagres'].map((name) => ({ '@type': 'Place', name })) },
+    { '@type': ['ProfessionalService', 'LocalBusiness', 'Organization'], '@id': 'https://guardemar.com/#business', name: 'GUARDEMAR', legalName: legalEntity.legalName, taxID: legalEntity.taxId, brand: { '@type': 'Brand', name: legalEntity.tradingName }, description: 'Private villa management, Alojamento Local management, high-end renovations and interior design in the Western Algarve, from Carvoeiro to Sagres. Services and projects by written proposal.', url: 'https://guardemar.com/', logo: 'https://guardemar.com/guardemar-logo.svg', image: 'https://guardemar.com/guardemar-og.png', telephone: legalEntity.phone, email: legalEntity.contactEmail, address: { '@type': 'PostalAddress', addressLocality: operationalContact.address.city, addressRegion: 'Faro', addressCountry: 'PT' }, founder: { '@id': 'https://guardemar.com/about/hugo-goncalves/#person' }, employee: { '@id': 'https://guardemar.com/about/#rita-quintino' }, sameAs: socialProfiles.map((profile) => profile.href), areaServed: [
+      ...['Lagoa', 'Portimão', 'Lagos', 'Vila do Bispo'].map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, Algarve` })),
+      ...['Carvoeiro', 'Ferragudo', 'Alvor', 'Mexilhoeira Grande', 'Praia da Luz', 'Bensafrim', 'Barão de São João', 'Burgau', 'Salema', 'Sagres'].map((name) => ({ '@type': 'Place', name })),
+    ], hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Guardemar services, by written proposal', itemListElement: serviceCatalogue.map(({ name, path }) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: `https://guardemar.com${path}`, provider: { '@id': 'https://guardemar.com/#business' } } })) } },
     { '@type': 'WebSite', '@id': 'https://guardemar.com/#website', url: 'https://guardemar.com', name: 'GUARDEMAR', publisher: { '@id': 'https://guardemar.com/#business' }, inLanguage: ['en-GB', 'pt-PT', 'fr', 'de'] },
+    ...people,
   ] },
 }
 
