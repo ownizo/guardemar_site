@@ -1,8 +1,10 @@
 import { ArrowRight, CalendarClock, Camera, CircleAlert, ClipboardCheck, Clock3, Home, KeyRound, LockKeyhole, MessageCircle } from 'lucide-react'
 import type { ReactNode, Ref } from 'react'
 
+import { AssessmentForm } from '@/components/assessment-form'
 import { faqs, founder, whatsappHref } from '@/config/site'
 import { catalogue } from '@/i18n'
+import type { EnquiryService } from '@/i18n/enquiry'
 import { uiCopy } from '@/i18n/ui-copy'
 import { type AnalyticsEvent, trackEvent } from '@/lib/analytics'
 import { localePath, type Locale } from '@/lib/i18n'
@@ -30,9 +32,9 @@ export function PageHero({ eyebrow, title, text, aside, locale = 'en', ctaTo, ct
 
 export function Breadcrumbs({ items }: { items: Array<{ label: string; to?: string }> }) { const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,name:item.label,item:item.to?`https://guardemar.com${item.to}`:undefined}))};return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><nav className="breadcrumbs shell" aria-label="Breadcrumb">{items.map((item, index) => <span key={item.label}>{item.to ? <a href={item.to}>{item.label}</a> : item.label}{index < items.length - 1 && ' / '}</span>)}</nav></> }
 
-export function AssessmentCta({ title, locale = 'en' }: { title?: string; locale?: Locale }) {
+export function AssessmentCta({ title, locale = 'en', service, location }: { title?: string; locale?: Locale; service?: EnquiryService; location?: string }) {
   const ui = uiCopy(locale)
-  return <section className="assessment-cta"><div className="shell"><p className="eyebrow">{ui.ctaEyebrow}</p><h2>{title ?? ui.ctaTitle}</h2><p>{ui.ctaText}</p><div className="button-row"><ButtonLink to={localePath(locale, '/contact/')} variant="light" event="assessment_form_start">{ui.ctaButton}</ButtonLink><ButtonLink href={whatsappHref(catalogue(locale).chrome.whatsappMessage)} variant="text" parameters={{ page_language: locale }}>{ui.ctaWhatsapp} <ArrowRight size={16} /></ButtonLink></div></div></section>
+  return <section className="assessment-cta" id="enquiry"><div className="shell enquiry-grid"><div><p className="eyebrow">{ui.ctaEyebrow}</p><h2>{title ?? ui.ctaTitle}</h2><p>{ui.ctaText}</p><div className="button-row"><ButtonLink href={whatsappHref(catalogue(locale).chrome.whatsappMessage)} variant="text" parameters={{ page_language: locale }}>{ui.ctaWhatsapp} <ArrowRight size={16} /></ButtonLink></div></div><AssessmentForm locale={locale} compact defaultService={service} defaultLocation={location} /></div></section>
 }
 
 export function ReportPreview() { return <div className="report-card"><div className="report-top"><div><span>GUARDEMAR</span><strong>Property Visit Report</strong></div><span className="status-good">Good</span></div><div className="report-property"><div><span>Location</span><strong>Lagos · Villa</strong></div><div><span>Inspection</span><strong>04 September 2026 · 10:12</strong></div></div><div className="report-meta"><span><Clock3 size={14} /> Scheduled inspection</span><span><Camera size={14} /> 17 photographs</span></div><div className="report-row"><span>Security & access</span><strong className="status-good">Good</strong></div><div className="report-row"><span>Water & plumbing</span><strong className="status-attention">Attention</strong></div><div className="report-row"><span>Humidity</span><strong>61%</strong></div><div className="report-row"><span>Electrical</span><strong className="status-good">Good</strong></div><div className="report-row"><span>Pool</span><strong className="status-good">Good</strong></div><div className="report-row"><span>Garden</span><strong className="status-attention">Attention</strong></div><div className="report-observation"><CircleAlert size={18} /><div><strong>Observation</strong><p>Minor moisture detected beneath kitchen sink.</p><strong>Recommended action</strong><p>Owner informed. Plumbing inspection recommended.</p></div></div><div className="report-images" aria-label="Example report photographs"><span /><span /><span /></div></div> }

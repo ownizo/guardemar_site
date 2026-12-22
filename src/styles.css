@@ -976,3 +976,16 @@ body:has(.cookie-banner) .whatsapp-float { bottom:max(9rem, calc(env(safe-area-i
 .content-block p + p,.article-body p + p { margin-top:1rem; }
 #home-how,#home-area { font-size:clamp(2rem,4vw,3.4rem); font-weight:500; line-height:1.1; max-width:760px; margin:.5rem 0 1rem; }
 .offer-grid h3 { font-size:1.3rem; line-height:1.3; letter-spacing:-.02em; font-weight:600; margin-bottom:.5rem; }
+
+/* Enquiry form embedded at the foot of every public page. */
+.enquiry-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(2rem,6vw,5rem); align-items:start; }
+.assessment-cta .enquiry-grid h2 { font-size:clamp(2rem,3.6vw,3.2rem); line-height:1.1; margin:.5rem 0 1rem; }
+.assessment-form.compact { margin:0; padding:clamp(1.25rem,3vw,2rem); background:var(--champagne); color:var(--ink); border-radius:10px; }
+.assessment-form.compact .button { margin-top:.5rem; }
+#enquiry,#contact-form { scroll-margin-top:80px; }
+@media (max-width:980px) { .enquiry-grid { grid-template-columns:1fr; } }
+@media (max-width:640px) { .assessment-form .button.primary { width:100%; justify-content:center; min-height:54px; } }
+.assessment-form .form-grid { row-gap:0; }
+.assessment-form .required-note { margin-bottom:.9rem; }
+.assessment-form .form-privacy-notice { margin-bottom:.9rem; }
+.assessment-form .response-commitment { margin-bottom:1rem; }

@@ -10,7 +10,7 @@ const siteUrl = 'https://guardemar.com'
 const keyPages: Array<[string, string, string]> = [
   ['/property-management-algarve/', 'Property management', 'Private villa management, provider and repair coordination, and documented reporting, by written proposal.'],
   ['/hosting/', 'Alojamento Local', hosting.description],
-  ['/renovations-interiors-algarve/', 'Renovations & Interiors', 'Painting, tiling, small works, kitchen and bathroom upgrades, interior design and furnishings, coordinated with qualified contractors. Individual written proposal.'],
+  ['/renovations-interiors-algarve/', 'Renovations & Interiors', 'Painting, tiling, small works, kitchen and bathroom upgrades, interior design and furnishings, coordinated with qualified contractors. Building works in partnership with CAJC (cajc.pt). Individual written proposal.'],
   ['/how-it-works/', 'How it works', 'From an owner’s brief to a written proposal and coordination.'],
   ['/areas/', 'Service areas', 'Villas from Carvoeiro to Sagres. The same area for property management and Alojamento Local.'],
   ['/about/', 'About Guardemar', 'Run by Rita Quintino and Hugo Gonçalves.'],
