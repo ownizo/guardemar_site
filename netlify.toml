@@ -37,6 +37,318 @@
   force = true
 
 [[redirects]]
+  from = "/booking-management"
+  to = "/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/booking-management/"
+  to = "/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/booking-management"
+  to = "/pt/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/booking-management/"
+  to = "/pt/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/booking-management"
+  to = "/fr/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/booking-management/"
+  to = "/fr/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/booking-management"
+  to = "/de/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/booking-management/"
+  to = "/de/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/property-handover-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/property-handover-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/property-handover-algarve"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/property-handover-algarve/"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/property-handover-algarve"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/property-handover-algarve/"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/property-handover-algarve"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/property-handover-algarve/"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/property-handover"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/property-handover/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/arrival-preparation-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/arrival-preparation-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/arrival-preparation-algarve"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/arrival-preparation-algarve/"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/arrival-preparation-algarve"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/arrival-preparation-algarve/"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/arrival-preparation-algarve"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/arrival-preparation-algarve/"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/arrival-preparation"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/arrival-preparation/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/storm-property-checks-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/storm-property-checks-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/storm-property-checks-algarve"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/storm-property-checks-algarve/"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/storm-property-checks-algarve"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/storm-property-checks-algarve/"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/storm-property-checks-algarve"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/storm-property-checks-algarve/"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contractor-access-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contractor-access-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/contractor-access-algarve"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/contractor-access-algarve/"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/contractor-access-algarve"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/contractor-access-algarve/"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/contractor-access-algarve"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/contractor-access-algarve/"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/inspection-checklist"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/inspection-checklist/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/inspection-checklist"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/inspection-checklist/"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/inspection-checklist"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/inspection-checklist/"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/inspection-checklist"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/inspection-checklist/"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/home-watch-algarve"
   to = "/property-management-algarve/"
   status = 301
@@ -290,13 +602,13 @@
 
 [[redirects]]
   from = "/blog/holiday-home-inspection-checklist-algarve"
-  to = "/inspection-checklist/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/holiday-home-inspection-checklist-algarve/"
-  to = "/inspection-checklist/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 

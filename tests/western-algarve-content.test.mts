@@ -59,3 +59,20 @@ test('sitewide schema references resolve and carry no price or street address', 
   assert.ok(ids.has(organisation.employee['@id']))
   assert.doesNotMatch(JSON.stringify(graph), /"price|streetAddress/)
 })
+
+test('retired care pages redirect in every language and the old tagline is gone', async () => {
+  for (const prefix of ['', '/pt', '/fr', '/de']) {
+    assert.equal(publicRedirect(`${prefix}/booking-management/`), `${prefix}/hosting/`)
+    for (const page of ['property-handover-algarve', 'arrival-preparation-algarve', 'storm-property-checks-algarve', 'contractor-access-algarve', 'inspection-checklist']) {
+      assert.equal(publicRedirect(`${prefix}/${page}/`), `${prefix}/property-management-algarve/`)
+    }
+  }
+  const netlify = await readFile(new URL('../netlify.toml', import.meta.url), 'utf8')
+  assert.ok(netlify.includes('from = "/pt/storm-property-checks-algarve/"'))
+  const { uiCopy } = await import('../src/i18n/ui-copy.ts')
+  for (const locale of ['en', 'pt', 'fr', 'de'] as const) {
+    const copy = uiCopy(locale)
+    assert.equal(copy.trust.length, 4)
+    assert.doesNotMatch(JSON.stringify([copy.trust, copy.trustText, copy.faqTitle]), /coded|codificad|codées|Kodierte|keys|chaves|clés|Schlüssel/i)
+  }
+})

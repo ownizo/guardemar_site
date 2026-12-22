@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 
-const serviceOptions = ['Scheduled inspections', 'Key holding', 'Arrival preparation', 'Property handover', 'Contractor coordination', 'Storm check', 'Other']
+const serviceOptions = ['Private villa management', 'Alojamento Local management', 'Renovations & Interiors', 'Other']
 
 export function AssessmentDetailsForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -25,7 +25,7 @@ export function AssessmentDetailsForm() {
     <div className="form-grid two"><label>Email <span aria-hidden="true">*</span><input name="email" type="email" required /></label><label>Property location <span aria-hidden="true">*</span><input name="property_location" required /></label></div>
     <div className="form-grid two"><label>Approximate size<input name="property_size" /></label><label>Occupancy pattern<input name="occupancy" placeholder="For example, vacant for several months" /></label></div>
     <div className="form-grid two"><label>Pool<select name="pool"><option>No</option><option>Yes</option><option>Shared</option></select></label><label>Garden<select name="garden"><option>No</option><option>Yes</option><option>Shared</option></select></label></div>
-    <div className="form-grid two"><label>How often do you visit?<input name="visit_frequency" /></label><label>Preferred inspection frequency<select name="inspection_frequency"><option>Not sure</option><option>Monthly</option><option>Twice monthly</option><option>Weekly</option></select></label></div>
+    <div className="form-grid two"><label>How often do you visit?<input name="visit_frequency" /></label><label>Preferred start date<input name="project_timing" /></label></div>
     <label>Current arrangements<textarea name="current_arrangements" rows={4} /></label>
     <fieldset><legend>Services to discuss</legend><div className="checkbox-grid">{serviceOptions.map(option=><label key={option}><input type="checkbox" name="services" value={option}/>{option}</label>)}</div></fieldset>
     <button className="button primary" disabled={status==='sending'}>{status==='sending'?'Sending…':'Send property details'}</button>

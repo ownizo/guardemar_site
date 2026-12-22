@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, Camera, CircleAlert, ClipboardCheck, Clock3, Home, KeyRound, LockKeyhole, MessageCircle } from 'lucide-react'
+import { ArrowRight, CalendarClock, Camera, CircleAlert, ClipboardCheck, Clock3, Home, LockKeyhole, MessageCircle, PaintRoller } from 'lucide-react'
 import type { ReactNode, Ref } from 'react'
 
 import { AssessmentForm } from '@/components/assessment-form'
@@ -50,7 +50,7 @@ export function FAQSection({ limit, items = faqs, withSchema = false, locale = '
   return <section className="section shell">{withSchema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>}<PageIntro eyebrow={ui.faqEyebrow} title={ui.faqTitle} text={ui.faqText} /><div className="faq-list">{visible.map(([question, answer]) => <details key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></section>
 }
 
-const trustIcons = [ClipboardCheck, KeyRound, MessageCircle, LockKeyhole]
+const trustIcons = [ClipboardCheck, MessageCircle, PaintRoller, LockKeyhole]
 export function TrustSection({ locale = 'en' }: { locale?: Locale }) {
   const ui = uiCopy(locale)
   return <section className="section trust-section"><div className="shell"><PageIntro eyebrow={ui.trustEyebrow} title={ui.trustTitle} text={ui.trustText} /><div className="trust-detail-grid">{ui.trust.map(({ title, text }, index) => { const Icon = trustIcons[index] ?? ClipboardCheck; return <article key={title}><Icon size={22}/><h3>{title}</h3><p>{text}</p></article> })}</div></div></section>
