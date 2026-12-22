@@ -35,6 +35,6 @@ test('canonical, private, API and static paths are left alone', () => {
 })
 
 test('paths that merely start like a private prefix still redirect', () => {
-  assert.equal(canonicalTrailingSlashPath('/inspection-checklist'), '/inspection-checklist/')
+  assert.equal(canonicalTrailingSlashPath('/inspections-overview'), '/inspections-overview/')
   assert.equal(canonicalTrailingSlashPath('/about'), '/about/')
 })

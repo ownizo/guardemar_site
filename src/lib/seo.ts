@@ -1,7 +1,7 @@
 import { alternatesFor, localeMeta, localePath, type Locale } from './i18n.ts'
 
 const siteUrl = 'https://guardemar.com'
-const defaultImage = `${siteUrl}/guardemar-og.png`
+const defaultImage = `${siteUrl}/guardemar-social.png`
 
 type PageHeadOptions = {
   title: string

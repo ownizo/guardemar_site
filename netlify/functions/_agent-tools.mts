@@ -8,7 +8,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 
-import { business, documentedVisitDefinition, hosting } from '../../src/config/site.ts'
+import { business, hosting } from '../../src/config/site.ts'
 import { guides } from '../../src/i18n/area-local.ts'
 import { subscriptionTerms } from '../../src/config/subscriptions.ts'
 import { notifyStaff } from './_hosting-shared.mts'
@@ -145,7 +145,7 @@ export const agentTools: AgentTool[] = [
           { id: 'renovations_interiors', name: 'Renovations & Interiors', description: 'Painting, tiling and ceramics, minor building works, kitchens, bathrooms, outdoor spaces, interior design and furnishings. Guardemar coordinates suitably qualified contractors from initial assessment to handover; contractors remain responsible for technical work.', buildingPartner: { name: 'CAJC', website: 'https://cajc.pt/', role: 'Partner for painting, renovation and building works. Owners deal with Guardemar throughout.' }, pricing: 'Individual written proposal based on the scope, design and coordination fees, supplier costs and applicable VAT.', options: ['Guardemar Refresh', 'Guardemar Renovation', 'Guardemar Interiors', 'Guardemar Turnkey'], url: 'https://guardemar.com/renovations-interiors-algarve/' },
         ],
         propertyManagement: { pricing: 'Individual written proposal after assessment of the property and requested scope.', includes: ['Provider coordination', 'Maintenance and repair coordination', 'Agreed visits and reporting', 'Owner approvals for additional work'] },
-        billing: { documentedVisit: documentedVisitDefinition, currency: 'EUR', terms: 'Applicable fees, third-party costs and VAT are specified in the written proposal. Existing signed agreements remain in place.' },
+        billing: { currency: 'EUR', terms: 'Applicable fees, third-party costs and VAT are specified in the written proposal. Existing signed agreements remain in place.' },
         legacyTerms: { note: 'Service orders already accepted remain on General Terms version 2.5. New property-management agreements are not sold as Stripe subscriptions.', terms: `${subscriptionTerms.title}, version ${subscriptionTerms.version}` },
         alojamentoLocal: { name: hosting.name, territory: hosting.territory, pricing: hosting.pricing, acceptance: hosting.acceptance, description: hosting.description, criteria: hosting.criteria, includes: hosting.highlights, notIncluded: hosting.notIncluded },
         guides: Object.values(guides).map(({ slug, title }) => ({ title: title.en, url: `https://guardemar.com/blog/${slug}/` })),

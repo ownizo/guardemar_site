@@ -116,7 +116,7 @@ function Footer({ pathname }: { pathname: string }) {
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
-        <div><img className="footer-logo" src="/guardemar-logo-light.svg" alt="GUARDEMAR" width="240" height="38" /><p>{chrome.brandLine}</p><p className="footer-tagline">{chrome.footerTagline}</p><p>{chrome.serviceArea}</p><SocialLinks /></div>
+        <div><img className="footer-logo" src="/guardemar-logo-light.svg" alt="GUARDEMAR" width="240" height="25" /><p>{chrome.brandLine}</p><p className="footer-tagline">{chrome.footerTagline}</p><p>{chrome.serviceArea}</p><SocialLinks /></div>
         <div><h2>{chrome.explore}</h2>{chrome.nav.map((item) => <a key={item.href} href={localePath(locale, item.href)}>{item.label}</a>)}{extra.map((item) => <a key={item.href} href={item.href === '/blog/' ? '/blog/' : localePath(locale, item.href)}>{item.label}</a>)}<Link to="/portal/login">{chrome.clientLogin}</Link></div>
         <div><h2>{chrome.serviceAreaLabel}</h2><p>{chrome.serviceArea}</p><a href={localePath(locale, '/areas/')}>{chrome.viewAreas}</a></div>
         <div><h2>{chrome.contact}</h2><AnalyticsLink href={business.phoneHref} event="phone_click">{business.phone}</AnalyticsLink><AnalyticsLink href={whatsappHref(chrome.whatsappMessage)} event="whatsapp_click" parameters={{ page_language: locale }}>{`WhatsApp ${business.phone}`}</AnalyticsLink><AnalyticsLink href={business.emailHref} event="email_click">{business.email}</AnalyticsLink><p>{business.addressLines.join(', ')}</p></div>

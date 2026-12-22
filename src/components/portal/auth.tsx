@@ -78,7 +78,7 @@ export function AuthCard({ area }: { area: PrivateArea }) {
   return <PrivatePageFrame>
     <section className="auth-card" aria-labelledby="login-title">
       <div className="auth-emblem"><ShieldCheck aria-hidden="true" /></div>
-      <p className="private-eyebrow">GUARDEMAR · Private Property Care</p>
+      <p className="private-eyebrow">GUARDEMAR · Client portal</p>
       <h1 id="login-title">{area === 'admin' ? 'Team sign in' : 'Client sign in'}</h1>
       <p>Secure access to private property information and Guardemar services.</p>
       <form onSubmit={submit} className="private-form">
@@ -256,5 +256,5 @@ export function PrivateGuard({ area, children }: { area: PrivateArea; children: 
 }
 
 export function PrivatePageFrame({ children }: { children: ReactNode }) {
-  return <div className="private-auth-page"><Link to="/" className="private-logo" aria-label="Guardemar home"><img src="/guardemar-logo.svg" alt="GUARDEMAR — Private Property Care" /></Link>{children}</div>
+  return <div className="private-auth-page"><Link to="/" className="private-logo" aria-label="Guardemar home"><img src="/guardemar-logo.svg" alt="GUARDEMAR" /></Link>{children}</div>
 }
