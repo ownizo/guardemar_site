@@ -177,17 +177,17 @@ export const fr: Catalogue = {
       blocks: [],
     },
     about: {
-      metaTitle: "À propos de Guardemar : Rita Quintino et Hugo Gonçalves",
-      metaDescription: "Guardemar est dirigée par Rita Quintino et Hugo Gonçalves : hôtellerie de luxe, voyage, immobilier et risque, pour des villas de Carvoeiro à Sagres.",
+      metaTitle: "À propos de Guardemar | Rita Quintino & Hugo Gonçalves",
+      metaDescription: "Découvrez Rita Quintino et Hugo Gonçalves, l’équipe de Guardemar. Gestion transparente de villas et quintas de Carvoeiro à Sagres, sur proposition écrite.",
       eyebrow: 'À propos',
-      heading: "Deux personnes responsables de la villa.",
-      lede: "Guardemar est dirigée par Rita Quintino et Hugo Gonçalves, pour les propriétaires qui vivent ailleurs et veulent que la maison, ou la location, soit tenue au niveau d’un hôtel.",
+      heading: "Qui sommes-nous : une gestion de proximité en Algarve Ouest.",
+      lede: "Guardemar est une entreprise locale indépendante, dirigée directement par Rita Quintino et Hugo Gonçalves. Nous intervenons sur des villas et quintas entre Carvoeiro et Sagres. Lorsque vous nous confiez votre maison, vous échangez directement avec nous.",
       aside: 'Ownizo Unipessoal Lda, sous la marque GUARDEMAR. Base à Lagos. Pas d’adresse de rue publiée : nous détenons les clés des clients.',
       blocks: [
         { title: "Pourquoi les personnes comptent", paragraphs: ["Ensemble, Rita et Hugo réunissent plus de 20 ans d’hôtellerie de luxe, de voyage, d’immobilier et de risque. C’est ce dont un propriétaire a besoin : des personnes qui savent comment on reçoit un client cinq étoiles, comment une maison se vend sur les plateformes de réservation et ce qui finit en sinistre."], bullets: ["Un niveau hôtelier pour les voyageurs : Rita a passé dix ans dans la vente et l’événementiel chez Martinhal et VILA VITA Parc.", "Distribution et prix : Hugo a passé 20 ans dans le voyage, à des postes commerciaux chez Hotelbeds / HBX Group.", "Le risque à l’esprit à chaque visite : Hugo dirige aussi Adler & Rochefort, intermédiaire d’assurance enregistré auprès de l’ASF.", "Le marché local : Rita est directrice commerciale d’une agence immobilière à Lagos.", "Deux responsables nommés et un petit portefeuille : vous parlez à Rita ou à Hugo, pas à un centre d’appels."] },
         { title: "Rita Quintino", paragraphs: ["Rita est diplômée en gestion hôtelière de l’Universidade Europeia. Elle a commencé chez NH Hoteles à Lisbonne et au Martinhal Beach Resort & Hotel à Sagres, puis a passé près de dix ans chez Martinhal Luxury Resorts, jusqu’au poste de Sales Executive. De 2022 à 2024, elle a coordonné les groupes et événements du VILA VITA Parc Resort & Spa.", "Depuis octobre 2024, elle est aussi directrice commerciale de DealHomesAlgarve, une agence immobilière à Lagos. Chez Guardemar, elle dirige l’expérience du propriétaire et du voyageur : arrivées, départs et l’état de la maison entre les deux."] },
         { title: "Hugo Gonçalves", paragraphs: ["Un diplôme de gestion à l’université du Hertfordshire, puis 20 ans dans le voyage, dont des postes commerciaux chez Hotelbeds / HBX Group, dans l’hébergement et la fintech. Il a fondé Adler & Rochefort, intermédiaire d’assurance enregistré auprès de l’ASF, et se forme auprès du Chartered Insurance Institute à Londres. Chez Guardemar, il dirige les opérations, le risque et les outils qui tiennent les propriétaires informés."] },
-        { title: 'Le travail', paragraphs: ['La gestion d’entretien, c’est l’entretien. L’Alojamento Local ajoute les voyageurs et l’enregistrement. La gestion des réservations, ce ne sont que les réservations, lorsqu’une équipe existe déjà. Les micro-services sont les extras.'] },
+        { title: "Notre méthode, et ce que nous ne faisons pas", bullets: ["Des propositions écrites : le périmètre, la fréquence des visites et les honoraires sont convenus par écrit avant de commencer.", "Aucune marge cachée : les artisans et fournisseurs sont facturés à leur propre prix. Vous recevez le devis et vous le validez d’abord.", "Pas de travaux techniques : l’électricité, la plomberie, la maçonnerie et la piscine sont confiées à des professionnels locaux qualifiés. Nous coordonnons, nous ouvrons la maison et nous suivons l’intervention.", "La prévention avant tout : pour une villa côtière fermée en hiver comme pour une quinta à l’intérieur des terres, il s’agit de repérer les petits problèmes avant qu’ils ne coûtent cher."] },
       ],
     },
     hugo: {

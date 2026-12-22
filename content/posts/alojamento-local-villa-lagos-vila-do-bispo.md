@@ -1,5 +1,6 @@
 ---
 date: 2026-12-04
+updated: 2026-12-22
 title: "Alojamento Local for a Villa in Lagos or Vila do Bispo: What Owners Need in 2026"
 seoTitle: "Alojamento Local Licence for a Villa, 2026"
 summary: "Holiday letting a villa in Portugal requires an Alojamento Local registration, insurance and a short list of on-site requirements. Here is what owners in the western Algarve need to know."
@@ -57,7 +58,7 @@ The house must also be kept in good condition, clean and safe, with the equipmen
 
 ## Tourist tax
 
-Several Algarve councils now charge a municipal tourist tax per guest per night. At the time of writing, Lagos and Vila do Bispo are not among them, but this is a decision each council can take, so check before setting your rates and terms.
+Several Algarve councils now charge a municipal tourist tax per guest per night. At the time of writing, Lagos and Vila do Bispo are not among them, but this is a decision each council can take, so check before setting your rates and terms. Our [comparison of the four councils from Lagoa to Vila do Bispo](/blog/alojamento-local-rules-lagos-portimao-lagoa-vila-do-bispo/) sets out the differences.
 
 ## Where Guardemar fits
 

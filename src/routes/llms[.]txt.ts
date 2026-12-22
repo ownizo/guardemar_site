@@ -13,6 +13,7 @@ const keyPages: Array<[string, string, string]> = [
   ['/renovations-interiors-algarve/', 'Renovations & Interiors', 'Painting, tiling, small works, kitchen and bathroom upgrades, interior design and furnishings, coordinated with qualified contractors. Individual written proposal.'],
   ['/how-it-works/', 'How it works', 'From an owner’s brief to a written proposal and coordination.'],
   ['/areas/', 'Service areas', 'Villas from Carvoeiro to Sagres. The same area for property management and Alojamento Local.'],
+  ['/about/', 'About Guardemar', 'Run by Rita Quintino and Hugo Gonçalves.'],
   ['/about/hugo-goncalves/', 'About Hugo Gonçalves', 'Founder.'],
   ['/contact/', 'Contact', 'Assessment form for villas.'],
   ['/pt/', 'Português', 'The same site in European Portuguese.'],
