@@ -1,4 +1,4 @@
-export type Block = { title: string; paragraphs?: string[]; bullets?: string[] }
+export type Block = { title: string; paragraphs?: string[]; bullets?: string[]; link?: { href: string; label: string } }
 
 export type ArticleCopy = {
   metaTitle: string

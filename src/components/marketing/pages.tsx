@@ -119,7 +119,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
   return (
     <>
       <Breadcrumbs items={[{ label: homeLabel, to: localePath(locale, '/') }, { label: article.eyebrow }]} />
-      <PageHero locale={locale} eyebrow={article.eyebrow} title={article.heading} text={article.lede} aside={article.aside} {...(page === 'renovations' ? { ctaTo: '#renovation-enquiry', ctaLabel: renovationFormCopy[locale].cta, whatsappMessage: renovationFormCopy[locale].whatsapp } : {})} />
+      <PageHero locale={locale} eyebrow={article.eyebrow} title={article.heading} text={article.lede} aside={article.aside} {...(page === 'renovations' ? { ctaTo: '#renovation-enquiry', ctaLabel: renovationFormCopy[locale].cta, whatsappMessage: renovationFormCopy[locale].whatsapp } : page === 'contact' ? { ctaTo: '#contact-form' } : page === 'thanks' ? {} : { ctaTo: '#enquiry' })} />
       {page === 'about' && (
         <section className="section shell team-photos">
           {[
@@ -140,6 +140,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
               <h2>{block.title}</h2>
               {block.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {block.bullets && <ul>{block.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
+              {block.link && <p><a href={block.link.href} target="_blank" rel="noopener">{block.link.label}</a></p>}
             </div>
           ))}
         </section>
@@ -163,7 +164,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
         </section>
       )}
       {page === 'contact' && (
-        <section className="section shell contact-layout">
+        <section className="section shell contact-layout" id="contact-form">
           <AssessmentForm locale={locale} />
           <aside className="contact-card">
             <div>
@@ -190,7 +191,7 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
       )}
       {page === 'hugo' && <section className="section shell"><img className="author-photo large" src="/hugo-goncalves.webp" alt="Hugo Gonçalves" width="792" height="1056" /></section>}
       {(page === 'plans' || page === 'property' || page === 'hosting') && <FAQSection locale={locale} items={locale === 'en' ? faqs : copy.faqs} />}
-      {page !== 'thanks' && page !== 'contact' && page !== 'renovations' && <AssessmentCta locale={locale} />}
+      {page !== 'thanks' && page !== 'contact' && page !== 'renovations' && <AssessmentCta locale={locale} service={page === 'property' ? 'Private villa management' : page === 'hosting' ? 'Alojamento Local management' : undefined} />}
     </>
   )
 }
@@ -205,7 +206,7 @@ export function AreaView({ locale, slug }: { locale: Locale; slug: string }) {
   return (
     <>
       <Breadcrumbs items={[{ label: homeLabel, to: localePath(locale, '/') }, { label: catalogue(locale).pages.areas.eyebrow, to: localePath(locale, '/areas/') }, { label: name }]} />
-      <PageHero locale={locale} eyebrow={fillArea(copy.eyebrow, name)} title={fillArea(copy.heading, name)} text={fillArea(copy.lede, name)} aside={copy.aside} />
+      <PageHero locale={locale} eyebrow={fillArea(copy.eyebrow, name)} title={fillArea(copy.heading, name)} text={fillArea(copy.lede, name)} aside={copy.aside} ctaTo="#enquiry" />
       <section className="section shell content-wrap">
         {local && <div className="content-block"><h2>{local.title}</h2>{local.items.map((item) => <div key={item.title}><h3>{item.title}</h3><p>{item.text}</p></div>)}<p><small>{guideCopy[locale].checked}</small></p></div>}
         <div className="content-block"><h2>{copy.propertyHeading}</h2><p>{body.profile}</p><p>{body.propertyTypes}</p></div>
@@ -214,7 +215,7 @@ export function AreaView({ locale, slug }: { locale: Locale; slug: string }) {
         <div className="content-block"><h2>{copy.nearbyHeading}</h2><p>{body.nearby}</p>{listedGuide(area.guide) && <p><a href={`/blog/${area.guide.slug}/`}>{area.guide.title}</a></p>}</div>
         <GuideLinks locale={locale} keys={areaGuides(slug)} />
       </section>
-      <AssessmentCta locale={locale} />
+      <AssessmentCta locale={locale} location={name} />
     </>
   )
 }

@@ -19,7 +19,8 @@ const enquirySchema = z.object({
   whatsapp: optionalText(40),
   country: optionalText(100),
   property_location: z.string().trim().min(2).max(160),
-  property_type: z.string().trim().min(1).max(80),
+  property_type: optionalText(80),
+  locale: z.enum(['en', 'pt', 'fr', 'de']).catch('en'),
   property_size: optionalText(80),
   project_type: optionalText(40),
   project_timing: optionalText(160),
@@ -100,6 +101,7 @@ function parseEnquiry(body: string) {
     country: params.get('country') ?? '',
     property_location: params.get('property_location') ?? '',
     property_type: params.get('property_type') ?? '',
+    locale: params.get('locale') ?? 'en',
     property_size: params.get('property_size') ?? '',
     project_type: params.get('project_type') ?? '',
     project_timing: params.get('project_timing') ?? '',
@@ -147,6 +149,7 @@ function labelledRows(enquiry: Enquiry, submittedAt: string) {
     ['Country of residence', enquiry.country],
     ['Property', enquiry.property_location],
     ['Property type', enquiry.property_type],
+    ['Language', enquiry.locale ?? ''],
     ['Approximate property size', enquiry.property_size],
     ['Project type', enquiry.project_type ?? ''],
     ['Preferred timeframe', enquiry.project_timing ?? ''],
@@ -176,21 +179,32 @@ export function renderNotificationEmail(enquiry: Enquiry, submittedAt: string) {
   const rows = labelledRows(enquiry, submittedAt)
   const htmlRows = rows.map(([label, value]) => `
     <tr>
-      <td style="padding:8px 14px 8px 0;color:#568AA8;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;vertical-align:top;width:180px;">${escapeHtml(label)}</td>
+      <td style="padding:8px 14px 8px 0;color:#8C6A42;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;vertical-align:top;width:180px;">${escapeHtml(label)}</td>
       <td style="padding:8px 0;color:#172033;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;vertical-align:top;white-space:pre-wrap;">${escapeHtml(value)}</td>
     </tr>`).join('')
 
   return {
-    html: `<!doctype html><html><body style="margin:0;padding:0;background:#f4f6f8;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f6f8;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;background:#ffffff;border:1px solid #dfe5ea;"><tr><td style="background:#06275A;padding:24px 28px;"><div style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold;letter-spacing:2px;">GUARDEMAR</div><div style="color:#b8cfdd;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;margin-top:4px;">PRIVATE PROPERTY CARE</div></td></tr><tr><td style="padding:28px;"><div style="color:#568AA8;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1.5px;">NEW PROPERTY CARE ENQUIRY</div><h1 style="color:#06275A;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.25;margin:8px 0 20px;">New Property Care Enquiry</h1><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${htmlRows}</table><p style="border-top:1px solid #dfe5ea;color:#435064;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;margin:22px 0 0;padding-top:18px;">Reply directly to this email to contact the prospective customer.</p></td></tr></table></td></tr></table></body></html>`,
-    text: `GUARDEMAR\nPRIVATE PROPERTY CARE\n\nNEW PROPERTY CARE ENQUIRY\n\n${rows.map(([label, value]) => `${label}:\n${value}`).join('\n\n')}\n\nReply directly to this email to contact the prospective customer.`,
+    html: `<!doctype html><html><body style="margin:0;padding:0;background:#f4f6f8;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f6f8;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;background:#ffffff;border:1px solid #dfe5ea;"><tr><td style="background:#18252A;padding:24px 28px;"><div style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold;letter-spacing:2px;">GUARDEMAR</div><div style="color:#BB9467;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;margin-top:4px;">VILLA MANAGEMENT, RENOVATIONS AND INTERIORS</div></td></tr><tr><td style="padding:28px;"><div style="color:#8C6A42;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1.5px;">NEW WEBSITE ENQUIRY</div><h1 style="color:#18252A;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.25;margin:8px 0 20px;">New website enquiry</h1><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${htmlRows}</table><p style="border-top:1px solid #dfe5ea;color:#435064;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;margin:22px 0 0;padding-top:18px;">Reply directly to this email to contact the prospective customer.</p></td></tr></table></td></tr></table></body></html>`,
+    text: `GUARDEMAR\nVILLA MANAGEMENT, RENOVATIONS AND INTERIORS\n\nNEW WEBSITE ENQUIRY\n\n${rows.map(([label, value]) => `${label}:\n${value}`).join('\n\n')}\n\nReply directly to this email to contact the prospective customer.`,
   }
 }
 
-export function renderConfirmationEmail(firstName: string, renovation = false) {
-  const safeFirstName = escapeHtml(firstName)
+type ConfirmationLocale = Enquiry['locale']
+
+const confirmationCopy: Record<ConfirmationLocale, { subject: string; greeting: (name: string) => string; received: string; next: string; renovation: string; tagline: string }> = {
+  en: { subject: "We've received your Guardemar enquiry", greeting: (name) => `Hello ${name},`, received: 'Thank you for contacting Guardemar. Your enquiry has reached us.', next: 'We will read what you sent about your villa and reply by email with the next step.', renovation: 'We will read what you sent and reply by email with the next steps for your renovation and interior design project.', tagline: 'Villa management, renovations and interiors' },
+  pt: { subject: 'Recebemos o seu pedido | Guardemar', greeting: (name) => `Olá ${name},`, received: 'Obrigado por contactar a Guardemar. O seu pedido chegou-nos.', next: 'Vamos ler o que nos enviou sobre a sua vivenda e responder por email com o passo seguinte.', renovation: 'Vamos ler o que nos enviou e responder por email com os próximos passos do seu projeto de remodelação e interiores.', tagline: 'Gestão de vivendas, remodelações e interiores' },
+  fr: { subject: 'Nous avons bien reçu votre demande | Guardemar', greeting: (name) => `Bonjour ${name},`, received: 'Merci d’avoir contacté Guardemar. Votre demande nous est bien parvenue.', next: 'Nous allons lire vos informations sur la villa et vous répondre par e-mail avec la suite.', renovation: 'Nous allons lire vos informations et vous répondre par e-mail avec la suite pour votre projet de rénovation et d’intérieur.', tagline: 'Gestion de villas, rénovation et intérieur' },
+  de: { subject: 'Ihre Anfrage ist eingegangen | Guardemar', greeting: (name) => `Guten Tag ${name},`, received: 'vielen Dank für Ihre Nachricht an Guardemar. Ihre Anfrage ist bei uns eingegangen.', next: 'Wir lesen Ihre Angaben zur Villa und antworten Ihnen per E-Mail mit dem nächsten Schritt.', renovation: 'Wir lesen Ihre Angaben und antworten Ihnen per E-Mail mit den nächsten Schritten für Ihr Renovierungs- und Einrichtungsprojekt.', tagline: 'Villenverwaltung, Renovierung und Interieur' },
+}
+
+export function renderConfirmationEmail(firstName: string, renovation = false, locale: ConfirmationLocale = 'en') {
+  const copy = confirmationCopy[locale]
+  const next = renovation ? copy.renovation : copy.next
   return {
-    html: `<!doctype html><html><body style="margin:0;padding:0;background:#f4f6f8;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background:#ffffff;border:1px solid #dfe5ea;"><tr><td style="background:#06275A;padding:24px 28px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;"><div style="font-size:22px;font-weight:bold;letter-spacing:2px;">GUARDEMAR</div><div style="color:#b8cfdd;font-size:11px;letter-spacing:2px;margin-top:4px;">PRIVATE PROPERTY CARE</div></td></tr><tr><td style="padding:28px;color:#263247;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;"><p style="margin:0 0 16px;">Hi ${safeFirstName},</p><p>Thank you for contacting Guardemar.</p><p>We've received your enquiry and will review the information you've sent.</p><p>We'll get back to you as soon as possible regarding your property and ${renovation ? 'the next steps for your renovation and interior design project' : 'the most suitable level of care'}.</p><p style="color:#06275A;font-weight:bold;margin:24px 0 0;">GUARDEMAR</p><p style="margin:0;">Private Property Care<br>Here when you're away.</p><p><a href="tel:+351928316913" style="color:#568AA8;">+351 928 316 913</a><br><a href="mailto:info@guardemar.com" style="color:#568AA8;">info@guardemar.com</a><br><a href="https://guardemar.com" style="color:#568AA8;">guardemar.com</a></p></td></tr></table></td></tr></table></body></html>`,
-    text: `Hi ${firstName},\n\nThank you for contacting Guardemar.\n\nWe've received your enquiry and will review the information you've sent.\n\nWe'll get back to you as soon as possible regarding your property and ${renovation ? 'the next steps for your renovation and interior design project' : 'the most suitable level of care'}.\n\nGUARDEMAR\nPrivate Property Care\nHere when you're away.\n\n+351 928 316 913\ninfo@guardemar.com\nguardemar.com`,
+    subject: copy.subject,
+    html: `<!doctype html><html lang="${locale}"><body style="margin:0;padding:0;background:#F4F0E7;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background:#ffffff;border:1px solid #e3dccd;"><tr><td style="background:#18252A;padding:24px 28px;color:#F4F0E7;font-family:Arial,Helvetica,sans-serif;"><div style="font-size:22px;font-weight:bold;letter-spacing:2px;">GUARDEMAR</div><div style="color:#BB9467;font-size:12px;margin-top:4px;">${copy.tagline}</div></td></tr><tr><td style="padding:28px;color:#18252A;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;"><p style="margin:0 0 16px;">${escapeHtml(copy.greeting(firstName))}</p><p>${copy.received}</p><p>${next}</p><p style="font-weight:bold;margin:24px 0 0;">Guardemar</p><p style="margin:0;"><a href="tel:+351928316913" style="color:#8C6A42;">+351 928 316 913</a><br><a href="mailto:info@guardemar.com" style="color:#8C6A42;">info@guardemar.com</a><br><a href="https://guardemar.com" style="color:#8C6A42;">guardemar.com</a></p></td></tr></table></td></tr></table></body></html>`,
+    text: `${copy.greeting(firstName)}\n\n${copy.received}\n\n${next}\n\nGuardemar\n${copy.tagline}\n\n+351 928 316 913\ninfo@guardemar.com\nguardemar.com`,
   }
 }
 
@@ -259,11 +273,10 @@ export function createContactHandler(dependencies: ContactDependencies) {
       return jsonResponse({ error: DELIVERY_FAILURE_MESSAGE }, 502)
     }
 
-    const confirmation = renderConfirmationEmail(enquiry.first_name, renovation)
+    const confirmation = renderConfirmationEmail(enquiry.first_name, renovation, enquiry.locale)
     try {
       await dependencies.sendConfirmation({
         to: enquiry.email,
-        subject: "We've received your Guardemar enquiry",
         ...confirmation,
       }, `guardemar-confirmation-${enquiry.submission_id}`)
       console.info('contact_confirmation_accepted', { submissionId: enquiry.submission_id })
