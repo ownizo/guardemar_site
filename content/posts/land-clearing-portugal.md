@@ -38,10 +38,10 @@ If owners do not carry out the work, the municipality can do it instead. Owners 
 - Agree how cut material will be removed or processed. Burning is restricted and may require authorisation.
 - Do not forget access tracks, the area under trees overhanging the house, and gutters full of dry leaves.
 
-For homes inland from Lagos and around Vila do Bispo and Aljezur, this is often the most important maintenance task of the year. See [rural and village homes in Vila do Bispo](/blog/rural-village-homes-vila-do-bispo/).
+For homes inland from Lagos and around Vila do Bispo and Aljezur, this is often the most important maintenance task of the year. See [coastal villa or inland quinta](/blog/coastal-villa-vs-inland-quinta-maintenance-western-algarve/).
 
 ## Where Guardemar fits
 
-Guardemar does not clear land. It can provide authorised access for your contractor through [contractor access](/contractor-access-algarve/) and record the visible condition of the plot before and after, where agreed. That record is useful if questions arise later.
+Guardemar does not clear land. As part of [private villa management](/property-management-algarve/), it can coordinate access for your contractor and record the visible condition of the plot before and after, where agreed. That record is useful if questions arise later.
 
-For the rest of the garden, read [gardener or garden maintenance company?](/blog/gardener-vs-garden-maintenance-company-algarve/), or [request a property assessment](/contact/).
+For the rest of the garden, read [gardener or garden maintenance company?](/blog/gardener-vs-garden-maintenance-company-algarve/), or [request a proposal](/contact/).

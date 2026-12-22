@@ -1,5 +1,6 @@
 ---
 date: 2026-12-04
+updated: 2026-12-22
 title: "Holiday Letting a Luxury Villa in the Western Algarve: What Really Drives the Return"
 seoTitle: "Villa Letting Returns in the Western Algarve"
 summary: "Owners of large villas between Lagos and Sagres often ask what their house could earn. The honest answer depends on a handful of factors you can control, and a few you cannot."
@@ -71,6 +72,6 @@ Most owners of significant homes do not want to let all year. Blocking the weeks
 
 ## How we approach it
 
-GUARDEMAR HOSTING takes on three to five new villas and quintas a year between Lagos and Sagres. Before we put a figure in front of an owner, we visit the property, look at its condition, finish and equipment, and assess its realistic letting potential across the year. If we accept the house, you receive a written proposal for that property.
+Guardemar considers villas and quintas from Carvoeiro to Sagres for Alojamento Local management. Before we put a figure in front of an owner, we visit the property, look at its condition, finish and equipment, and assess its realistic letting potential across the year. If we accept the house, you receive a written proposal for that property.
 
-If you are weighing whether your villa should earn while you are away, [read about GUARDEMAR HOSTING](/hosting/) or [request a hosting assessment](/contact/).
+If you are weighing whether your villa should earn while you are away, [read about Alojamento Local management](/hosting/) or [request a proposal](/contact/).

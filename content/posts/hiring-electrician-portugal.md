@@ -15,7 +15,7 @@ Electrical problems in a second home are rarely dramatic. More often, a circuit 
 
 Many owners have a general handyman who can hang a picture or replace a tap washer. Electrical work is different. Wiring, consumer units, earthing and outdoor circuits should be handled by a properly qualified electrician. Ask for a written quote, an invoice with your tax number (NIF) and, where the work requires it, the relevant documentation for the installation.
 
-A property-care visit can record what is visible, such as a tripped breaker, a scorched socket or a damp consumer unit. It cannot diagnose the cause.
+A management visit can record what is visible, such as a tripped breaker, a scorched socket or a damp consumer unit. It cannot diagnose the cause.
 
 ## Common issues in Algarve homes
 
@@ -38,12 +38,12 @@ Owners can help any electrician by keeping a simple record:
 - what can safely be switched off
 - the installer of the alarm, solar panels or gate automation, if there is one
 
-That profile is also what a property-care contact needs before deciding whether a breaker should be reset. If in doubt, the answer is to call the electrician.
+That profile is also what a villa manager needs before deciding whether a breaker should be reset. If in doubt, the answer is to call the electrician.
 
 ## Access and records
 
-Electricians often need to come back: once to diagnose, once with a part. Each visit means opening and securing the property. Guardemar's [contractor access](/contractor-access-algarve/) service provides authorised access, records attendance and photographs the visible state afterwards where agreed. Guardemar does not supervise or certify electrical work.
+Electricians often need to come back: once to diagnose, once with a part. Each visit means opening and securing the property. As part of [private villa management](/property-management-algarve/), Guardemar opens the house, records the visit and photographs the visible result where agreed. Guardemar does not supervise or certify electrical work.
 
-For what to do when the power goes off in a closed home, read [power cuts and tripped breakers in an empty Algarve home](/blog/power-cuts-tripped-breakers-empty-algarve-home/).
+A tripped breaker is one of the problems that goes unnoticed in a closed house. Read [protecting an unoccupied villa in winter](/blog/winter-villa-maintenance-western-algarve-storms-damp/).
 
-If you want a local contact who can meet your electrician and report back, [request a property assessment](/contact/).
+If you want a local contact who can meet your electrician and report back, [request a proposal](/contact/).

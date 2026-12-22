@@ -34,10 +34,10 @@ Owners should not rely on what applied last year. Check the current position wit
 
 ## Pools
 
-Pool filling and topping up have also been subject to restrictions in some periods. Before refilling or draining a pool, check what currently applies locally. See [leaving a pool while you are away](/blog/leaving-pool-while-away-algarve/) and [what a pool maintenance contract should include](/blog/pool-maintenance-contracts-algarve/).
+Pool filling and topping up have also been subject to restrictions in some periods. Before refilling or draining a pool, check what currently applies locally. See [what a pool maintenance contract should include](/blog/pool-maintenance-contracts-algarve/).
 
 ## Visual checks help
 
-A failed irrigation zone, a burst dripper line or a programme running at midday are easy to miss from abroad. During [holiday home checks](/home-watch-algarve/), the visible condition of the garden and irrigation is recorded and photographed. Guardemar does not reprogramme irrigation systems unless specifically agreed, and does not give legal advice on water rules.
+A failed irrigation zone, a burst dripper line or a programme running at midday are easy to miss from abroad. On agreed [management visits](/property-management-algarve/), the visible condition of the garden and irrigation is recorded and photographed. Guardemar does not reprogramme irrigation systems unless specifically agreed, and does not give legal advice on water rules.
 
-For more on garden care during absences, read [irrigation and gardens during a long absence](/blog/irrigation-gardens-long-absence-algarve/), or [request a property assessment](/contact/).
+For more on who should look after the garden, read [gardener or garden maintenance company?](/blog/gardener-vs-garden-maintenance-company-algarve/), or [request a proposal](/contact/).

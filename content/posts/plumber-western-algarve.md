@@ -2,7 +2,7 @@
 date: 2026-11-18
 title: "Finding a Reliable Plumber in the Western Algarve When You Live Abroad"
 seoTitle: "Finding a Plumber in the Algarve from Abroad"
-summary: "How overseas owners can choose, brief and give access to a plumber for a second home between Lagos and Sagres."
+summary: "How overseas owners can choose, brief and give access to a plumber for a second home between Carvoeiro and Sagres."
 categories: ["Contractors", "Maintenance"]
 slug: "finding-plumber-western-algarve-from-abroad"
 author: "Hugo Gonçalves"
@@ -31,9 +31,9 @@ A short entry in your property file saves time later:
 
 ## Brief them with facts, not guesses
 
-When something goes wrong, the plumber needs more than "there is a leak". Useful information includes where the water is visible, when it was first noticed, whether the supply has been turned off, and photographs of the area. A dated [photo report](/blog/what-photo-report-should-contain/) from a recent visit is often the quickest way to show what changed.
+When something goes wrong, the plumber needs more than "there is a leak". Useful information includes where the water is visible, when it was first noticed, whether the supply has been turned off, and photographs of the area. A dated photo report from a recent visit is often the quickest way to show what changed.
 
-The plumber diagnoses and repairs. A property-care contact should not guess at causes or present a visual observation as a technical finding.
+The plumber diagnoses and repairs. A villa manager should not guess at causes or present a visual observation as a technical finding.
 
 ## Agree spending limits in advance
 
@@ -46,8 +46,8 @@ Many delays come from authority, not availability. Decide in writing:
 
 ## Access while you are abroad
 
-Leaving a key under a pot, or with whichever neighbour is at home, makes it difficult to know who entered the property and when. With Guardemar's [contractor access](/contractor-access-algarve/) service, an authorised person meets the plumber, records attendance and photographs the visible condition afterwards where agreed. Guardemar does not supervise or certify the plumbing work. The plumber remains responsible for it.
+Leaving a key under a pot, or with whichever neighbour is at home, makes it difficult to know who entered the property and when. With [private villa management](/property-management-algarve/), an authorised person meets the plumber, records attendance and photographs the visible condition afterwards where agreed. Guardemar does not supervise or certify the plumbing work. The plumber remains responsible for it.
 
-For water risks in closed homes, read [why small water leaks are a major risk in vacant homes](/blog/small-water-leaks-vacant-homes/) and [what to do about a burst pipe or leak while you are away](/blog/burst-pipe-leak-while-away-algarve/).
+For water risks in closed homes, read [protecting an unoccupied villa in winter](/blog/winter-villa-maintenance-western-algarve-storms-damp/).
 
-If you would like one local contact for access, records and follow-up, [request a property assessment](/contact/).
+If you would like one local contact for access, records and follow-up, [request a proposal](/contact/).

@@ -34,7 +34,7 @@ Write down a simple scope:
 - who keeps keys or gate codes
 - how the gardener reports a problem, such as a broken pipe or a dying tree
 
-For irrigation in particular, see [irrigation and gardens during a long absence](/blog/irrigation-gardens-long-absence-algarve/) and the current [Algarve garden watering rules](/blog/algarve-garden-watering-rules/).
+For irrigation in particular, see the current [Algarve garden watering rules](/blog/algarve-garden-watering-rules/).
 
 ## Land beyond the garden
 
@@ -42,6 +42,6 @@ Rural and semi-rural plots may have land-clearing obligations that go beyond ord
 
 ## Knowing the work is done
 
-Owners abroad often only discover problems at the next visit. An independent visual check helps. Guardemar's optional pool and garden contractor check, listed on the [services page](/services/), provides a visual update after a contractor has attended. Regular [holiday home checks](/home-watch-algarve/) also include the visible condition of the garden and irrigation. This is observation, not horticultural or technical inspection.
+Owners abroad often only discover problems at the next visit. An independent visual check helps. On agreed [management visits](/property-management-algarve/), Guardemar records the visible condition of the garden and irrigation, including after a contractor has attended. This is observation, not horticultural or technical inspection.
 
-Guardemar works alongside your existing gardener rather than replacing them. Read [working with your existing pool, garden and cleaning team](/blog/working-with-existing-pool-garden-cleaners/), or [request a property assessment](/contact/).
+Guardemar works alongside your existing gardener rather than replacing them. Read [working with your existing pool, garden and cleaning team](/blog/working-with-existing-pool-garden-cleaners/), or [request a proposal](/contact/).

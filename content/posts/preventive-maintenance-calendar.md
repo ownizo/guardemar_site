@@ -26,4 +26,4 @@ The calendar may include air-conditioning servicing, alarm review, pest-control 
 
 Store invoices, reports, photographs and the date of each visit. When ownership is remote, documentation prevents a maintenance history from living only in separate message threads.
 
-Guardemar can provide reminders and coordinate access under selected [property care plans](/plans/), whilst qualified providers remain responsible for specialist work.
+Within [private villa management](/property-management-algarve/), Guardemar can provide reminders and coordinate access, whilst qualified providers remain responsible for specialist work.

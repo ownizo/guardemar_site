@@ -38,8 +38,8 @@ Outdoor units on terraces and roofs near the sea are exposed to salt, sand and w
 
 ## Arranging it while you are away
 
-The technician needs access to every room with a unit and sometimes to the roof or the electrical panel. Guardemar's [contractor access](/contractor-access-algarve/) service provides authorised access, records attendance and photographs the visible state afterwards where agreed. Guardemar does not service or certify air-conditioning systems.
+The technician needs access to every room with a unit and sometimes to the roof or the electrical panel. As part of [private villa management](/property-management-algarve/), Guardemar opens the house for the technician, records the visit and photographs the visible result where agreed. Guardemar does not service or certify air-conditioning systems.
 
-[Arrival preparation](/arrival-preparation-algarve/) can include checking that agreed systems switch on before you travel, so any concern can be raised with a specialist in time.
+A check before you travel can confirm that the agreed systems switch on, so any concern can be raised with a specialist in time.
 
-For the full year, see the [preventive maintenance calendar](/blog/preventive-maintenance-calendar-algarve-second-home/), or [request a property assessment](/contact/).
+For the full year, see the [preventive maintenance calendar](/blog/preventive-maintenance-calendar-algarve-second-home/), or [request a proposal](/contact/).

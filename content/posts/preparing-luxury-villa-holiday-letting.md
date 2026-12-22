@@ -1,5 +1,6 @@
 ---
 date: 2026-12-04
+updated: 2026-12-22
 title: "Preparing a Luxury Villa for Holiday Letting: An Owner's Checklist"
 seoTitle: "Preparing a Villa for Holiday Letting"
 summary: "What to change, add and put away before a significant villa or quinta in the Algarve welcomes its first paying guests."
@@ -10,7 +11,7 @@ author: "Hugo Gonçalves"
 
 A villa that works perfectly for its owner does not always work for guests. Owners know where the pool pump switch is, which shutter sticks and why the hot water takes a minute. Guests do not, and they are paying to not have to find out.
 
-Preparation is where a good letting year is won or lost. This checklist reflects what we look at when a villa or quinta is preparing to join GUARDEMAR HOSTING.
+Preparation is where a good letting year is won or lost. This checklist reflects what we look at when a villa or quinta is being prepared for holiday letting.
 
 ## 1. Legal and safety basics
 
@@ -74,6 +75,6 @@ Professional photography, taken after everything above is done, is the single la
 
 ## How we help
 
-For properties accepted into GUARDEMAR HOSTING, preparation is part of the launch: we review the house against this list, give styling and equipment advice, arrange photography, compile the inventory and write the house manual and our own checklists before the first guest arrives. Where work is needed, we coordinate it with your approval, and regulated technical work stays with licensed tradespeople.
+For villas accepted for Alojamento Local management, preparation is part of the launch: we review the house against this list, give styling and equipment advice, arrange photography, compile the inventory and write the house manual and our own checklists before the first guest arrives. Where work is needed, we coordinate it with your approval, and regulated technical work stays with licensed tradespeople.
 
-To find out whether your villa or quinta is a fit, [read about GUARDEMAR HOSTING](/hosting/) or [request a hosting assessment](/contact/).
+To find out whether your villa or quinta is a fit, [read about Alojamento Local management](/hosting/) or [request a proposal](/contact/).
