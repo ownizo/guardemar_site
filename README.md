@@ -1,6 +1,6 @@
 # GUARDEMAR — Property care and Alojamento Local
 
-Production website for GUARDEMAR. Property management and Alojamento Local for villas from Carvoeiro to Sagres, plus booking-only management and on-demand concierge. English, European Portuguese, French and German.
+Production website for GUARDEMAR. Property management and Alojamento Local for villas from Carvoeiro to Sagres, plus high-end renovations and interior design by written proposal. English, European Portuguese, French and German.
 
 ## Technology
 

@@ -58,7 +58,7 @@ Seek specialist advice when marks return, spread, appear after rain, accompany v
 - Confirm who may respond if a report identifies a concern.
 - Include known problem areas in the property-specific checklist.
 
-Regular [home watch visits](/home-watch-algarve/) help owners know when conditions change. They do not replace a damp survey, but they reduce the period in which a visible concern can sit unnoticed.
+Regular [management visits](/property-management-algarve/) help owners know when conditions change. They do not replace a damp survey, but they reduce the period in which a visible concern can sit unnoticed.
 
 ## Owner questions
 

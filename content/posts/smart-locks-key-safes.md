@@ -39,6 +39,6 @@ The real security question is not the lock, but how codes are issued and withdra
 
 ## A hybrid approach
 
-Many owners combine a smart lock for regular providers with professional key holding for everything else. Guardemar's [key holding](/key-holding-algarve/) uses coded keys that are not labelled with the property address, owner-approved access instructions and records of arranged attendance. Guardemar does not install or maintain locks.
+Many owners combine a smart lock for regular providers with professional key holding for everything else. Within [private villa management](/property-management-algarve/), Guardemar uses coded keys that are not labelled with the property address, owner-approved access instructions and records of arranged attendance. Guardemar does not install or maintain locks.
 
-For the wider security picture, read [key holding in Portugal](/blog/key-holding-portugal-overseas-owners/) and [neighbour, house-sitter or professional keyholder?](/blog/neighbour-housesitter-or-professional-keyholder/), or [request a property assessment](/contact/).
+To discuss how access to your villa should work, [request a proposal](/contact/).

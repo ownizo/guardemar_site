@@ -1,5 +1,6 @@
 ---
 date: 2026-12-04
+updated: 2026-12-22
 title: "Let It or Keep It Private? Deciding What Your Algarve Villa Should Do"
 seoTitle: "Let or Keep Your Algarve Villa Private?"
 summary: "For owners of significant villas, holiday letting is not all or nothing. A framework for deciding whether, when and how your house should earn."
@@ -34,7 +35,7 @@ Letting requires an Alojamento Local registration, mandatory insurance, a tax se
 
 ## Three common models
 
-**Kept private.** The house is used by the family and friends and looked after on a [CARE plan](/plans/) the rest of the year. No guests, no letting obligations, a full record of the house's condition.
+**Kept private.** The house is used by the family and friends and looked after through [private villa management](/property-management-algarve/) the rest of the year. No guests, no letting obligations, a full record of the house's condition.
 
 **Let around your own use.** Your weeks are blocked first, and the house is let in the periods you do not need. This is the model most owners of significant villas choose.
 
@@ -46,6 +47,6 @@ Moving between these models over time is normal. Owners often start private, try
 
 The hardest part of changing models is usually changing people. A new manager has to learn the house, and the history of its condition often starts again from zero.
 
-Guardemar looks after villas in both states. When a house is with GUARDEMAR HOSTING, we manage the letting. When it is not let, or when you are in residence, it can move to a CARE plan with the same team. Nobody new needs to learn the property, and the record of its condition continues without a gap.
+Guardemar offers both services. With [Alojamento Local management](/hosting/), we manage the letting. When the house is not let, or when you are in residence, private villa management can continue with the same two people. Nobody new needs to learn the property, and the record of its condition continues without a gap.
 
-If you own a villa or quinta between Lagos and Sagres and are weighing the options, [read about GUARDEMAR HOSTING](/hosting/) or [request a hosting assessment](/contact/).
+If you own a villa or quinta between Carvoeiro and Sagres and are weighing the options, [read about Alojamento Local management](/hosting/) or [request a proposal](/contact/).

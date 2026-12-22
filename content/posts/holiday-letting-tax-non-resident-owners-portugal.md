@@ -1,5 +1,6 @@
 ---
 date: 2026-12-04
+updated: 2026-12-22
 title: "Holiday Letting Income in Portugal: Tax Basics for Non-Resident Villa Owners"
 seoTitle: "Holiday Let Tax for Non-Residents in Portugal"
 summary: "An overview of how Alojamento Local income is taxed in Portugal for owners who live abroad: income tax, VAT and the questions to take to your accountant."
@@ -50,6 +51,6 @@ When you meet your accountant, it helps to ask about:
 
 ## Clear records make all of this easier
 
-The single most useful thing a manager can provide for tax purposes is a clean record: every booking, every invoice, every cost, by month and by property. Under GUARDEMAR HOSTING, owners receive a monthly statement and an annual review, and we work directly with the accountant you appoint.
+The single most useful thing a manager can provide for tax purposes is a clean record: every booking, every invoice, every cost, by month and by property. With Alojamento Local management, we agree in the proposal what records you receive, and we can work with the accountant you appoint.
 
-If you are planning to let a villa or quinta between Lagos and Sagres, [read about GUARDEMAR HOSTING](/hosting/) or [request a hosting assessment](/contact/).
+If you are planning to let a villa or quinta between Carvoeiro and Sagres, [read about Alojamento Local management](/hosting/) or [request a proposal](/contact/).

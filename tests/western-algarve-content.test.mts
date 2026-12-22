@@ -24,9 +24,13 @@ test('area and renovation guides point to live, indexed posts', () => {
   }
 })
 
-test('internal links in the western Algarve guides resolve without a redirect or archived page', () => {
-  for (const { slug } of Object.values(guides)) {
-    for (const [, path] of posts.get(slug)!.matchAll(/\]\((\/[^)]*)\)/g)) {
+const unlistedPages = new Set(['plans', 'services', 'booking-management', 'property-handover-algarve', 'arrival-preparation-algarve', 'storm-property-checks-algarve', 'contractor-access-algarve', 'inspection-checklist'])
+
+test('listed posts never link to a redirect, an archived post or a noindex page, or sell retired services', () => {
+  for (const [slug, source] of posts) {
+    if (archivedEditorialSlugs.has(slug) || publicRedirect(`/blog/${slug}/`)) continue
+    assert.doesNotMatch(source, /home.watch|CARE\+|CARE plan|GUARDEMAR HOSTING|holiday home checks/i, slug)
+    for (const [, path] of source.matchAll(/\]\((\/[^)]*)\)/g)) {
       assert.ok(path.endsWith('/'), `${slug}: ${path}`)
       assert.equal(publicRedirect(path), null, `${slug}: ${path}`)
       const bare = path.slice(1, -1)
@@ -34,7 +38,7 @@ test('internal links in the western Algarve guides resolve without a redirect or
         assert.ok(posts.has(bare.slice(5)), `${slug}: ${path}`)
         assert.ok(!archivedEditorialSlugs.has(bare.slice(5)), `${slug}: ${path}`)
       } else if (bare.startsWith('areas/')) assert.ok(bare.slice(6) in areas, `${slug}: ${path}`)
-      else assert.ok((translatedSlugs as readonly string[]).includes(bare), `${slug}: ${path}`)
+      else assert.ok((translatedSlugs as readonly string[]).includes(bare) && !unlistedPages.has(bare), `${slug}: ${path}`)
     }
   }
 })

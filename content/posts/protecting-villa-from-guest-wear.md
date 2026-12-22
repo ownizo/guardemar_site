@@ -1,5 +1,6 @@
 ---
 date: 2026-12-04
+updated: 2026-12-22
 title: "How to Let a Villa Without Letting It Wear Out"
 seoTitle: "Protecting a Holiday-Let Villa From Wear"
 summary: "Wear and damage are the hidden cost of holiday letting. How owners of significant homes protect the house while it earns."
@@ -48,8 +49,8 @@ Art, collections, heirlooms and wine do not belong in the guest areas of a let v
 
 ## The same standard as private care
 
-GUARDEMAR HOSTING exists because owners wanted their villas to earn without being worn down. Every guest is screened, every check-in and check-out is done in person, and every stay ends with an inspection and a dated photo report for the owner. Repairs are coordinated with your approval.
+[Alojamento Local management](/hosting/) should let a villa earn without being worn down. We handle check-in and check-out, coordinate housekeeping between stays and send the owner a photo report after each one. Repairs are coordinated with your approval.
 
-When the house is not let, it can move to one of our [CARE plans](/plans/) with the same team, so the record of its condition continues without a gap.
+When the house is not let, [private villa management](/property-management-algarve/) can continue with the same two people, so the record of its condition continues without a gap.
 
-To find out whether your villa or quinta between Lagos and Sagres is a fit, [read about GUARDEMAR HOSTING](/hosting/) or [request a hosting assessment](/contact/).
+To find out whether your villa or quinta between Carvoeiro and Sagres is a fit, [read about Alojamento Local management](/hosting/) or [request a proposal](/contact/).

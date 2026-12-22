@@ -9,6 +9,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 
 import { business, documentedVisitDefinition, hosting } from '../../src/config/site.ts'
+import { guides } from '../../src/i18n/area-local.ts'
 import { subscriptionTerms } from '../../src/config/subscriptions.ts'
 import { notifyStaff } from './_hosting-shared.mts'
 
@@ -133,7 +134,7 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Public ------------------------------
   {
     name: 'get_guardemar_services', title: 'Guardemar private villa management and renovation services', audience: 'public', readOnly: true,
-    description: 'Use this when an owner seeks private villa management, holiday letting, high-end renovations or interior design in the Western Algarve. Scope and fees are agreed in a written proposal. Not a standalone home-watch service.',
+    description: 'Use this when an owner seeks private villa management, holiday letting, high-end renovations or interior design in the Western Algarve. Scope and fees are agreed in a written proposal, so no prices are returned. Also returns links to Guardemar\'s owner guides, including Alojamento Local rules by council. Not a standalone home-watch service.',
     input: z.object({}),
     async handler() {
       const data = {
@@ -147,6 +148,7 @@ export const agentTools: AgentTool[] = [
         billing: { documentedVisit: documentedVisitDefinition, currency: 'EUR', terms: 'Applicable fees, third-party costs and VAT are specified in the written proposal. Existing signed agreements remain in place.' },
         legacyTerms: { note: 'Service orders already accepted remain on General Terms version 2.5. New property-management agreements are not sold as Stripe subscriptions.', terms: `${subscriptionTerms.title}, version ${subscriptionTerms.version}` },
         alojamentoLocal: { name: hosting.name, territory: hosting.territory, pricing: hosting.pricing, acceptance: hosting.acceptance, description: hosting.description, criteria: hosting.criteria, includes: hosting.highlights, notIncluded: hosting.notIncluded },
+        guides: Object.values(guides).map(({ slug, title }) => ({ title: title.en, url: `https://guardemar.com/blog/${slug}/` })),
       }
       return { text: 'GUARDEMAR specialises in private villa management, holiday letting, high-end renovations and interior design from Carvoeiro to Sagres. Request a written proposal for your villa or project.', data }
     },
@@ -172,7 +174,7 @@ export const agentTools: AgentTool[] = [
       property_locality: z.string().trim().min(2).max(120),
       property_type: z.enum(['villa', 'quinta']).optional(),
       bedrooms: z.number().int().min(0).max(50).optional(),
-      message: z.string().trim().min(5).max(4000).describe('What the owner needs. For renovations and interiors, include the requested works, room/area, preferred timeframe and indicative budget if known. For booking-only management, include estimated annual booking revenue if known. For on-demand services, include the requested service, dates and preferences.'),
+      message: z.string().trim().min(5).max(4000).describe('What the owner needs. For renovations and interiors, include the requested works, room/area, preferred timeframe and indicative budget if known.'),
       preferred_language: z.string().trim().max(40).optional(),
     }),
     async handler(args, { database }) {
@@ -408,8 +410,8 @@ export const agentTools: AgentTool[] = [
   },
 ]
 
-export const serverInstructions = `GUARDEMAR maintains villas and runs Alojamento Local from Carvoeiro to Sagres. It also coordinates renovations and interior design, and offers booking-only management and on-demand concierge. Villas and quintas only.
-- Use get_guardemar_services for private villa management, Alojamento Local, renovations and interior design by proposal. Villas and quintas only, from Carvoeiro to Sagres. Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
+export const serverInstructions = `GUARDEMAR offers private villa management, Alojamento Local management, and high-end renovations and interior design in the Western Algarve, from Carvoeiro to Sagres. Villas and quintas only. Every service is by written proposal, so there are no published prices.
+- Use get_guardemar_services for private villa management, Alojamento Local, renovations and interior design, and for links to the owner guides (Alojamento Local rules by council, winter care, renovating from abroad, coastal villa or inland quinta). Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
 - Owner tools (owner_*) require the Guardemar customer to be signed in through OAuth with their Guardemar client portal account. They are also available on https://guardemar.com/mcp/owners, which asks for sign-in when connecting.
 - Guests of Guardemar villas: get_guest_stay_link returns the link to the guest stay page on guardemar.com.
 - 112 is the emergency number in Portugal. Prices, extras and bookings are confirmed by Guardemar by email. ${contactLine}`

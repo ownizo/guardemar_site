@@ -37,10 +37,10 @@ September and October are the usual months, ideally before the first forecast of
 
 ## After the first rain
 
-The first heavy rain is a useful test. A visit afterwards can show whether water has entered at windows, terraces or ceilings. Guardemar's optional storm check and [storm property checks](/storm-property-checks-algarve/) provide a visual record after significant weather, subject to safe access and availability. Read [what to check after a storm in the Algarve](/blog/what-check-after-storm-algarve/).
+The first heavy rain is a useful test. A visit afterwards can show whether water has entered at windows, terraces or ceilings. Guardemar can agree a visual check after significant weather with owners whose villas we manage, subject to safe access and availability. Read [protecting an unoccupied villa in winter](/blog/winter-villa-maintenance-western-algarve-storms-damp/).
 
 ## Arranging the work from abroad
 
-The roofer needs access, sometimes to the inside of the property and to the roof hatch. Guardemar's [contractor access](/contractor-access-algarve/) service provides authorised access and records attendance. The contractor remains responsible for the work.
+The roofer needs access, sometimes to the inside of the property and to the roof hatch. As part of [private villa management](/property-management-algarve/), Guardemar provides authorised access and records the visit. The contractor remains responsible for the work.
 
-For the rest of the year, see the [preventive maintenance calendar](/blog/preventive-maintenance-calendar-algarve-second-home/), or [request a property assessment](/contact/).
+For the rest of the year, see the [preventive maintenance calendar](/blog/preventive-maintenance-calendar-algarve-second-home/), or [request a proposal](/contact/).

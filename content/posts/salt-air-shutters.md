@@ -25,11 +25,11 @@ Gates, hinges, outdoor showers, stainless or coated railings, window handles and
 
 Coastal locations such as [Sagres](/areas/sagres/), [Salema](/areas/salema/), [Praia da Luz](/areas/praia-da-luz/) and clifftop [Carvoeiro](/areas/carvoeiro/) make this a regular theme. Inland or more sheltered homes still have metal in the sun; the pace is often slower.
 
-Painting, welding, replacement and work at height belong with the appropriate trade. Guardemar can [coordinate contractor access](/contractor-access-algarve/) and photograph the visible condition afterwards.
+Painting, welding, replacement and work at height belong with the appropriate trade. Through [private villa management](/property-management-algarve/), Guardemar can coordinate them and photograph the visible condition afterwards.
 
 ## After wind, look from safe ground
 
-Shutters and lightweight furniture move in strong wind. Drainage on terraces shows whether outlets are clear. None of that requires climbing. [What to check after a storm](/blog/what-check-after-storm-algarve/) is the post-weather sequence; [storm property checks](/storm-property-checks-algarve/) is the service boundary, including the fact that attendance is not guaranteed after every event.
+Shutters and lightweight furniture move in strong wind. Drainage on terraces shows whether outlets are clear. None of that requires climbing. The [winter guide for unoccupied villas](/blog/winter-villa-maintenance-western-algarve-storms-damp/) sets out what to check after a storm. No one can guarantee attendance after every event.
 
 ## Build it into the routine, not an annual surprise
 
@@ -37,4 +37,4 @@ Salt damage is a poor candidate for a single spring clean. A monthly photograph 
 
 The [preventive maintenance calendar](/blog/preventive-maintenance-calendar-algarve-second-home/) is where servicing, cleaning and specialist attention can sit beside these observations.
 
-If coastal exposure is part of your property’s risk profile, compare [plans](/plans/) or [request a property assessment](/contact/).
+If coastal exposure is part of your property’s risk profile, read about [private villa management](/property-management-algarve/) or [request a proposal](/contact/).

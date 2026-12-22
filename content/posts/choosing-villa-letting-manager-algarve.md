@@ -1,5 +1,6 @@
 ---
 date: 2026-12-04
+updated: 2026-12-22
 title: "Choosing a Holiday-Letting Manager for Your Algarve Villa: 12 Questions to Ask"
 seoTitle: "Choosing a Villa Letting Manager in the Algarve"
 summary: "Management agreements for holiday lets vary widely. The questions that separate a manager who protects your villa from one who simply fills the calendar."
@@ -58,8 +59,8 @@ Notice periods, bookings already taken at the point of exit and who owns the lis
 
 ## Our own answers
 
-GUARDEMAR HOSTING takes on three to five new villas and quintas a year between Lagos and Sagres. Every property is surveyed before we accept it. Guests are screened, and every check-in and check-out is done in person by our team. Every stay ends with an inspection and a dated photo report. Owners receive a monthly statement and an annual review, and fees are set out property by property in a written proposal.
+With [Alojamento Local management](/hosting/), Guardemar works with villas and quintas from Carvoeiro to Sagres. We visit every property before accepting it. We handle guest messages, check-in and check-out, coordinate housekeeping between stays and send a photo report after each one. The scope and commission are set out for each villa in a written proposal.
 
-When the house is not let, it can move to one of our [CARE plans](/plans/) with the same team.
+When the house is not let, [private villa management](/property-management-algarve/) can continue with the same two people.
 
-If you would like to put these questions to us, [read about GUARDEMAR HOSTING](/hosting/) or [request a hosting assessment](/contact/).
+If you would like to put these questions to us, [read about Alojamento Local management](/hosting/) or [request a proposal](/contact/).

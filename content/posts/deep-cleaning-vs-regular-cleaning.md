@@ -45,6 +45,6 @@ Building dust gets everywhere and often needs specialist equipment. Agree with y
 
 ## Coordination, not cleaning
 
-Guardemar does not employ cleaners. Its optional deep clean coordination and laundry and linen service, both listed on the [services page](/services/), arrange an external provider. [Arrival preparation](/arrival-preparation-algarve/) includes coordinating cleaners before you travel, so the house is checked and ready rather than simply tidied.
+Guardemar does not employ cleaners. Within [private villa management](/property-management-algarve/), we coordinate the cleaning company you use, or arrange one with your approval, so the house is checked and ready before you travel rather than simply tidied.
 
-If you already have a cleaner you trust, read [working with your existing pool, garden and cleaning team](/blog/working-with-existing-pool-garden-cleaners/), or [request a property assessment](/contact/).
+If you already have a cleaner you trust, read [working with your existing pool, garden and cleaning team](/blog/working-with-existing-pool-garden-cleaners/), or [request a proposal](/contact/).

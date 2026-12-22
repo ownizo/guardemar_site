@@ -62,8 +62,8 @@ Several Algarve councils now charge a municipal tourist tax per guest per night.
 
 ## Where Guardemar fits
 
-As part of the assessment for GUARDEMAR HOSTING, we review the property's AL registration, or the route to obtaining one, and the on-site requirements. Once a house is with us, the guest information book, the house manual, guest reporting and the condition of the safety equipment become part of our routine.
+As part of the assessment for Alojamento Local management, we review the property's AL registration, or the route to obtaining one, and the on-site requirements. Once a house is with us, the guest information book, the house manual, guest reporting and the condition of the safety equipment become part of our routine.
 
 What we do not do is act as your lawyer, accountant or fiscal representative. The registration, tax set-up and any planning questions should be handled by qualified professionals, and we are happy to work alongside the ones you already use.
 
-If you own a villa or quinta between Lagos and Sagres, [read about GUARDEMAR HOSTING](/hosting/) or [request a hosting assessment](/contact/).
+If you own a villa or quinta between Carvoeiro and Sagres, [read about Alojamento Local management](/hosting/) or [request a proposal](/contact/).

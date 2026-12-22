@@ -53,4 +53,4 @@ Keep condominium, alarm, insurance, pool, garden and trusted technical contacts 
 
 ### Put care in place before leaving
 
-Choose an inspection schedule, document how systems should be left and arrange the first visit. Guardemar’s [property handover service](/property-handover-algarve/) records keys, meters and condition in one visit, and can lead directly into ongoing [second-home management](/property-management-algarve/). If you are buying through an agent or lawyer, they can [introduce the property to us](/for-agents/) before completion.
+Agree how often the house should be visited, document how systems should be left and arrange the first visit. Guardemar can record keys, meters and condition in a first visit, as the start of ongoing [private villa management](/property-management-algarve/). If you are buying through an agent or lawyer, they can [introduce the property to us](/for-agents/) before completion.
