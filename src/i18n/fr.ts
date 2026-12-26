@@ -45,7 +45,7 @@ export const fr: Catalogue = {
     cards: [
       {"title": "Gestion de propriétés", "text": "La gestion courante de la villa : ménage, piscine, jardin, entretien et réparations coordonnés, avec des nouvelles régulières et des photos.", "href": "/property-management-algarve/", "cta": "Découvrir la gestion"},
       {"title": "Gestion d’Alojamento Local", "text": "Pour les villas louées : annonces, prix, réservations, arrivées et départs, ménage entre les séjours. La gestion du bien est comprise.", "href": "/hosting/", "cta": "Découvrir la gestion locative"},
-      {"title": "Travaux de rénovation", "text": "Peinture, carrelage, cuisines, salles de bains et extérieurs, ou une rénovation complète. Des entreprises qualifiées, coordonnées de la première visite à la livraison.", "href": "/renovations-interiors-algarve/", "cta": "Parler de vos travaux"},
+      {"title": "Travaux de rénovation", "text": "Peinture, carrelage, cuisines, salles de bains, extérieurs et décoration intérieure, ou une rénovation complète. Des entreprises qualifiées, coordonnées de la première visite à la livraison.", "href": "/renovations-interiors-algarve/", "cta": "Parler de vos travaux"},
     ],
     howEyebrow: 'Déroulement',
     howTitle: "Un interlocuteur local, du premier échange à la livraison",
@@ -190,7 +190,7 @@ export const fr: Catalogue = {
       lede: "Agents immobiliers, avocats et sociétés de relocation : présentez les propriétaires qui ont besoin d’une gestion, d’un Alojamento Local ou de travaux de rénovation après l’achat.",
       aside: "Respect de la relation avec le client.",
       blocks: [
-        {"title":"Services pour vos clients","bullets":["Gestion de propriétés", "Gestion d’Alojamento Local", "Travaux de rénovation, coordonnés jusqu’à la livraison"]},
+        {"title":"Services pour vos clients","bullets":["Gestion de propriétés", "Gestion d’Alojamento Local", "Travaux de rénovation et décoration intérieure, coordonnés jusqu’à la livraison"]},
         {"title":"Notre collaboration","paragraphs":["Avec l’accord du propriétaire, nous examinons le bien et ses besoins et envoyons une proposition écrite."]},
       ],
     },

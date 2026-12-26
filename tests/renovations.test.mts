@@ -15,8 +15,8 @@ test('renovations page is linked and translated in every language', () => {
     assert.ok(copy.chrome.nav.some((entry) => entry.href === path))
     assert.ok(copy.home.cards.some((entry) => entry.href === path))
     assert.equal(copy.pages.renovations, renovationArticles[locale])
-    for (const name of ['Refresh', 'Renovation', 'Turnkey']) assert.match(JSON.stringify(copy.pages.renovations), new RegExp('Guardemar ' + name))
-    assert.equal(renovationFormCopy[locale].options.length, 4)
+    for (const name of ['Refresh', 'Renovation', 'Interiors', 'Turnkey']) assert.match(JSON.stringify(copy.pages.renovations), new RegExp('Guardemar ' + name))
+    assert.equal(renovationFormCopy[locale].options.length, 5)
   }
   for (const alternate of alternatesFor(path)) assert.ok(sitemap.includes('https://guardemar.com' + alternate.path))
 })

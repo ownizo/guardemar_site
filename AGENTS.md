@@ -19,7 +19,7 @@ Production marketing and editorial website for GUARDEMAR, which sells three serv
 ## Conventions
 
 - Use British English in all customer-facing copy.
-- Everything on the site and in the backoffice belongs to one of the three services. Do not add home watch, interior design, on-demand extras or subscription plans.
+- Everything on the site and in the backoffice belongs to one of the three services. Interior design is part of the renovation works. Do not add home staging, home watch, on-demand extras or subscription plans.
 - Publish no prices: each service is by written proposal. Keep business details centralised in `src/config/site.ts`.
 - Never publish a street address for the operational base: Guardemar holds client keys.
 - Internal links to public pages must use the trailing-slash form.

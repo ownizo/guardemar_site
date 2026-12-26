@@ -45,7 +45,7 @@ export const en: Catalogue = {
     cards: [
       {"title": "Property management", "text": "The day-to-day running of the villa: cleaning, pool, garden, maintenance and repairs coordinated, with regular updates and photographs.", "href": "/property-management-algarve/", "cta": "Explore property management"},
       {"title": "Alojamento Local management", "text": "For villas let to guests: listings, prices, reservations, arrivals and departures, and housekeeping between stays. Property management is included.", "href": "/hosting/", "cta": "Explore holiday letting"},
-      {"title": "Renovation works", "text": "Painting, tiling, kitchens, bathrooms and outdoor areas, or a full renovation. Qualified contractors coordinated from the first visit to handover.", "href": "/renovations-interiors-algarve/", "cta": "Discuss your renovation"},
+      {"title": "Renovation works", "text": "Painting, tiling, kitchens, bathrooms, outdoor areas and interior design, or a full renovation. Qualified contractors coordinated from the first visit to handover.", "href": "/renovations-interiors-algarve/", "cta": "Discuss your renovation"},
     ],
     howEyebrow: 'How it works',
     howTitle: "A dedicated local contact, from brief to delivery",
@@ -190,7 +190,7 @@ export const en: Catalogue = {
       lede: "For real estate agents, lawyers and relocation professionals: introduce owners who need property management, holiday letting or renovation works after their purchase.",
       aside: "The client relationship and agreed scope stay clear.",
       blocks: [
-        {"title":"Services for your clients","bullets":["Property management", "Alojamento Local management", "Renovation works, coordinated to handover"]},
+        {"title":"Services for your clients","bullets":["Property management", "Alojamento Local management", "Renovation works and interior design, coordinated to handover"]},
         {"title":"How we work with partners","paragraphs":["With the owner's agreement, we discuss the property and its needs directly and send a written proposal."]},
       ],
     },

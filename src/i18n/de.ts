@@ -45,7 +45,7 @@ export const de: Catalogue = {
     cards: [
       {"title": "Villenverwaltung", "text": "Der laufende Betrieb der Villa: Reinigung, Pool, Garten, Instandhaltung und Reparaturen, koordiniert und mit regelmäßigen Informationen und Fotos.", "href": "/property-management-algarve/", "cta": "Villenverwaltung entdecken"},
       {"title": "Verwaltung als Alojamento Local", "text": "Für vermietete Villen: Inserate, Preise, Buchungen, An- und Abreisen sowie Reinigung zwischen den Aufenthalten. Die Villenverwaltung ist enthalten.", "href": "/hosting/", "cta": "Ferienvermietung entdecken"},
-      {"title": "Renovierungsarbeiten", "text": "Malerarbeiten, Fliesen, Küchen, Bäder und Außenbereiche oder eine komplette Renovierung. Qualifizierte Fachbetriebe, koordiniert vom ersten Besuch bis zur Übergabe.", "href": "/renovations-interiors-algarve/", "cta": "Über Ihre Renovierung sprechen"},
+      {"title": "Renovierungsarbeiten", "text": "Malerarbeiten, Fliesen, Küchen, Bäder, Außenbereiche und Interior Design oder eine komplette Renovierung. Qualifizierte Fachbetriebe, koordiniert vom ersten Besuch bis zur Übergabe.", "href": "/renovations-interiors-algarve/", "cta": "Über Ihre Renovierung sprechen"},
     ],
     howEyebrow: 'Ablauf',
     howTitle: "Ein Ansprechpartner, vom ersten Gespräch bis zur Übergabe",
@@ -190,7 +190,7 @@ export const de: Catalogue = {
       lede: "Für Makler, Anwälte und Relocation-Anbieter: Stellen Sie Eigentümer vor, die nach dem Kauf eine Verwaltung, Alojamento Local oder Renovierungsarbeiten benötigen.",
       aside: "Klare Zusammenarbeit und Respekt für Ihre Kundenbeziehung.",
       blocks: [
-        {"title":"Leistungen für Ihre Kunden","bullets":["Villenverwaltung", "Verwaltung als Alojamento Local", "Renovierungsarbeiten, koordiniert bis zur Übergabe"]},
+        {"title":"Leistungen für Ihre Kunden","bullets":["Villenverwaltung", "Verwaltung als Alojamento Local", "Renovierungsarbeiten und Interior Design, koordiniert bis zur Übergabe"]},
         {"title":"Zusammenarbeit","paragraphs":["Mit Zustimmung des Eigentümers besprechen wir die Immobilie und den Bedarf und erstellen ein schriftliches Angebot."]},
       ],
     },

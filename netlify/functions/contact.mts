@@ -42,7 +42,7 @@ const enquirySchema = z.object({
   utm_term: optionalText(200),
   started_at: z.coerce.number().int().positive(),
   bot_field: optionalText(200),
-}).refine((value) => !value.services.includes('Renovation works') || (['Refresh', 'Renovation', 'Turnkey', 'Undecided'].includes(value.project_type) && value.message.length >= 5), { message: 'Please describe the renovation project.' })
+}).refine((value) => !value.services.includes('Renovation works') || (['Refresh', 'Renovation', 'Interiors', 'Turnkey', 'Undecided'].includes(value.project_type) && value.message.length >= 5), { message: 'Please describe the renovation project.' })
 
 export type Enquiry = z.infer<typeof enquirySchema>
 

@@ -20,12 +20,12 @@ test('the homepage and the menu present exactly three services in every language
   assert.deepEqual([...enquiryServices], ['Property management', 'Alojamento Local management', 'Renovation works', 'Not sure yet'])
 })
 
-test('public copy no longer sells interior design, home watch, plans or on-demand extras', async () => {
+test('public copy no longer sells home staging, home watch, plans or on-demand extras', async () => {
   for (const locale of locales) {
-    assert.doesNotMatch(JSON.stringify(catalogue(locale)), /interior design|design de interiores|décoration intérieure|Inneneinrichtung|home.?staging|home.?watch|CARE\+/i, locale)
+    assert.doesNotMatch(JSON.stringify(catalogue(locale)), /home.?staging|home.?watch|CARE\+/i, locale)
   }
   for (const file of ['../src/config/site.ts', '../src/config/pages.ts', '../src/config/legal.ts', '../src/routes/llms[.]txt.ts', '../netlify/functions/_agent-tools.mts', '../server.json']) {
-    assert.doesNotMatch(await read(file), /interior design|Renovations & Interiors|home.?watch|CARE\+|GUARDEMAR HOSTING/i, file)
+    assert.doesNotMatch(await read(file), /home.?staging|Renovations & Interiors|home.?watch|CARE\+|GUARDEMAR HOSTING/i, file)
   }
 })
 

@@ -72,7 +72,7 @@ export function AssessmentForm({ locale = 'en', renovation = false, compact = fa
       {!compact && <label>{labels.propertyType} <span aria-hidden="true">*</span><select name="property_type" required defaultValue=""><option value="" disabled>{labels.select}</option><option value="Villa">{labels.villa}</option><option value="Quinta">{labels.quinta}</option></select></label>}
     </div>
     {renovation && <>
-      <label>{project.project} <span aria-hidden="true">*</span><select name="project_type" required defaultValue=""><option value="" disabled>{labels.select}</option>{project.options.map((option, index) => <option value={['Refresh', 'Renovation', 'Turnkey', 'Undecided'][index]} key={option}>{option}</option>)}</select></label>
+      <label>{project.project} <span aria-hidden="true">*</span><select name="project_type" required defaultValue=""><option value="" disabled>{labels.select}</option>{project.options.map((option, index) => <option value={['Refresh', 'Renovation', 'Interiors', 'Turnkey', 'Undecided'][index]} key={option}>{option}</option>)}</select></label>
       <div className="form-grid two">
         <label>{project.size}<input name="property_size" maxLength={80} /></label>
         <label>{project.timing}<input name="project_timing" maxLength={160} /></label>

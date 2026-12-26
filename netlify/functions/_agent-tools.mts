@@ -132,7 +132,7 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Public ------------------------------
   {
     name: 'get_guardemar_services', title: 'Guardemar property management, Alojamento Local and renovation services', audience: 'public', readOnly: true,
-    description: 'Use this when a villa owner needs property management, Alojamento Local (holiday letting) management or renovation works in the Western Algarve. Scope and fees are agreed in a written proposal, so no prices are returned. Also returns links to Guardemar\'s owner guides, including Alojamento Local rules by council.',
+    description: 'Use this when a villa owner needs property management, Alojamento Local (holiday letting) management or renovation works (including interior design) in the Western Algarve. Scope and fees are agreed in a written proposal, so no prices are returned. Also returns links to Guardemar\'s owner guides, including Alojamento Local rules by council.',
     input: z.object({}),
     async handler() {
       const data = {
@@ -140,7 +140,7 @@ export const agentTools: AgentTool[] = [
         services: [
           { id: 'property_management', name: 'Property Management', description: 'Day-to-day running of the villa: provider, maintenance and repair coordination with documented reporting, for private residences and second homes from Carvoeiro to Sagres. Scope and fees by written proposal.', url: 'https://guardemar.com/property-management-algarve/' },
           { id: 'alojamento_local', name: 'Alojamento Local', description: hosting.description, url: `https://guardemar.com${hosting.path}` },
-          { id: 'renovations', name: 'Renovations', description: 'Painting, tiling and ceramics, building works, kitchens, bathrooms, outdoor areas and full renovations. Guardemar coordinates suitably qualified contractors from initial assessment to handover; contractors remain responsible for technical work.', buildingPartner: { name: 'CAJC', website: 'https://cajc.pt/', role: 'Partner for painting, renovation and building works. Owners deal with Guardemar throughout.' }, pricing: 'Individual written proposal based on the scope, coordination fees, supplier costs and applicable VAT.', options: ['Guardemar Refresh', 'Guardemar Renovation', 'Guardemar Turnkey'], url: 'https://guardemar.com/renovations-interiors-algarve/' },
+          { id: 'renovations', name: 'Renovations', description: 'Painting, tiling and ceramics, building works, kitchens, bathrooms, outdoor areas, full renovations, and the interior design and furnishings that go with them. Guardemar coordinates suitably qualified contractors from initial assessment to handover; contractors remain responsible for technical work.', buildingPartner: { name: 'CAJC', website: 'https://cajc.pt/', role: 'Partner for painting, renovation and building works. Owners deal with Guardemar throughout.' }, pricing: 'Individual written proposal based on the scope, design and coordination fees, supplier costs and applicable VAT.', options: ['Guardemar Refresh', 'Guardemar Renovation', 'Guardemar Interiors', 'Guardemar Turnkey'], url: 'https://guardemar.com/renovations-interiors-algarve/' },
         ],
         propertyManagement: { pricing: 'Individual written proposal after assessment of the property and requested scope.', includes: ['Provider coordination', 'Maintenance and repair coordination', 'Agreed visits and reporting', 'Owner approvals for additional work'] },
         billing: { currency: 'EUR', terms: 'Applicable fees, third-party costs and VAT are specified in the written proposal. Existing signed agreements remain in place.' },
@@ -412,7 +412,7 @@ export function currentArguments(tool: string, args: Record<string, unknown>) {
   return service ? { ...args, service } : args
 }
 
-export const serverInstructions = `GUARDEMAR offers three services for villas in the Western Algarve: property management, Alojamento Local management and renovation works. Service area: Carvoeiro to Sagres. Villas and quintas only. Every service is by written proposal, so there are no published prices.
+export const serverInstructions = `GUARDEMAR offers three services for villas in the Western Algarve: property management, Alojamento Local management and renovation works, including interior design. Service area: Carvoeiro to Sagres. Villas and quintas only. Every service is by written proposal, so there are no published prices.
 - Use get_guardemar_services for the three services and for links to the owner guides (Alojamento Local rules by council, winter care, renovating from abroad, coastal villa or inland quinta). Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
 - Owner tools (owner_*) require the Guardemar customer to be signed in through OAuth with their Guardemar client portal account. They are also available on https://guardemar.com/mcp/owners, which asks for sign-in when connecting.
 - Guests of Guardemar villas: get_guest_stay_link returns the link to the guest stay page on guardemar.com.

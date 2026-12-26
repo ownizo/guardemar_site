@@ -10,7 +10,7 @@ const siteUrl = 'https://guardemar.com'
 const keyPages: Array<[string, string, string]> = [
   ['/property-management-algarve/', 'Property management', 'Day-to-day running of the villa: provider and repair coordination and photo reports, by written proposal.'],
   ['/hosting/', 'Alojamento Local', hosting.description],
-  ['/renovations-interiors-algarve/', 'Renovations', 'Painting, tiling, kitchens, bathrooms, outdoor areas and full renovations, coordinated with qualified contractors. Building works in partnership with CAJC (cajc.pt). Individual written proposal.'],
+  ['/renovations-interiors-algarve/', 'Renovations', 'Painting, tiling, kitchens, bathrooms, outdoor areas, interior design and full renovations, coordinated with qualified contractors. Building works in partnership with CAJC (cajc.pt). Individual written proposal.'],
   ['/how-it-works/', 'How it works', 'From an owner’s brief to a written proposal and coordination.'],
   ['/areas/', 'Service areas', 'Villas from Carvoeiro to Sagres. The same area for property management and Alojamento Local.'],
   ['/about/', 'About Guardemar', 'Run by Rita Quintino and Hugo Gonçalves.'],
@@ -35,7 +35,7 @@ export function buildLlmsTxt() {
   lines.push(`- Contact: ${business.email}, ${business.phone} (WhatsApp available).`)
   lines.push('- Property management: scope, frequency, management fees and third-party costs confirmed in a written proposal. Existing signed agreements are unaffected.')
   lines.push(`- Alojamento Local: ${hosting.pricing}. Territory: ${hosting.territory}.`)
-  lines.push('- Renovations: Refresh, Renovation and Turnkey projects, by individual written proposal. Guardemar coordinates qualified contractors; technical work remains their responsibility.')
+  lines.push('- Renovations: Refresh, Renovation, Interiors and Turnkey projects, by individual written proposal. Guardemar coordinates qualified contractors; technical work remains their responsibility.')
   lines.push('- Villas and quintas only.')
   lines.push('')
   lines.push('## Key pages')

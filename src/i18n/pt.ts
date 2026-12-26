@@ -45,7 +45,7 @@ export const pt: Catalogue = {
     cards: [
       {"title": "Gestão de propriedades", "text": "A gestão corrente da villa: limpeza, piscina, jardim, manutenção e reparações coordenadas, com informação regular e fotografias.", "href": "/property-management-algarve/", "cta": "Conhecer a gestão de propriedades"},
       {"title": "Gestão de Alojamento Local", "text": "Para villas arrendadas a hóspedes: anúncios, preços, reservas, chegadas e partidas, e limpeza entre estadias. Inclui a gestão da propriedade.", "href": "/hosting/", "cta": "Conhecer a gestão de AL"},
-      {"title": "Obras de remodelação", "text": "Pinturas, azulejos, cozinhas, casas de banho e exteriores, ou uma remodelação completa. Empresas habilitadas, coordenadas da primeira visita à entrega.", "href": "/renovations-interiors-algarve/", "cta": "Falar sobre a obra"},
+      {"title": "Obras de remodelação", "text": "Pinturas, azulejos, cozinhas, casas de banho, exteriores e design de interiores, ou uma remodelação completa. Empresas habilitadas, coordenadas da primeira visita à entrega.", "href": "/renovations-interiors-algarve/", "cta": "Falar sobre a obra"},
     ],
     howEyebrow: 'Como funciona',
     howTitle: "Um interlocutor local, do primeiro contacto à entrega",
@@ -190,7 +190,7 @@ export const pt: Catalogue = {
       lede: "Para agentes imobiliários, advogados e empresas de relocation: apresente proprietários que procuram gestão da propriedade, Alojamento Local ou obras de remodelação após a compra.",
       aside: "Respeitamos a relação com o cliente e o âmbito acordado.",
       blocks: [
-        {"title":"Serviços para os seus clientes","bullets":["Gestão de propriedades", "Gestão de Alojamento Local", "Obras de remodelação, coordenadas até à entrega"]},
+        {"title":"Serviços para os seus clientes","bullets":["Gestão de propriedades", "Gestão de Alojamento Local", "Obras de remodelação e design de interiores, coordenados até à entrega"]},
         {"title":"Como trabalhamos com parceiros","paragraphs":["Com o acordo do proprietário, analisamos a propriedade e as suas necessidades e enviamos uma proposta escrita."]},
       ],
     },
