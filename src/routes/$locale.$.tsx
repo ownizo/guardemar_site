@@ -10,9 +10,6 @@ const pages: Record<string, PageKey> = {
   'property-management-algarve': 'property',
   hosting: 'hosting',
   'renovations-interiors-algarve': 'renovations',
-  'booking-management': 'booking',
-  plans: 'plans',
-  services: 'services',
   'how-it-works': 'how',
   areas: 'areas',
   about: 'about',
@@ -20,11 +17,6 @@ const pages: Record<string, PageKey> = {
   contact: 'contact',
   'contact/thank-you': 'thanks',
   'for-agents': 'agents',
-  'inspection-checklist': 'checklist',
-  'property-handover-algarve': 'handover',
-  'arrival-preparation-algarve': 'arrival',
-  'storm-property-checks-algarve': 'storm',
-  'contractor-access-algarve': 'contractor',
 }
 
 export const Route = createFileRoute('/$locale/$')({
@@ -53,6 +45,6 @@ export const Route = createFileRoute('/$locale/$')({
   component: function LocalizedPage() {
     const data = Route.useLoaderData()
     if (data.kind === 'area') return <AreaView locale={data.locale} slug={data.slug} />
-    return <>{data.page === 'renovations' && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema(data.locale, data.page)) }} />}<ArticleView locale={data.locale} page={data.page} /></>
+    return <>{(data.page === 'property' || data.page === 'hosting' || data.page === 'renovations') && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema(data.locale, data.page)) }} />}<ArticleView locale={data.locale} page={data.page} /></>
   },
 })

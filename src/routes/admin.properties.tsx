@@ -30,9 +30,9 @@ function PropertyDirectory({ profile }: { profile: PortalProfile }) {
   }
   useEffect(() => { void load() }, [])
 
-  return <PrivateShell area="admin" profile={profile} title="Properties" eyebrow="Property care records" action={<button className="private-primary" onClick={() => setShowForm(!showForm)}><Plus />New property</button>}>
+  return <PrivateShell area="admin" profile={profile} title="Properties" eyebrow="Villas and quintas under management, let or under works" action={<button className="private-primary" onClick={() => setShowForm(!showForm)}><Plus />New property</button>}>
     {notice && <div className={`portal-notice ${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}>{notice.message}</div>}
     {showForm && <PropertyCreateForm clients={clients} onCancel={() => setShowForm(false)} onCreated={() => setShowForm(false)} refresh={load} onNotice={setNotice} />}
-    {properties.length === 0 ? <EmptyState title="No properties added">Create a client first, then add the property Guardemar cares for.</EmptyState> : <div className="private-list">{properties.map((property) => <Link to="/admin/properties/$id" params={{ id: property.id }} key={property.id}><div className="list-icon"><Building2 /></div><div><h2>{property.displayName}</h2><p>{property.addressLine1}, {property.locality}<br /><span>{property.clientName}</span></p></div><span className="private-pill">{property.active ? 'Active' : 'Inactive'}</span></Link>)}</div>}
+    {properties.length === 0 ? <EmptyState title="No properties added">Create a client first, then add the villa or quinta.</EmptyState> : <div className="private-list">{properties.map((property) => <Link to="/admin/properties/$id" params={{ id: property.id }} key={property.id}><div className="list-icon"><Building2 /></div><div><h2>{property.displayName}</h2><p>{property.addressLine1}, {property.locality}<br /><span>{property.clientName}</span></p></div><span className="private-pill">{property.active ? 'Active' : 'Inactive'}</span></Link>)}</div>}
   </PrivateShell>
 }

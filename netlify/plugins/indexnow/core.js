@@ -109,7 +109,7 @@ export async function buildCatalog(sourceRoot, deployId) {
     for (const code of ['en', 'pt', 'fr', 'de']) locale[code] = await digestFiles(sourceRoot, [`src/i18n/${code}.ts`]);
     const shared = await digestFiles(sourceRoot, [
         'src/routes/__root.tsx', 'src/styles.css', 'src/config/site.ts', 'src/config/pages.ts', 'src/config/services.ts',
-        'src/config/cookies.ts', 'src/config/legal.ts', 'src/config/optional-services.ts', 'src/lib/seo.ts',
+        'src/config/cookies.ts', 'src/config/legal.ts', 'src/lib/seo.ts',
         'src/lib/i18n.ts', 'src/lib/public-paths.ts', 'src/lib/public-redirects.ts', 'src/lib/posts.ts',
         'content-collections.ts', ...localeFiles.filter((file) => !/\/(?:en|pt|fr|de)\.ts$/.test(file)),
         ...await sourceFiles(sourceRoot, 'src/components')

@@ -1,4 +1,5 @@
-// Permanent moves away from the home-watch catalogue. Keys are paths without
+// Permanent moves to the three services: property management, Alojamento
+// Local management and renovation works. Keys are paths without
 // a trailing slash. The middleware and netlify.toml both send slash and
 // slashless requests straight to the new page, with no intermediate hop.
 export const publicRedirects: Record<string, string> = {
@@ -14,7 +15,7 @@ export const publicRedirects: Record<string, string> = {
   '/fr/home-watch-algarve': '/fr/property-management-algarve/',
   '/nl': '/property-management-algarve/',
   '/nl/home-watch-algarve': '/property-management-algarve/',
-  '/nl/plans': '/plans/',
+  '/nl/plans': '/property-management-algarve/',
   '/booking-management': '/hosting/',
   '/pt/booking-management': '/pt/hosting/',
   '/fr/booking-management': '/fr/hosting/',
@@ -51,7 +52,7 @@ export const publicRedirects: Record<string, string> = {
   '/blog/evidence-file-vacant-algarve-home': '/property-management-algarve/',
   '/blog/ferragudo-riverside-hillside-villas': '/areas/ferragudo/',
   '/blog/holiday-home-inspection-checklist-algarve': '/property-management-algarve/',
-  '/blog/how-often-inspect-empty-property-portugal': '/plans/',
+  '/blog/how-often-inspect-empty-property-portugal': '/property-management-algarve/',
   '/blog/key-holding-portugal-overseas-owners': '/property-management-algarve/',
   '/blog/how-to-leave-empty-algarve-home': '/property-management-algarve/',
   '/blog/neighbour-housesitter-or-professional-keyholder': '/property-management-algarve/',
@@ -68,9 +69,9 @@ export const publicRedirects: Record<string, string> = {
   '/blog/rural-village-homes-vila-do-bispo': '/areas/vila-do-bispo/',
   '/blog/winter-algarve-holiday-home': '/property-management-algarve/',
   '/blog/looking-after-holiday-home-algarve': '/property-management-algarve/',
-  '/blog/mail-bins-deliveries-empty-home': '/services/',
+  '/blog/mail-bins-deliveries-empty-home': '/property-management-algarve/',
   '/blog/household-staff-absent-owner-algarve': '/property-management-algarve/',
-  '/blog/property-management-cost-algarve': '/plans/',
+  '/blog/property-management-cost-algarve': '/property-management-algarve/',
   '/blog/guardemar-hosting-luxury-villas-lagos-sagres': '/hosting/',
   '/blog/condominium-building-insurance-vs-contents-policy': '/property-management-algarve/',
   '/blog/garages-storage-rooms-algarve-condominiums': '/property-management-algarve/',
@@ -78,6 +79,35 @@ export const publicRedirects: Record<string, string> = {
   '/blog/burglary-prevention-holiday-homes-western-algarve': '/property-management-algarve/',
   '/blog/art-wine-collections-empty-villa-algarve': '/property-management-algarve/',
   '/blog/privacy-discretion-significant-homes-algarve': '/about/',
+  '/plans': '/property-management-algarve/',
+  '/services': '/property-management-algarve/',
+  '/pt/plans': '/pt/property-management-algarve/',
+  '/pt/services': '/pt/property-management-algarve/',
+  '/fr/plans': '/fr/property-management-algarve/',
+  '/fr/services': '/fr/property-management-algarve/',
+  '/de/plans': '/de/property-management-algarve/',
+  '/de/services': '/de/property-management-algarve/',
+  '/blog/alarm-monitoring-algarve-what-happens': '/property-management-algarve/',
+  '/blog/electricity-water-empty-holiday-home': '/property-management-algarve/',
+  '/blog/heatwaves-closed-algarve-homes': '/property-management-algarve/',
+  '/blog/irrigation-gardens-long-absence-algarve': '/property-management-algarve/',
+  '/blog/leaving-car-portugal-while-abroad': '/property-management-algarve/',
+  '/blog/leaving-pool-while-away-algarve': '/property-management-algarve/',
+  '/blog/pest-signs-empty-algarve-home': '/property-management-algarve/',
+  '/blog/power-cuts-tripped-breakers-empty-algarve-home': '/property-management-algarve/',
+  '/blog/preparing-algarve-home-before-arrival': '/property-management-algarve/',
+  '/blog/vehicle-checks-between-visits-algarve': '/property-management-algarve/',
+  '/blog/what-check-after-storm-algarve': '/property-management-algarve/',
+  '/blog/burst-pipe-leak-while-away-algarve': '/property-management-algarve/',
+  '/blog/family-guests-using-holiday-home': '/hosting/',
+  '/blog/holiday-home-insurance-portugal-what-is-covered': '/property-management-algarve/',
+  '/blog/questions-to-ask-insurer-second-home-portugal': '/property-management-algarve/',
+  '/blog/insurance-holiday-let-villa-portugal': '/hosting/',
+  '/blog/storm-damage-claims-algarve-practical-sequence': '/property-management-algarve/',
+  '/blog/water-damage-claims-documenting-algarve-home': '/property-management-algarve/',
+  '/blog/cctv-algarve-home-portuguese-law': '/property-management-algarve/',
+  '/blog/keeping-home-presentable-while-for-sale': '/property-management-algarve/',
+  '/blog/buying-holiday-home-portugal-post-completion-checklist': '/property-management-algarve/',
 }
 
 export const redirectedBlogSlugs = new Set(

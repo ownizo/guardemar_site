@@ -27,8 +27,8 @@ test('create inspection snapshots configured property areas and template items',
 test('admin scheduling blocks properties without active areas', async () => {
   const route = await readFile(adminRoutePath, 'utf8')
   assert.match(route, /activeAreaCount > 0/)
-  assert.match(route, /This property has no inspection areas configured\./)
-  assert.match(route, /Add inspection areas before scheduling an inspection\./)
+  assert.match(route, /This property has no visit areas configured\./)
+  assert.match(route, /Add visit areas before scheduling a visit\./)
   assert.match(route, /disabled=\{pending \|\| !propertyHasAreas\}/)
   assert.match(route, /to="\/admin\/properties\/\$id"/)
 })
@@ -36,8 +36,8 @@ test('admin scheduling blocks properties without active areas', async () => {
 test('mobile empty sessions are marked incomplete and render an operational message', async () => {
   assert.equal(inspectionSetupIsComplete(0), false)
   const route = await readFile(fieldRoutePath, 'utf8')
-  assert.match(route, /Inspection setup incomplete/)
-  assert.match(route, /This inspection does not contain any configured inspection areas\. Please contact Guardemar before starting the visit\./)
+  assert.match(route, /Visit setup incomplete/)
+  assert.match(route, /This visit does not contain any configured visit areas\. Please contact Guardemar before starting the visit\./)
 })
 
 test('mobile valid sessions render the first area', () => {

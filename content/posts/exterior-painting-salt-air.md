@@ -36,6 +36,6 @@ Look for chalky paint that rubs off on your hand, hairline cracks in render, bub
 
 Exterior work often runs over several weeks, with several contractors. The owner needs to know when work started, who was on site and whether the property was secured at the end of each day.
 
-For exterior work, [Guardemar Renovations & Interiors](/renovations-interiors-algarve/) coordinates qualified contractors, access and dated photographs of the visible condition before and after. Guardemar does not supervise or certify building work, and the contractor remains responsible for quality and safety.
+For exterior work, [Guardemar’s renovation service](/renovations-interiors-algarve/) coordinates qualified contractors, access and dated photographs of the visible condition before and after. Guardemar does not supervise or certify building work, and the contractor remains responsible for quality and safety.
 
 For the wider picture, see the [preventive maintenance calendar](/blog/preventive-maintenance-calendar-algarve-second-home/), or [request a proposal](/contact/).

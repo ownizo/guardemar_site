@@ -11,7 +11,7 @@ const context = {
 }
 
 test('public pages without a trailing slash redirect to the canonical form', () => {
-  assert.equal(canonicalTrailingSlashPath('/plans', context), '/plans/')
+  assert.equal(canonicalTrailingSlashPath('/hosting', context), '/hosting/')
   assert.equal(canonicalTrailingSlashPath('/blog/humidity-mould-algarve-holiday-homes', context), '/blog/humidity-mould-algarve-holiday-homes/')
   assert.equal(canonicalTrailingSlashPath('/areas/praia-da-luz', context), '/areas/praia-da-luz/')
 })

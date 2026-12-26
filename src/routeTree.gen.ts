@@ -10,33 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as StormPropertyChecksAlgarveRouteImport } from './routes/storm-property-checks-algarve'
 import { Route as StayRouteImport } from './routes/stay'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as SecondHomeCareAlgarveRouteImport } from './routes/second-home-care-algarve'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RenovationsInteriorsAlgarveRouteImport } from './routes/renovations-interiors-algarve'
 import { Route as PropertyManagementAlgarveRouteImport } from './routes/property-management-algarve'
-import { Route as PropertyHandoverAlgarveRouteImport } from './routes/property-handover-algarve'
-import { Route as PropertyHandoverRouteImport } from './routes/property-handover'
-import { Route as PropertyCareRouteImport } from './routes/property-care'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PortalRouteImport } from './routes/portal'
-import { Route as PlansRouteImport } from './routes/plans'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as InspectionChecklistRouteImport } from './routes/inspection-checklist'
 import { Route as IRouteImport } from './routes/i'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as HostingRouteImport } from './routes/hosting'
-import { Route as HolidayHomeCareRouteImport } from './routes/holiday-home-care'
 import { Route as ForAgentsRouteImport } from './routes/for-agents'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
-import { Route as ContractorAccessAlgarveRouteImport } from './routes/contractor-access-algarve'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as BookingManagementRouteImport } from './routes/booking-management'
-import { Route as ArrivalPreparationAlgarveRouteImport } from './routes/arrival-preparation-algarve'
-import { Route as ArrivalPreparationRouteImport } from './routes/arrival-preparation'
 import { Route as AiAssistantsRouteImport } from './routes/ai-assistants'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
@@ -48,13 +35,10 @@ import { Route as AreasIndexRouteImport } from './routes/areas.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
 import { Route as LocaleIndexRouteImport } from './routes/$locale.index'
-import { Route as PortalSubscriptionsRouteImport } from './routes/portal.subscriptions'
-import { Route as PortalServicesRouteImport } from './routes/portal.services'
 import { Route as PortalPropertiesRouteImport } from './routes/portal.properties'
 import { Route as PortalLoginRouteImport } from './routes/portal.login'
 import { Route as PortalInspectionsRouteImport } from './routes/portal.inspections'
 import { Route as PortalForgotPasswordRouteImport } from './routes/portal.forgot-password'
-import { Route as PortalAddOnPaymentReturnRouteImport } from './routes/portal.add-on-payment-return'
 import { Route as PortalAccountRouteImport } from './routes/portal.account'
 import { Route as OauthAuthorizeRouteImport } from './routes/oauth.authorize'
 import { Route as ContactThankYouRouteImport } from './routes/contact.thank-you'
@@ -63,8 +47,6 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AreasAreaRouteImport } from './routes/areas.$area'
 import { Route as AdminTeamRouteImport } from './routes/admin.team'
-import { Route as AdminSubscriptionsRouteImport } from './routes/admin.subscriptions'
-import { Route as AdminServicesRouteImport } from './routes/admin.services'
 import { Route as AdminPropertiesRouteImport } from './routes/admin.properties'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminInspectionsRouteImport } from './routes/admin.inspections'
@@ -72,35 +54,22 @@ import { Route as AdminHostingRouteImport } from './routes/admin.hosting'
 import { Route as AdminClientsRouteImport } from './routes/admin.clients'
 import { Route as AdminBookingsRouteImport } from './routes/admin.bookings'
 import { Route as AdminAgentRequestsRouteImport } from './routes/admin.agent-requests'
-import { Route as AdminAddOnPaymentsRouteImport } from './routes/admin.add-on-payments'
 import { Route as AboutHugoGoncalvesRouteImport } from './routes/about.hugo-goncalves'
 import { Route as LocaleSplatRouteImport } from './routes/$locale.$'
-import { Route as PortalSubscriptionsNewRouteImport } from './routes/portal.subscriptions_.new'
-import { Route as PortalSubscriptionsIdRouteImport } from './routes/portal.subscriptions_.$id'
-import { Route as PortalServicesServiceCodeRouteImport } from './routes/portal.services_.$serviceCode'
 import { Route as PortalInspectionsIdRouteImport } from './routes/portal.inspections_.$id'
 import { Route as BlogCategoryCategoryRouteImport } from './routes/blog.category.$category'
 import { Route as AdminTeamIdRouteImport } from './routes/admin.team_.$id'
-import { Route as AdminSubscriptionsIdRouteImport } from './routes/admin.subscriptions_.$id'
-import { Route as AdminServicesIdRouteImport } from './routes/admin.services_.$id'
 import { Route as AdminPropertiesIdRouteImport } from './routes/admin.properties_.$id'
 import { Route as AdminInspectionsIdRouteImport } from './routes/admin.inspections_.$id'
 import { Route as AdminHostingIdRouteImport } from './routes/admin.hosting_.$id'
 import { Route as AdminClientsIdRouteImport } from './routes/admin.clients_.$id'
 import { Route as AdminBookingsIdRouteImport } from './routes/admin.bookings_.$id'
-import { Route as PortalServicesRequestsIdRouteImport } from './routes/portal.services_.requests.$id'
 
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StormPropertyChecksAlgarveRoute =
-  StormPropertyChecksAlgarveRouteImport.update({
-    id: '/storm-property-checks-algarve',
-    path: '/storm-property-checks-algarve',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const StayRoute = StayRouteImport.update({
   id: '/stay',
   path: '/stay',
@@ -109,16 +78,6 @@ const StayRoute = StayRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SecondHomeCareAlgarveRoute = SecondHomeCareAlgarveRouteImport.update({
-  id: '/second-home-care-algarve',
-  path: '/second-home-care-algarve',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -138,21 +97,6 @@ const PropertyManagementAlgarveRoute =
     path: '/property-management-algarve',
     getParentRoute: () => rootRouteImport,
   } as any)
-const PropertyHandoverAlgarveRoute = PropertyHandoverAlgarveRouteImport.update({
-  id: '/property-handover-algarve',
-  path: '/property-handover-algarve',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PropertyHandoverRoute = PropertyHandoverRouteImport.update({
-  id: '/property-handover',
-  path: '/property-handover',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PropertyCareRoute = PropertyCareRouteImport.update({
-  id: '/property-care',
-  path: '/property-care',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -163,19 +107,9 @@ const PortalRoute = PortalRouteImport.update({
   path: '/portal',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlansRoute = PlansRouteImport.update({
-  id: '/plans',
-  path: '/plans',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InspectionChecklistRoute = InspectionChecklistRouteImport.update({
-  id: '/inspection-checklist',
-  path: '/inspection-checklist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IRoute = IRouteImport.update({
@@ -193,11 +127,6 @@ const HostingRoute = HostingRouteImport.update({
   path: '/hosting',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HolidayHomeCareRoute = HolidayHomeCareRouteImport.update({
-  id: '/holiday-home-care',
-  path: '/holiday-home-care',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ForAgentsRoute = ForAgentsRouteImport.update({
   id: '/for-agents',
   path: '/for-agents',
@@ -208,30 +137,9 @@ const CookiePolicyRoute = CookiePolicyRouteImport.update({
   path: '/cookie-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContractorAccessAlgarveRoute = ContractorAccessAlgarveRouteImport.update({
-  id: '/contractor-access-algarve',
-  path: '/contractor-access-algarve',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookingManagementRoute = BookingManagementRouteImport.update({
-  id: '/booking-management',
-  path: '/booking-management',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArrivalPreparationAlgarveRoute =
-  ArrivalPreparationAlgarveRouteImport.update({
-    id: '/arrival-preparation-algarve',
-    path: '/arrival-preparation-algarve',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ArrivalPreparationRoute = ArrivalPreparationRouteImport.update({
-  id: '/arrival-preparation',
-  path: '/arrival-preparation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiAssistantsRoute = AiAssistantsRouteImport.update({
@@ -289,16 +197,6 @@ const LocaleIndexRoute = LocaleIndexRouteImport.update({
   path: '/$locale/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PortalSubscriptionsRoute = PortalSubscriptionsRouteImport.update({
-  id: '/subscriptions',
-  path: '/subscriptions',
-  getParentRoute: () => PortalRoute,
-} as any)
-const PortalServicesRoute = PortalServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => PortalRoute,
-} as any)
 const PortalPropertiesRoute = PortalPropertiesRouteImport.update({
   id: '/properties',
   path: '/properties',
@@ -319,12 +217,6 @@ const PortalForgotPasswordRoute = PortalForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => PortalRoute,
 } as any)
-const PortalAddOnPaymentReturnRoute =
-  PortalAddOnPaymentReturnRouteImport.update({
-    id: '/add-on-payment-return',
-    path: '/add-on-payment-return',
-    getParentRoute: () => PortalRoute,
-  } as any)
 const PortalAccountRoute = PortalAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -366,16 +258,6 @@ const AdminTeamRoute = AdminTeamRouteImport.update({
   path: '/team',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminSubscriptionsRoute = AdminSubscriptionsRouteImport.update({
-  id: '/subscriptions',
-  path: '/subscriptions',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminServicesRoute = AdminServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminPropertiesRoute = AdminPropertiesRouteImport.update({
   id: '/properties',
   path: '/properties',
@@ -411,11 +293,6 @@ const AdminAgentRequestsRoute = AdminAgentRequestsRouteImport.update({
   path: '/agent-requests',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAddOnPaymentsRoute = AdminAddOnPaymentsRouteImport.update({
-  id: '/add-on-payments',
-  path: '/add-on-payments',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AboutHugoGoncalvesRoute = AboutHugoGoncalvesRouteImport.update({
   id: '/hugo-goncalves',
   path: '/hugo-goncalves',
@@ -426,22 +303,6 @@ const LocaleSplatRoute = LocaleSplatRouteImport.update({
   path: '/$locale/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PortalSubscriptionsNewRoute = PortalSubscriptionsNewRouteImport.update({
-  id: '/subscriptions_/new',
-  path: '/subscriptions/new',
-  getParentRoute: () => PortalRoute,
-} as any)
-const PortalSubscriptionsIdRoute = PortalSubscriptionsIdRouteImport.update({
-  id: '/subscriptions_/$id',
-  path: '/subscriptions/$id',
-  getParentRoute: () => PortalRoute,
-} as any)
-const PortalServicesServiceCodeRoute =
-  PortalServicesServiceCodeRouteImport.update({
-    id: '/services_/$serviceCode',
-    path: '/services/$serviceCode',
-    getParentRoute: () => PortalRoute,
-  } as any)
 const PortalInspectionsIdRoute = PortalInspectionsIdRouteImport.update({
   id: '/inspections_/$id',
   path: '/inspections/$id',
@@ -455,16 +316,6 @@ const BlogCategoryCategoryRoute = BlogCategoryCategoryRouteImport.update({
 const AdminTeamIdRoute = AdminTeamIdRouteImport.update({
   id: '/team_/$id',
   path: '/team/$id',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSubscriptionsIdRoute = AdminSubscriptionsIdRouteImport.update({
-  id: '/subscriptions_/$id',
-  path: '/subscriptions/$id',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminServicesIdRoute = AdminServicesIdRouteImport.update({
-  id: '/services_/$id',
-  path: '/services/$id',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPropertiesIdRoute = AdminPropertiesIdRouteImport.update({
@@ -492,49 +343,29 @@ const AdminBookingsIdRoute = AdminBookingsIdRouteImport.update({
   path: '/bookings/$id',
   getParentRoute: () => AdminRoute,
 } as any)
-const PortalServicesRequestsIdRoute =
-  PortalServicesRequestsIdRouteImport.update({
-    id: '/services_/requests/$id',
-    path: '/services/requests/$id',
-    getParentRoute: () => PortalRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/ai-assistants': typeof AiAssistantsRoute
-  '/arrival-preparation': typeof ArrivalPreparationRoute
-  '/arrival-preparation-algarve': typeof ArrivalPreparationAlgarveRoute
-  '/booking-management': typeof BookingManagementRoute
   '/contact': typeof ContactRouteWithChildren
-  '/contractor-access-algarve': typeof ContractorAccessAlgarveRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/for-agents': typeof ForAgentsRoute
-  '/holiday-home-care': typeof HolidayHomeCareRoute
   '/hosting': typeof HostingRoute
   '/how-it-works': typeof HowItWorksRoute
   '/i': typeof IRoute
-  '/inspection-checklist': typeof InspectionChecklistRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/plans': typeof PlansRoute
   '/portal': typeof PortalRouteWithChildren
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/property-care': typeof PropertyCareRoute
-  '/property-handover': typeof PropertyHandoverRoute
-  '/property-handover-algarve': typeof PropertyHandoverAlgarveRoute
   '/property-management-algarve': typeof PropertyManagementAlgarveRoute
   '/renovations-interiors-algarve': typeof RenovationsInteriorsAlgarveRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stay': typeof StayRoute
-  '/storm-property-checks-algarve': typeof StormPropertyChecksAlgarveRoute
   '/terms': typeof TermsRoute
   '/$locale/$': typeof LocaleSplatRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
-  '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
   '/admin/agent-requests': typeof AdminAgentRequestsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
@@ -542,8 +373,6 @@ export interface FileRoutesByFullPath {
   '/admin/inspections': typeof AdminInspectionsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/properties': typeof AdminPropertiesRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/subscriptions': typeof AdminSubscriptionsRoute
   '/admin/team': typeof AdminTeamRoute
   '/areas/$area': typeof AreasAreaRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -552,13 +381,10 @@ export interface FileRoutesByFullPath {
   '/contact/thank-you': typeof ContactThankYouRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/portal/account': typeof PortalAccountRoute
-  '/portal/add-on-payment-return': typeof PortalAddOnPaymentReturnRoute
   '/portal/forgot-password': typeof PortalForgotPasswordRoute
   '/portal/inspections': typeof PortalInspectionsRoute
   '/portal/login': typeof PortalLoginRoute
   '/portal/properties': typeof PortalPropertiesRoute
-  '/portal/services': typeof PortalServicesRoute
-  '/portal/subscriptions': typeof PortalSubscriptionsRoute
   '/$locale/': typeof LocaleIndexRoute
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -571,48 +397,28 @@ export interface FileRoutesByFullPath {
   '/admin/hosting/$id': typeof AdminHostingIdRoute
   '/admin/inspections/$id': typeof AdminInspectionsIdRoute
   '/admin/properties/$id': typeof AdminPropertiesIdRoute
-  '/admin/services/$id': typeof AdminServicesIdRoute
-  '/admin/subscriptions/$id': typeof AdminSubscriptionsIdRoute
   '/admin/team/$id': typeof AdminTeamIdRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
   '/portal/inspections/$id': typeof PortalInspectionsIdRoute
-  '/portal/services/$serviceCode': typeof PortalServicesServiceCodeRoute
-  '/portal/subscriptions/$id': typeof PortalSubscriptionsIdRoute
-  '/portal/subscriptions/new': typeof PortalSubscriptionsNewRoute
-  '/portal/services/requests/$id': typeof PortalServicesRequestsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-assistants': typeof AiAssistantsRoute
-  '/arrival-preparation': typeof ArrivalPreparationRoute
-  '/arrival-preparation-algarve': typeof ArrivalPreparationAlgarveRoute
-  '/booking-management': typeof BookingManagementRoute
-  '/contractor-access-algarve': typeof ContractorAccessAlgarveRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/for-agents': typeof ForAgentsRoute
-  '/holiday-home-care': typeof HolidayHomeCareRoute
   '/hosting': typeof HostingRoute
   '/how-it-works': typeof HowItWorksRoute
   '/i': typeof IRoute
-  '/inspection-checklist': typeof InspectionChecklistRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/plans': typeof PlansRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/property-care': typeof PropertyCareRoute
-  '/property-handover': typeof PropertyHandoverRoute
-  '/property-handover-algarve': typeof PropertyHandoverAlgarveRoute
   '/property-management-algarve': typeof PropertyManagementAlgarveRoute
   '/renovations-interiors-algarve': typeof RenovationsInteriorsAlgarveRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stay': typeof StayRoute
-  '/storm-property-checks-algarve': typeof StormPropertyChecksAlgarveRoute
   '/terms': typeof TermsRoute
   '/$locale/$': typeof LocaleSplatRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
-  '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
   '/admin/agent-requests': typeof AdminAgentRequestsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
@@ -620,8 +426,6 @@ export interface FileRoutesByTo {
   '/admin/inspections': typeof AdminInspectionsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/properties': typeof AdminPropertiesRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/subscriptions': typeof AdminSubscriptionsRoute
   '/admin/team': typeof AdminTeamRoute
   '/areas/$area': typeof AreasAreaRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -630,13 +434,10 @@ export interface FileRoutesByTo {
   '/contact/thank-you': typeof ContactThankYouRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/portal/account': typeof PortalAccountRoute
-  '/portal/add-on-payment-return': typeof PortalAddOnPaymentReturnRoute
   '/portal/forgot-password': typeof PortalForgotPasswordRoute
   '/portal/inspections': typeof PortalInspectionsRoute
   '/portal/login': typeof PortalLoginRoute
   '/portal/properties': typeof PortalPropertiesRoute
-  '/portal/services': typeof PortalServicesRoute
-  '/portal/subscriptions': typeof PortalSubscriptionsRoute
   '/$locale': typeof LocaleIndexRoute
   '/about': typeof AboutIndexRoute
   '/admin': typeof AdminIndexRoute
@@ -649,15 +450,9 @@ export interface FileRoutesByTo {
   '/admin/hosting/$id': typeof AdminHostingIdRoute
   '/admin/inspections/$id': typeof AdminInspectionsIdRoute
   '/admin/properties/$id': typeof AdminPropertiesIdRoute
-  '/admin/services/$id': typeof AdminServicesIdRoute
-  '/admin/subscriptions/$id': typeof AdminSubscriptionsIdRoute
   '/admin/team/$id': typeof AdminTeamIdRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
   '/portal/inspections/$id': typeof PortalInspectionsIdRoute
-  '/portal/services/$serviceCode': typeof PortalServicesServiceCodeRoute
-  '/portal/subscriptions/$id': typeof PortalSubscriptionsIdRoute
-  '/portal/subscriptions/new': typeof PortalSubscriptionsNewRoute
-  '/portal/services/requests/$id': typeof PortalServicesRequestsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -665,37 +460,23 @@ export interface FileRoutesById {
   '/about': typeof AboutRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/ai-assistants': typeof AiAssistantsRoute
-  '/arrival-preparation': typeof ArrivalPreparationRoute
-  '/arrival-preparation-algarve': typeof ArrivalPreparationAlgarveRoute
-  '/booking-management': typeof BookingManagementRoute
   '/contact': typeof ContactRouteWithChildren
-  '/contractor-access-algarve': typeof ContractorAccessAlgarveRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/for-agents': typeof ForAgentsRoute
-  '/holiday-home-care': typeof HolidayHomeCareRoute
   '/hosting': typeof HostingRoute
   '/how-it-works': typeof HowItWorksRoute
   '/i': typeof IRoute
-  '/inspection-checklist': typeof InspectionChecklistRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/plans': typeof PlansRoute
   '/portal': typeof PortalRouteWithChildren
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/property-care': typeof PropertyCareRoute
-  '/property-handover': typeof PropertyHandoverRoute
-  '/property-handover-algarve': typeof PropertyHandoverAlgarveRoute
   '/property-management-algarve': typeof PropertyManagementAlgarveRoute
   '/renovations-interiors-algarve': typeof RenovationsInteriorsAlgarveRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/second-home-care-algarve': typeof SecondHomeCareAlgarveRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stay': typeof StayRoute
-  '/storm-property-checks-algarve': typeof StormPropertyChecksAlgarveRoute
   '/terms': typeof TermsRoute
   '/$locale/$': typeof LocaleSplatRoute
   '/about/hugo-goncalves': typeof AboutHugoGoncalvesRoute
-  '/admin/add-on-payments': typeof AdminAddOnPaymentsRoute
   '/admin/agent-requests': typeof AdminAgentRequestsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/clients': typeof AdminClientsRoute
@@ -703,8 +484,6 @@ export interface FileRoutesById {
   '/admin/inspections': typeof AdminInspectionsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/properties': typeof AdminPropertiesRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/subscriptions': typeof AdminSubscriptionsRoute
   '/admin/team': typeof AdminTeamRoute
   '/areas/$area': typeof AreasAreaRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -713,13 +492,10 @@ export interface FileRoutesById {
   '/contact/thank-you': typeof ContactThankYouRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/portal/account': typeof PortalAccountRoute
-  '/portal/add-on-payment-return': typeof PortalAddOnPaymentReturnRoute
   '/portal/forgot-password': typeof PortalForgotPasswordRoute
   '/portal/inspections': typeof PortalInspectionsRoute
   '/portal/login': typeof PortalLoginRoute
   '/portal/properties': typeof PortalPropertiesRoute
-  '/portal/services': typeof PortalServicesRoute
-  '/portal/subscriptions': typeof PortalSubscriptionsRoute
   '/$locale/': typeof LocaleIndexRoute
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -732,15 +508,9 @@ export interface FileRoutesById {
   '/admin/hosting_/$id': typeof AdminHostingIdRoute
   '/admin/inspections_/$id': typeof AdminInspectionsIdRoute
   '/admin/properties_/$id': typeof AdminPropertiesIdRoute
-  '/admin/services_/$id': typeof AdminServicesIdRoute
-  '/admin/subscriptions_/$id': typeof AdminSubscriptionsIdRoute
   '/admin/team_/$id': typeof AdminTeamIdRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
   '/portal/inspections_/$id': typeof PortalInspectionsIdRoute
-  '/portal/services_/$serviceCode': typeof PortalServicesServiceCodeRoute
-  '/portal/subscriptions_/$id': typeof PortalSubscriptionsIdRoute
-  '/portal/subscriptions_/new': typeof PortalSubscriptionsNewRoute
-  '/portal/services_/requests/$id': typeof PortalServicesRequestsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -749,37 +519,23 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/ai-assistants'
-    | '/arrival-preparation'
-    | '/arrival-preparation-algarve'
-    | '/booking-management'
     | '/contact'
-    | '/contractor-access-algarve'
     | '/cookie-policy'
     | '/for-agents'
-    | '/holiday-home-care'
     | '/hosting'
     | '/how-it-works'
     | '/i'
-    | '/inspection-checklist'
     | '/llms.txt'
-    | '/plans'
     | '/portal'
     | '/privacy-policy'
-    | '/property-care'
-    | '/property-handover'
-    | '/property-handover-algarve'
     | '/property-management-algarve'
     | '/renovations-interiors-algarve'
     | '/reset-password'
-    | '/second-home-care-algarve'
-    | '/services'
     | '/sitemap.xml'
     | '/stay'
-    | '/storm-property-checks-algarve'
     | '/terms'
     | '/$locale/$'
     | '/about/hugo-goncalves'
-    | '/admin/add-on-payments'
     | '/admin/agent-requests'
     | '/admin/bookings'
     | '/admin/clients'
@@ -787,8 +543,6 @@ export interface FileRouteTypes {
     | '/admin/inspections'
     | '/admin/login'
     | '/admin/properties'
-    | '/admin/services'
-    | '/admin/subscriptions'
     | '/admin/team'
     | '/areas/$area'
     | '/auth/callback'
@@ -797,13 +551,10 @@ export interface FileRouteTypes {
     | '/contact/thank-you'
     | '/oauth/authorize'
     | '/portal/account'
-    | '/portal/add-on-payment-return'
     | '/portal/forgot-password'
     | '/portal/inspections'
     | '/portal/login'
     | '/portal/properties'
-    | '/portal/services'
-    | '/portal/subscriptions'
     | '/$locale/'
     | '/about/'
     | '/admin/'
@@ -816,48 +567,28 @@ export interface FileRouteTypes {
     | '/admin/hosting/$id'
     | '/admin/inspections/$id'
     | '/admin/properties/$id'
-    | '/admin/services/$id'
-    | '/admin/subscriptions/$id'
     | '/admin/team/$id'
     | '/blog/category/$category'
     | '/portal/inspections/$id'
-    | '/portal/services/$serviceCode'
-    | '/portal/subscriptions/$id'
-    | '/portal/subscriptions/new'
-    | '/portal/services/requests/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/ai-assistants'
-    | '/arrival-preparation'
-    | '/arrival-preparation-algarve'
-    | '/booking-management'
-    | '/contractor-access-algarve'
     | '/cookie-policy'
     | '/for-agents'
-    | '/holiday-home-care'
     | '/hosting'
     | '/how-it-works'
     | '/i'
-    | '/inspection-checklist'
     | '/llms.txt'
-    | '/plans'
     | '/privacy-policy'
-    | '/property-care'
-    | '/property-handover'
-    | '/property-handover-algarve'
     | '/property-management-algarve'
     | '/renovations-interiors-algarve'
     | '/reset-password'
-    | '/second-home-care-algarve'
-    | '/services'
     | '/sitemap.xml'
     | '/stay'
-    | '/storm-property-checks-algarve'
     | '/terms'
     | '/$locale/$'
     | '/about/hugo-goncalves'
-    | '/admin/add-on-payments'
     | '/admin/agent-requests'
     | '/admin/bookings'
     | '/admin/clients'
@@ -865,8 +596,6 @@ export interface FileRouteTypes {
     | '/admin/inspections'
     | '/admin/login'
     | '/admin/properties'
-    | '/admin/services'
-    | '/admin/subscriptions'
     | '/admin/team'
     | '/areas/$area'
     | '/auth/callback'
@@ -875,13 +604,10 @@ export interface FileRouteTypes {
     | '/contact/thank-you'
     | '/oauth/authorize'
     | '/portal/account'
-    | '/portal/add-on-payment-return'
     | '/portal/forgot-password'
     | '/portal/inspections'
     | '/portal/login'
     | '/portal/properties'
-    | '/portal/services'
-    | '/portal/subscriptions'
     | '/$locale'
     | '/about'
     | '/admin'
@@ -894,52 +620,32 @@ export interface FileRouteTypes {
     | '/admin/hosting/$id'
     | '/admin/inspections/$id'
     | '/admin/properties/$id'
-    | '/admin/services/$id'
-    | '/admin/subscriptions/$id'
     | '/admin/team/$id'
     | '/blog/category/$category'
     | '/portal/inspections/$id'
-    | '/portal/services/$serviceCode'
-    | '/portal/subscriptions/$id'
-    | '/portal/subscriptions/new'
-    | '/portal/services/requests/$id'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/admin'
     | '/ai-assistants'
-    | '/arrival-preparation'
-    | '/arrival-preparation-algarve'
-    | '/booking-management'
     | '/contact'
-    | '/contractor-access-algarve'
     | '/cookie-policy'
     | '/for-agents'
-    | '/holiday-home-care'
     | '/hosting'
     | '/how-it-works'
     | '/i'
-    | '/inspection-checklist'
     | '/llms.txt'
-    | '/plans'
     | '/portal'
     | '/privacy-policy'
-    | '/property-care'
-    | '/property-handover'
-    | '/property-handover-algarve'
     | '/property-management-algarve'
     | '/renovations-interiors-algarve'
     | '/reset-password'
-    | '/second-home-care-algarve'
-    | '/services'
     | '/sitemap.xml'
     | '/stay'
-    | '/storm-property-checks-algarve'
     | '/terms'
     | '/$locale/$'
     | '/about/hugo-goncalves'
-    | '/admin/add-on-payments'
     | '/admin/agent-requests'
     | '/admin/bookings'
     | '/admin/clients'
@@ -947,8 +653,6 @@ export interface FileRouteTypes {
     | '/admin/inspections'
     | '/admin/login'
     | '/admin/properties'
-    | '/admin/services'
-    | '/admin/subscriptions'
     | '/admin/team'
     | '/areas/$area'
     | '/auth/callback'
@@ -957,13 +661,10 @@ export interface FileRouteTypes {
     | '/contact/thank-you'
     | '/oauth/authorize'
     | '/portal/account'
-    | '/portal/add-on-payment-return'
     | '/portal/forgot-password'
     | '/portal/inspections'
     | '/portal/login'
     | '/portal/properties'
-    | '/portal/services'
-    | '/portal/subscriptions'
     | '/$locale/'
     | '/about/'
     | '/admin/'
@@ -976,15 +677,9 @@ export interface FileRouteTypes {
     | '/admin/hosting_/$id'
     | '/admin/inspections_/$id'
     | '/admin/properties_/$id'
-    | '/admin/services_/$id'
-    | '/admin/subscriptions_/$id'
     | '/admin/team_/$id'
     | '/blog/category/$category'
     | '/portal/inspections_/$id'
-    | '/portal/services_/$serviceCode'
-    | '/portal/subscriptions_/$id'
-    | '/portal/subscriptions_/new'
-    | '/portal/services_/requests/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -992,33 +687,20 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   AiAssistantsRoute: typeof AiAssistantsRoute
-  ArrivalPreparationRoute: typeof ArrivalPreparationRoute
-  ArrivalPreparationAlgarveRoute: typeof ArrivalPreparationAlgarveRoute
-  BookingManagementRoute: typeof BookingManagementRoute
   ContactRoute: typeof ContactRouteWithChildren
-  ContractorAccessAlgarveRoute: typeof ContractorAccessAlgarveRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
   ForAgentsRoute: typeof ForAgentsRoute
-  HolidayHomeCareRoute: typeof HolidayHomeCareRoute
   HostingRoute: typeof HostingRoute
   HowItWorksRoute: typeof HowItWorksRoute
   IRoute: typeof IRoute
-  InspectionChecklistRoute: typeof InspectionChecklistRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
-  PlansRoute: typeof PlansRoute
   PortalRoute: typeof PortalRouteWithChildren
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  PropertyCareRoute: typeof PropertyCareRoute
-  PropertyHandoverRoute: typeof PropertyHandoverRoute
-  PropertyHandoverAlgarveRoute: typeof PropertyHandoverAlgarveRoute
   PropertyManagementAlgarveRoute: typeof PropertyManagementAlgarveRoute
   RenovationsInteriorsAlgarveRoute: typeof RenovationsInteriorsAlgarveRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  SecondHomeCareAlgarveRoute: typeof SecondHomeCareAlgarveRoute
-  ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StayRoute: typeof StayRoute
-  StormPropertyChecksAlgarveRoute: typeof StormPropertyChecksAlgarveRoute
   TermsRoute: typeof TermsRoute
   LocaleSplatRoute: typeof LocaleSplatRoute
   AreasAreaRoute: typeof AreasAreaRoute
@@ -1040,13 +722,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/storm-property-checks-algarve': {
-      id: '/storm-property-checks-algarve'
-      path: '/storm-property-checks-algarve'
-      fullPath: '/storm-property-checks-algarve'
-      preLoaderRoute: typeof StormPropertyChecksAlgarveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/stay': {
       id: '/stay'
       path: '/stay'
@@ -1059,20 +734,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/second-home-care-algarve': {
-      id: '/second-home-care-algarve'
-      path: '/second-home-care-algarve'
-      fullPath: '/second-home-care-algarve'
-      preLoaderRoute: typeof SecondHomeCareAlgarveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -1096,27 +757,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PropertyManagementAlgarveRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/property-handover-algarve': {
-      id: '/property-handover-algarve'
-      path: '/property-handover-algarve'
-      fullPath: '/property-handover-algarve'
-      preLoaderRoute: typeof PropertyHandoverAlgarveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/property-handover': {
-      id: '/property-handover'
-      path: '/property-handover'
-      fullPath: '/property-handover'
-      preLoaderRoute: typeof PropertyHandoverRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/property-care': {
-      id: '/property-care'
-      path: '/property-care'
-      fullPath: '/property-care'
-      preLoaderRoute: typeof PropertyCareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy-policy': {
       id: '/privacy-policy'
       path: '/privacy-policy'
@@ -1131,25 +771,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/plans': {
-      id: '/plans'
-      path: '/plans'
-      fullPath: '/plans'
-      preLoaderRoute: typeof PlansRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/llms.txt': {
       id: '/llms.txt'
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inspection-checklist': {
-      id: '/inspection-checklist'
-      path: '/inspection-checklist'
-      fullPath: '/inspection-checklist'
-      preLoaderRoute: typeof InspectionChecklistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/i': {
@@ -1173,13 +799,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HostingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/holiday-home-care': {
-      id: '/holiday-home-care'
-      path: '/holiday-home-care'
-      fullPath: '/holiday-home-care'
-      preLoaderRoute: typeof HolidayHomeCareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/for-agents': {
       id: '/for-agents'
       path: '/for-agents'
@@ -1194,39 +813,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookiePolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contractor-access-algarve': {
-      id: '/contractor-access-algarve'
-      path: '/contractor-access-algarve'
-      fullPath: '/contractor-access-algarve'
-      preLoaderRoute: typeof ContractorAccessAlgarveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/booking-management': {
-      id: '/booking-management'
-      path: '/booking-management'
-      fullPath: '/booking-management'
-      preLoaderRoute: typeof BookingManagementRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/arrival-preparation-algarve': {
-      id: '/arrival-preparation-algarve'
-      path: '/arrival-preparation-algarve'
-      fullPath: '/arrival-preparation-algarve'
-      preLoaderRoute: typeof ArrivalPreparationAlgarveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/arrival-preparation': {
-      id: '/arrival-preparation'
-      path: '/arrival-preparation'
-      fullPath: '/arrival-preparation'
-      preLoaderRoute: typeof ArrivalPreparationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-assistants': {
@@ -1306,20 +897,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/portal/subscriptions': {
-      id: '/portal/subscriptions'
-      path: '/subscriptions'
-      fullPath: '/portal/subscriptions'
-      preLoaderRoute: typeof PortalSubscriptionsRouteImport
-      parentRoute: typeof PortalRoute
-    }
-    '/portal/services': {
-      id: '/portal/services'
-      path: '/services'
-      fullPath: '/portal/services'
-      preLoaderRoute: typeof PortalServicesRouteImport
-      parentRoute: typeof PortalRoute
-    }
     '/portal/properties': {
       id: '/portal/properties'
       path: '/properties'
@@ -1346,13 +923,6 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/portal/forgot-password'
       preLoaderRoute: typeof PortalForgotPasswordRouteImport
-      parentRoute: typeof PortalRoute
-    }
-    '/portal/add-on-payment-return': {
-      id: '/portal/add-on-payment-return'
-      path: '/add-on-payment-return'
-      fullPath: '/portal/add-on-payment-return'
-      preLoaderRoute: typeof PortalAddOnPaymentReturnRouteImport
       parentRoute: typeof PortalRoute
     }
     '/portal/account': {
@@ -1411,20 +981,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTeamRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/subscriptions': {
-      id: '/admin/subscriptions'
-      path: '/subscriptions'
-      fullPath: '/admin/subscriptions'
-      preLoaderRoute: typeof AdminSubscriptionsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/services': {
-      id: '/admin/services'
-      path: '/services'
-      fullPath: '/admin/services'
-      preLoaderRoute: typeof AdminServicesRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/admin/properties': {
       id: '/admin/properties'
       path: '/properties'
@@ -1474,13 +1030,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAgentRequestsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/add-on-payments': {
-      id: '/admin/add-on-payments'
-      path: '/add-on-payments'
-      fullPath: '/admin/add-on-payments'
-      preLoaderRoute: typeof AdminAddOnPaymentsRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/about/hugo-goncalves': {
       id: '/about/hugo-goncalves'
       path: '/hugo-goncalves'
@@ -1494,27 +1043,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/$locale/$'
       preLoaderRoute: typeof LocaleSplatRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/portal/subscriptions_/new': {
-      id: '/portal/subscriptions_/new'
-      path: '/subscriptions/new'
-      fullPath: '/portal/subscriptions/new'
-      preLoaderRoute: typeof PortalSubscriptionsNewRouteImport
-      parentRoute: typeof PortalRoute
-    }
-    '/portal/subscriptions_/$id': {
-      id: '/portal/subscriptions_/$id'
-      path: '/subscriptions/$id'
-      fullPath: '/portal/subscriptions/$id'
-      preLoaderRoute: typeof PortalSubscriptionsIdRouteImport
-      parentRoute: typeof PortalRoute
-    }
-    '/portal/services_/$serviceCode': {
-      id: '/portal/services_/$serviceCode'
-      path: '/services/$serviceCode'
-      fullPath: '/portal/services/$serviceCode'
-      preLoaderRoute: typeof PortalServicesServiceCodeRouteImport
-      parentRoute: typeof PortalRoute
     }
     '/portal/inspections_/$id': {
       id: '/portal/inspections_/$id'
@@ -1535,20 +1063,6 @@ declare module '@tanstack/react-router' {
       path: '/team/$id'
       fullPath: '/admin/team/$id'
       preLoaderRoute: typeof AdminTeamIdRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/subscriptions_/$id': {
-      id: '/admin/subscriptions_/$id'
-      path: '/subscriptions/$id'
-      fullPath: '/admin/subscriptions/$id'
-      preLoaderRoute: typeof AdminSubscriptionsIdRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/services_/$id': {
-      id: '/admin/services_/$id'
-      path: '/services/$id'
-      fullPath: '/admin/services/$id'
-      preLoaderRoute: typeof AdminServicesIdRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/properties_/$id': {
@@ -1586,13 +1100,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBookingsIdRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/portal/services_/requests/$id': {
-      id: '/portal/services_/requests/$id'
-      path: '/services/requests/$id'
-      fullPath: '/portal/services/requests/$id'
-      preLoaderRoute: typeof PortalServicesRequestsIdRouteImport
-      parentRoute: typeof PortalRoute
-    }
   }
 }
 
@@ -1609,7 +1116,6 @@ const AboutRouteChildren: AboutRouteChildren = {
 const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
 
 interface AdminRouteChildren {
-  AdminAddOnPaymentsRoute: typeof AdminAddOnPaymentsRoute
   AdminAgentRequestsRoute: typeof AdminAgentRequestsRoute
   AdminBookingsRoute: typeof AdminBookingsRoute
   AdminClientsRoute: typeof AdminClientsRoute
@@ -1617,8 +1123,6 @@ interface AdminRouteChildren {
   AdminInspectionsRoute: typeof AdminInspectionsRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminPropertiesRoute: typeof AdminPropertiesRoute
-  AdminServicesRoute: typeof AdminServicesRoute
-  AdminSubscriptionsRoute: typeof AdminSubscriptionsRoute
   AdminTeamRoute: typeof AdminTeamRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminBookingsIdRoute: typeof AdminBookingsIdRoute
@@ -1626,13 +1130,10 @@ interface AdminRouteChildren {
   AdminHostingIdRoute: typeof AdminHostingIdRoute
   AdminInspectionsIdRoute: typeof AdminInspectionsIdRoute
   AdminPropertiesIdRoute: typeof AdminPropertiesIdRoute
-  AdminServicesIdRoute: typeof AdminServicesIdRoute
-  AdminSubscriptionsIdRoute: typeof AdminSubscriptionsIdRoute
   AdminTeamIdRoute: typeof AdminTeamIdRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminAddOnPaymentsRoute: AdminAddOnPaymentsRoute,
   AdminAgentRequestsRoute: AdminAgentRequestsRoute,
   AdminBookingsRoute: AdminBookingsRoute,
   AdminClientsRoute: AdminClientsRoute,
@@ -1640,8 +1141,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminInspectionsRoute: AdminInspectionsRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminPropertiesRoute: AdminPropertiesRoute,
-  AdminServicesRoute: AdminServicesRoute,
-  AdminSubscriptionsRoute: AdminSubscriptionsRoute,
   AdminTeamRoute: AdminTeamRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminBookingsIdRoute: AdminBookingsIdRoute,
@@ -1649,8 +1148,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminHostingIdRoute: AdminHostingIdRoute,
   AdminInspectionsIdRoute: AdminInspectionsIdRoute,
   AdminPropertiesIdRoute: AdminPropertiesIdRoute,
-  AdminServicesIdRoute: AdminServicesIdRoute,
-  AdminSubscriptionsIdRoute: AdminSubscriptionsIdRoute,
   AdminTeamIdRoute: AdminTeamIdRoute,
 }
 
@@ -1673,36 +1170,22 @@ const ContactRouteWithChildren =
 
 interface PortalRouteChildren {
   PortalAccountRoute: typeof PortalAccountRoute
-  PortalAddOnPaymentReturnRoute: typeof PortalAddOnPaymentReturnRoute
   PortalForgotPasswordRoute: typeof PortalForgotPasswordRoute
   PortalInspectionsRoute: typeof PortalInspectionsRoute
   PortalLoginRoute: typeof PortalLoginRoute
   PortalPropertiesRoute: typeof PortalPropertiesRoute
-  PortalServicesRoute: typeof PortalServicesRoute
-  PortalSubscriptionsRoute: typeof PortalSubscriptionsRoute
   PortalIndexRoute: typeof PortalIndexRoute
   PortalInspectionsIdRoute: typeof PortalInspectionsIdRoute
-  PortalServicesServiceCodeRoute: typeof PortalServicesServiceCodeRoute
-  PortalSubscriptionsIdRoute: typeof PortalSubscriptionsIdRoute
-  PortalSubscriptionsNewRoute: typeof PortalSubscriptionsNewRoute
-  PortalServicesRequestsIdRoute: typeof PortalServicesRequestsIdRoute
 }
 
 const PortalRouteChildren: PortalRouteChildren = {
   PortalAccountRoute: PortalAccountRoute,
-  PortalAddOnPaymentReturnRoute: PortalAddOnPaymentReturnRoute,
   PortalForgotPasswordRoute: PortalForgotPasswordRoute,
   PortalInspectionsRoute: PortalInspectionsRoute,
   PortalLoginRoute: PortalLoginRoute,
   PortalPropertiesRoute: PortalPropertiesRoute,
-  PortalServicesRoute: PortalServicesRoute,
-  PortalSubscriptionsRoute: PortalSubscriptionsRoute,
   PortalIndexRoute: PortalIndexRoute,
   PortalInspectionsIdRoute: PortalInspectionsIdRoute,
-  PortalServicesServiceCodeRoute: PortalServicesServiceCodeRoute,
-  PortalSubscriptionsIdRoute: PortalSubscriptionsIdRoute,
-  PortalSubscriptionsNewRoute: PortalSubscriptionsNewRoute,
-  PortalServicesRequestsIdRoute: PortalServicesRequestsIdRoute,
 }
 
 const PortalRouteWithChildren =
@@ -1713,33 +1196,20 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   AiAssistantsRoute: AiAssistantsRoute,
-  ArrivalPreparationRoute: ArrivalPreparationRoute,
-  ArrivalPreparationAlgarveRoute: ArrivalPreparationAlgarveRoute,
-  BookingManagementRoute: BookingManagementRoute,
   ContactRoute: ContactRouteWithChildren,
-  ContractorAccessAlgarveRoute: ContractorAccessAlgarveRoute,
   CookiePolicyRoute: CookiePolicyRoute,
   ForAgentsRoute: ForAgentsRoute,
-  HolidayHomeCareRoute: HolidayHomeCareRoute,
   HostingRoute: HostingRoute,
   HowItWorksRoute: HowItWorksRoute,
   IRoute: IRoute,
-  InspectionChecklistRoute: InspectionChecklistRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
-  PlansRoute: PlansRoute,
   PortalRoute: PortalRouteWithChildren,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  PropertyCareRoute: PropertyCareRoute,
-  PropertyHandoverRoute: PropertyHandoverRoute,
-  PropertyHandoverAlgarveRoute: PropertyHandoverAlgarveRoute,
   PropertyManagementAlgarveRoute: PropertyManagementAlgarveRoute,
   RenovationsInteriorsAlgarveRoute: RenovationsInteriorsAlgarveRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  SecondHomeCareAlgarveRoute: SecondHomeCareAlgarveRoute,
-  ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StayRoute: StayRoute,
-  StormPropertyChecksAlgarveRoute: StormPropertyChecksAlgarveRoute,
   TermsRoute: TermsRoute,
   LocaleSplatRoute: LocaleSplatRoute,
   AreasAreaRoute: AreasAreaRoute,

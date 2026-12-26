@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 
-const serviceOptions = ['Private villa management', 'Alojamento Local management', 'Renovations & Interiors', 'Other']
+const serviceOptions = ['Property management', 'Alojamento Local management', 'Renovation works', 'Other']
 
 export function AssessmentDetailsForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -23,7 +23,7 @@ export function AssessmentDetailsForm() {
     <input type="hidden" name="form-name" value="property-assessment-details" />
     <p className="hidden-field"><label>Leave this field empty<input name="bot-field" /></label></p>
     <div className="form-grid two"><label>Email <span aria-hidden="true">*</span><input name="email" type="email" required /></label><label>Property location <span aria-hidden="true">*</span><input name="property_location" required /></label></div>
-    <div className="form-grid two"><label>Approximate size<input name="property_size" /></label><label>Occupancy pattern<input name="occupancy" placeholder="For example, vacant for several months" /></label></div>
+    <div className="form-grid two"><label>Approximate size<input name="property_size" /></label><label>Occupancy pattern<input name="occupancy" placeholder="For example, own use in summer, let the rest of the year" /></label></div>
     <div className="form-grid two"><label>Pool<select name="pool"><option>No</option><option>Yes</option><option>Shared</option></select></label><label>Garden<select name="garden"><option>No</option><option>Yes</option><option>Shared</option></select></label></div>
     <div className="form-grid two"><label>How often do you visit?<input name="visit_frequency" /></label><label>Preferred start date<input name="project_timing" /></label></div>
     <label>Current arrangements<textarea name="current_arrangements" rows={4} /></label>

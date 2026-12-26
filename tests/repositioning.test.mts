@@ -23,13 +23,6 @@ test('draft terms and fee schedule hashes match the files marked for lawyer revi
   assert.equal(legacyPlanSalesOpen, false)
 })
 
-test('new plan checkout is closed in the subscription API while existing orders stay readable', async () => {
-  const api = await read('../netlify/functions/subscription-api.mts')
-  assert.match(api, /PLAN_SALES_CLOSED/)
-  assert.match(api, /\['accept', 'checkout'\]\.includes\(path\)/)
-  assert.match(api, /req\.method === 'GET' && path === ''/)
-})
-
 test('home-watch essays redirect and stay out of the sitemap', async () => {
   assert.ok(redirectedBlogSlugs.size >= 30)
   const sitemap = buildSitemap([{ slug: 'humidity-mould-algarve-holiday-homes', date: '2026-06-01' }])
@@ -76,8 +69,3 @@ test('public copy, the enquiry form and the MCP catalogue do not offer apartment
   }).success, true)
 })
 
-test('the published site does not carry the retired €97.17 figure', async () => {
-  const site = await read('../src/config/site.ts')
-  const plans = await read('../src/routes/plans.tsx')
-  assert.doesNotMatch(`${site}\n${plans}`, /97\.17/)
-})

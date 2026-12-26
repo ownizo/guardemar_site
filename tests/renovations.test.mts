@@ -6,7 +6,7 @@ import { renovationArticles, renovationFormCopy } from '../src/i18n/renovations.
 import { alternatesFor, hasTranslation } from '../src/lib/i18n.ts'
 import { buildSitemap } from '../src/lib/sitemap-document.ts'
 
-test('renovations and interiors is linked and translated in every language', () => {
+test('renovations page is linked and translated in every language', () => {
   const path = pagePaths.renovations
   assert.ok(hasTranslation(path))
   const sitemap = buildSitemap([])

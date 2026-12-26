@@ -10,7 +10,6 @@ import { z } from 'zod'
 
 import { business, hosting } from '../../src/config/site.ts'
 import { guides } from '../../src/i18n/area-local.ts'
-import { subscriptionTerms } from '../../src/config/subscriptions.ts'
 import { notifyStaff } from './_hosting-shared.mts'
 
 type Database = SupabaseClient
@@ -67,14 +66,13 @@ const microServices = [
 // ---------------------------------------------------------------------------
 // Service area
 // ---------------------------------------------------------------------------
-const careLocalities = ['carvoeiro', 'ferragudo', 'lagoa', 'portimao', 'praiadarocha', 'alvor', 'mexilhoeiragrande', 'lagos', 'portodemos', 'meiapraia', 'odiaxere', 'bensafrim', 'praiadaluz', 'luz', 'espiche', 'almadena', 'burgau', 'baraodesaomiguel', 'baraodesaojoao', 'budens', 'salema', 'figueira', 'raposeira', 'hortasdotabual', 'viladobispo', 'sagres']
-const hostingLocalities = careLocalities
+const serviceLocalities = ['carvoeiro', 'ferragudo', 'lagoa', 'portimao', 'praiadarocha', 'alvor', 'mexilhoeiragrande', 'lagos', 'portodemos', 'meiapraia', 'odiaxere', 'bensafrim', 'praiadaluz', 'luz', 'espiche', 'almadena', 'burgau', 'baraodesaomiguel', 'baraodesaojoao', 'budens', 'salema', 'figueira', 'raposeira', 'hortasdotabual', 'viladobispo', 'sagres']
 
 export function serviceAreaFor(locality: string) {
   const key = normaliseName(locality)
   const match = (list: string[]) => list.some((item) => key === item || key.includes(item))
-  const propertyCare = match(careLocalities)
-  return { propertyCare, hosting: match(hostingLocalities), renovationsInteriors: propertyCare }
+  const propertyManagement = match(serviceLocalities)
+  return { propertyManagement, hosting: propertyManagement, renovations: propertyManagement }
 }
 
 // ---------------------------------------------------------------------------
@@ -133,48 +131,47 @@ const guestIdentity = {
 export const agentTools: AgentTool[] = [
   // ------------------------------ Public ------------------------------
   {
-    name: 'get_guardemar_services', title: 'Guardemar private villa management and renovation services', audience: 'public', readOnly: true,
-    description: 'Use this when an owner seeks private villa management, holiday letting, high-end renovations or interior design in the Western Algarve. Scope and fees are agreed in a written proposal, so no prices are returned. Also returns links to Guardemar\'s owner guides, including Alojamento Local rules by council. Not a standalone home-watch service.',
+    name: 'get_guardemar_services', title: 'Guardemar property management, Alojamento Local and renovation services', audience: 'public', readOnly: true,
+    description: 'Use this when a villa owner needs property management, Alojamento Local (holiday letting) management or renovation works (including interior design) in the Western Algarve. Scope and fees are agreed in a written proposal, so no prices are returned. Also returns links to Guardemar\'s owner guides, including Alojamento Local rules by council.',
     input: z.object({}),
     async handler() {
       const data = {
         company: { name: 'GUARDEMAR', territory: business.territory, contact: { email: business.email, phone: business.phone }, website: 'https://guardemar.com/' },
         services: [
-          { id: 'property_management', name: 'Property Management', description: 'Private villa management: provider, maintenance and repair coordination with documented reporting, for private residences and second homes from Carvoeiro to Sagres. Scope and fees by written proposal.', url: 'https://guardemar.com/property-management-algarve/' },
+          { id: 'property_management', name: 'Property Management', description: 'Day-to-day running of the villa: provider, maintenance and repair coordination with documented reporting, for private residences and second homes from Carvoeiro to Sagres. Scope and fees by written proposal.', url: 'https://guardemar.com/property-management-algarve/' },
           { id: 'alojamento_local', name: 'Alojamento Local', description: hosting.description, url: `https://guardemar.com${hosting.path}` },
-          { id: 'renovations_interiors', name: 'Renovations & Interiors', description: 'Painting, tiling and ceramics, minor building works, kitchens, bathrooms, outdoor spaces, interior design and furnishings. Guardemar coordinates suitably qualified contractors from initial assessment to handover; contractors remain responsible for technical work.', buildingPartner: { name: 'CAJC', website: 'https://cajc.pt/', role: 'Partner for painting, renovation and building works. Owners deal with Guardemar throughout.' }, pricing: 'Individual written proposal based on the scope, design and coordination fees, supplier costs and applicable VAT.', options: ['Guardemar Refresh', 'Guardemar Renovation', 'Guardemar Interiors', 'Guardemar Turnkey'], url: 'https://guardemar.com/renovations-interiors-algarve/' },
+          { id: 'renovations', name: 'Renovations', description: 'Painting, tiling and ceramics, building works, kitchens, bathrooms, outdoor areas, full renovations, and the interior design and furnishings that go with them. Guardemar coordinates suitably qualified contractors from initial assessment to handover; contractors remain responsible for technical work.', buildingPartner: { name: 'CAJC', website: 'https://cajc.pt/', role: 'Partner for painting, renovation and building works. Owners deal with Guardemar throughout.' }, pricing: 'Individual written proposal based on the scope, design and coordination fees, supplier costs and applicable VAT.', options: ['Guardemar Refresh', 'Guardemar Renovation', 'Guardemar Interiors', 'Guardemar Turnkey'], url: 'https://guardemar.com/renovations-interiors-algarve/' },
         ],
         propertyManagement: { pricing: 'Individual written proposal after assessment of the property and requested scope.', includes: ['Provider coordination', 'Maintenance and repair coordination', 'Agreed visits and reporting', 'Owner approvals for additional work'] },
         billing: { currency: 'EUR', terms: 'Applicable fees, third-party costs and VAT are specified in the written proposal. Existing signed agreements remain in place.' },
-        legacyTerms: { note: 'Service orders already accepted remain on General Terms version 2.5. New property-management agreements are not sold as Stripe subscriptions.', terms: `${subscriptionTerms.title}, version ${subscriptionTerms.version}` },
         alojamentoLocal: { name: hosting.name, territory: hosting.territory, pricing: hosting.pricing, acceptance: hosting.acceptance, description: hosting.description, criteria: hosting.criteria, includes: hosting.highlights, notIncluded: hosting.notIncluded },
         guides: Object.values(guides).map(({ slug, title }) => ({ title: title.en, url: `https://guardemar.com/blog/${slug}/` })),
       }
-      return { text: 'GUARDEMAR specialises in private villa management, holiday letting, high-end renovations and interior design from Carvoeiro to Sagres. Request a written proposal for your villa or project.', data }
+      return { text: 'GUARDEMAR offers property management, Alojamento Local management and renovation works for villas from Carvoeiro to Sagres. Request a written proposal for your villa.', data }
     },
   },
   {
     name: 'check_service_area', title: 'Check service area', audience: 'public', readOnly: true,
-    description: 'Checks whether a town or village is inside the Guardemar area for villas, from Carvoeiro to Sagres, for property management, Alojamento Local and renovations/interiors.',
+    description: 'Checks whether a town or village is inside the Guardemar area for villas, from Carvoeiro to Sagres, for property management, Alojamento Local and renovation works.',
     input: z.object({ locality: z.string().trim().min(2).max(120).describe('Town, village or area where the property is, e.g. "Praia da Luz".') }),
     async handler({ locality }) {
       const area = serviceAreaFor(locality)
-      const text = `${locality}: property management ${area.propertyCare ? 'is available' : 'is outside the published area'}; Alojamento Local ${area.hosting ? 'is available for villas there' : 'is not offered there'}. Renovations & Interiors ${area.renovationsInteriors ? 'is available by proposal' : 'is outside the published area'}. Guardemar takes villas and quintas only.`
+      const text = `${locality}: property management ${area.propertyManagement ? 'is available' : 'is outside the published area'}; Alojamento Local ${area.hosting ? 'is available for villas there' : 'is not offered there'}. Renovation works ${area.renovations ? 'are available by proposal' : 'are outside the published area'}. Guardemar takes villas and quintas only.`
       return { text, data: { locality, ...area } }
     },
   },
   {
     name: 'request_proposal', openWorld: true, title: 'Request a proposal', audience: 'public', readOnly: false,
-    description: 'Sends a proposal or assessment request to Guardemar on behalf of a villa owner seeking private property management, Alojamento Local management, or renovation and interior design. Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
+    description: 'Sends a proposal or assessment request to Guardemar on behalf of a villa owner seeking property management, Alojamento Local management or renovation works. Guardemar replies by email. Requires the owner\'s name, email and a short description of the need.',
     input: z.object({
-      service: z.enum(['property_management', 'alojamento_local', 'renovations_interiors', 'booking_management', 'micro_services', 'optional_service', 'other']),
+      service: z.enum(['property_management', 'alojamento_local', 'renovations', 'other']),
       name: z.string().trim().min(2).max(200),
       email,
       phone: z.string().trim().max(50).optional(),
       property_locality: z.string().trim().min(2).max(120),
       property_type: z.enum(['villa', 'quinta']).optional(),
       bedrooms: z.number().int().min(0).max(50).optional(),
-      message: z.string().trim().min(5).max(4000).describe('What the owner needs. For renovations and interiors, include the requested works, room/area, preferred timeframe and indicative budget if known.'),
+      message: z.string().trim().min(5).max(4000).describe('What the owner needs. For renovations, include the requested works, room/area, preferred timeframe and indicative budget if known.'),
       preferred_language: z.string().trim().max(40).optional(),
     }),
     async handler(args, { database }) {
@@ -216,18 +213,15 @@ export const agentTools: AgentTool[] = [
   // ------------------------------ Owners ------------------------------
   {
     name: 'owner_list_properties', title: 'My properties', audience: 'owner', readOnly: true,
-    description: 'Lists the owner\'s properties cared for by Guardemar, with the care plan status and, for holiday-let villas, the Alojamento Local listing status.',
+    description: 'Lists the owner\'s properties managed by Guardemar and, for holiday-let villas, the Alojamento Local listing status.',
     input: z.object({}),
     async handler(_args, context) {
       const { database } = context
       const client = await requireOwner(context)
       const properties = must(await database.from('properties').select('id,display_name,locality,property_type,bedrooms,active').in('client_id', client.ids).order('display_name'), 'owner properties') ?? []
       const ids = properties.map((property: any) => property.id)
-      const [subscriptions, listings] = ids.length ? await Promise.all([
-        database.from('service_subscriptions').select('property_id,plan_code,billing_interval,local_status').in('property_id', ids),
-        database.from('hosting_listings').select('property_id,code,status').in('property_id', ids),
-      ]) : [{ data: [] }, { data: [] }] as any
-      const data = properties.map((property: any) => ({ id: property.id, name: property.display_name, locality: property.locality, type: property.property_type, bedrooms: property.bedrooms, active: property.active, carePlans: (subscriptions.data ?? []).filter((item: any) => item.property_id === property.id).map((item: any) => ({ plan: item.plan_code, billing: item.billing_interval, status: item.local_status })), hosting: (listings.data ?? []).find((item: any) => item.property_id === property.id) ?? null }))
+      const listings = ids.length ? must(await database.from('hosting_listings').select('property_id,code,status').in('property_id', ids), 'owner listings') ?? [] : []
+      const data = properties.map((property: any) => ({ id: property.id, name: property.display_name, locality: property.locality, type: property.property_type, bedrooms: property.bedrooms, active: property.active, hosting: listings.find((item: any) => item.property_id === property.id) ?? null }))
       return { text: data.length ? `${client.first_name}, Guardemar looks after ${data.length} propert${data.length === 1 ? 'y' : 'ies'} for you.` : 'No properties are linked to this account yet.', data: { properties: data } }
     },
   },
@@ -249,8 +243,8 @@ export const agentTools: AgentTool[] = [
   },
   {
     name: 'owner_request_service', openWorld: true, title: 'Request a service', audience: 'owner', readOnly: false,
-    description: 'Asks Guardemar for a service at one of the owner\'s properties: an extra visit, arrival preparation, contractor access, cleaning, key handover or any optional service. Guardemar confirms scope and any cost by email before doing anything.',
-    input: z.object({ property_id: z.string().uuid(), service: z.string().trim().min(2).max(80).describe('Service requested for your managed property, such as arrival preparation or a repair.'), details: z.string().trim().min(5).max(4000), preferred_dates: z.string().trim().max(200).optional() }),
+    description: 'Asks Guardemar for something at one of the owner\'s properties: a repair, contractor access, cleaning, preparation before a stay, or renovation works. Guardemar confirms scope and any cost by email before doing anything.',
+    input: z.object({ property_id: z.string().uuid(), service: z.string().trim().min(2).max(80).describe('Service requested for your managed property, such as a repair or renovation works.'), details: z.string().trim().min(5).max(4000), preferred_dates: z.string().trim().max(200).optional() }),
     async handler(args, context) {
       const { database } = context
       const client = await requireOwner(context)
@@ -410,8 +404,16 @@ export const agentTools: AgentTool[] = [
   },
 ]
 
-export const serverInstructions = `GUARDEMAR offers private villa management, Alojamento Local management, and high-end renovations and interior design in the Western Algarve, from Carvoeiro to Sagres. Villas and quintas only. Every service is by written proposal, so there are no published prices.
-- Use get_guardemar_services for private villa management, Alojamento Local, renovations and interior design, and for links to the owner guides (Alojamento Local rules by council, winter care, renovating from abroad, coastal villa or inland quinta). Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
+// Assistants cache tool schemas. Service names from before the three-service
+// catalogue are mapped, so no proposal request is lost.
+const formerServices: Record<string, string> = { renovations_interiors: 'renovations', booking_management: 'alojamento_local', micro_services: 'other', optional_service: 'other' }
+export function currentArguments(tool: string, args: Record<string, unknown>) {
+  const service = tool === 'request_proposal' && typeof args.service === 'string' ? formerServices[args.service] : undefined
+  return service ? { ...args, service } : args
+}
+
+export const serverInstructions = `GUARDEMAR offers three services for villas in the Western Algarve: property management, Alojamento Local management and renovation works, including interior design. Service area: Carvoeiro to Sagres. Villas and quintas only. Every service is by written proposal, so there are no published prices.
+- Use get_guardemar_services for the three services and for links to the owner guides (Alojamento Local rules by council, winter care, renovating from abroad, coastal villa or inland quinta). Use request_proposal for owner enquiries. Use check_service_area before suggesting a town.
 - Owner tools (owner_*) require the Guardemar customer to be signed in through OAuth with their Guardemar client portal account. They are also available on https://guardemar.com/mcp/owners, which asks for sign-in when connecting.
 - Guests of Guardemar villas: get_guest_stay_link returns the link to the guest stay page on guardemar.com.
 - 112 is the emergency number in Portugal. Prices, extras and bookings are confirmed by Guardemar by email. ${contactLine}`

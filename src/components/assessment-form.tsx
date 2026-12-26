@@ -29,7 +29,7 @@ export function AssessmentForm({ locale = 'en', renovation = false, compact = fa
     submissionId.current ||= crypto.randomUUID()
     startedAt.current ||= Date.now()
     // The general form has no project type; the server requires one for renovation enquiries.
-    if (!renovation && formData.get('services') === 'Renovations & Interiors') formData.set('project_type', 'Undecided')
+    if (!renovation && formData.get('services') === 'Renovation works') formData.set('project_type', 'Undecided')
     formData.set('submission_id', submissionId.current)
     formData.set('started_at', String(startedAt.current))
     formData.set('source_page', currentUrl.href)
@@ -55,7 +55,7 @@ export function AssessmentForm({ locale = 'en', renovation = false, compact = fa
     <input type="hidden" name="form-name" value="property-assessment" />
     <input type="hidden" name="subject" value={renovation ? "New Guardemar renovation enquiry" : "New Guardemar property assessment enquiry"} />
     <input type="hidden" name="locale" value={locale} />
-    {renovation && <input type="hidden" name="services" value="Renovations & Interiors" />}
+    {renovation && <input type="hidden" name="services" value="Renovation works" />}
     <p className="hidden-field"><label>Leave this field empty<input name="bot-field" /></label></p>
     <p className="required-note"><span aria-hidden="true">*</span> {labels.required}</p>
     <div className="form-grid two">

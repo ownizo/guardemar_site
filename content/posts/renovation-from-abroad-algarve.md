@@ -60,4 +60,4 @@ If you plan to let the house afterwards, check the [Alojamento Local rules for y
 
 ## Where Guardemar fits
 
-Through [Guardemar Renovations & Interiors](/renovations-interiors-algarve/), we coordinate projects from the first visit to handover: qualified contractors, written estimates for your approval, scheduling, progress photographs and a final visual review. The contractors remain responsible for their technical work. [Tell us about your project](/contact/) before you accept the first quote.
+Through [Guardemar’s renovation service](/renovations-interiors-algarve/), we coordinate projects from the first visit to handover: qualified contractors, written estimates for your approval, scheduling, progress photographs and a final visual review. The contractors remain responsible for their technical work. [Tell us about your project](/contact/) before you accept the first quote.

@@ -482,13 +482,13 @@
 
 [[redirects]]
   from = "/nl/plans"
-  to = "/plans/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/nl/plans/"
-  to = "/plans/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
@@ -614,13 +614,13 @@
 
 [[redirects]]
   from = "/blog/how-often-inspect-empty-property-portugal"
-  to = "/plans/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/how-often-inspect-empty-property-portugal/"
-  to = "/plans/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
@@ -818,13 +818,13 @@
 
 [[redirects]]
   from = "/blog/mail-bins-deliveries-empty-home"
-  to = "/services/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/mail-bins-deliveries-empty-home/"
-  to = "/services/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
@@ -842,13 +842,13 @@
 
 [[redirects]]
   from = "/blog/property-management-cost-algarve"
-  to = "/plans/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/property-management-cost-algarve/"
-  to = "/plans/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 
@@ -927,6 +927,354 @@
 [[redirects]]
   from = "/blog/privacy-discretion-significant-homes-algarve"
   to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plans"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plans/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/plans"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/plans/"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/services"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt/services/"
+  to = "/pt/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/plans"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/plans/"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/services"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/services/"
+  to = "/fr/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/plans"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/plans/"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/services"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/services/"
+  to = "/de/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/alarm-monitoring-algarve-what-happens"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/alarm-monitoring-algarve-what-happens/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/electricity-water-empty-holiday-home"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/electricity-water-empty-holiday-home/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/heatwaves-closed-algarve-homes"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/heatwaves-closed-algarve-homes/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/irrigation-gardens-long-absence-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/irrigation-gardens-long-absence-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/leaving-car-portugal-while-abroad"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/leaving-car-portugal-while-abroad/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/leaving-pool-while-away-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/leaving-pool-while-away-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/pest-signs-empty-algarve-home"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/pest-signs-empty-algarve-home/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/power-cuts-tripped-breakers-empty-algarve-home"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/power-cuts-tripped-breakers-empty-algarve-home/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/preparing-algarve-home-before-arrival"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/preparing-algarve-home-before-arrival/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/vehicle-checks-between-visits-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/vehicle-checks-between-visits-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-check-after-storm-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-check-after-storm-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/burst-pipe-leak-while-away-algarve"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/burst-pipe-leak-while-away-algarve/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/family-guests-using-holiday-home"
+  to = "/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/family-guests-using-holiday-home/"
+  to = "/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/holiday-home-insurance-portugal-what-is-covered"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/holiday-home-insurance-portugal-what-is-covered/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/questions-to-ask-insurer-second-home-portugal"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/questions-to-ask-insurer-second-home-portugal/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/insurance-holiday-let-villa-portugal"
+  to = "/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/insurance-holiday-let-villa-portugal/"
+  to = "/hosting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/storm-damage-claims-algarve-practical-sequence"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/storm-damage-claims-algarve-practical-sequence/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/water-damage-claims-documenting-algarve-home"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/water-damage-claims-documenting-algarve-home/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/cctv-algarve-home-portuguese-law"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/cctv-algarve-home-portuguese-law/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/keeping-home-presentable-while-for-sale"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/keeping-home-presentable-while-for-sale/"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/buying-holiday-home-portugal-post-completion-checklist"
+  to = "/property-management-algarve/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/buying-holiday-home-portugal-post-completion-checklist/"
+  to = "/property-management-algarve/"
   status = 301
   force = true
 

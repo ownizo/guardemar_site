@@ -4,7 +4,6 @@ import test from 'node:test'
 
 import { areas, business } from '../src/config/site.ts'
 import { areaGuides, areaLocal, guides, renovationGuides } from '../src/i18n/area-local.ts'
-import { archivedEditorialSlugs } from '../src/lib/editorial-policy.ts'
 import { translatedSlugs } from '../src/lib/public-paths.ts'
 import { publicRedirect } from '../src/lib/public-redirects.ts'
 
@@ -19,16 +18,13 @@ test('area and renovation guides point to live, indexed posts', () => {
   for (const key of [...renovationGuides, ...Object.keys(areas).flatMap((slug) => [...areaGuides(slug)])]) {
     const { slug } = guides[key]
     assert.ok(posts.has(slug), slug)
-    assert.ok(!archivedEditorialSlugs.has(slug), slug)
     assert.equal(publicRedirect(`/blog/${slug}/`), null)
   }
 })
 
-const unlistedPages = new Set(['plans', 'services', 'booking-management', 'property-handover-algarve', 'arrival-preparation-algarve', 'storm-property-checks-algarve', 'contractor-access-algarve', 'inspection-checklist'])
-
-test('listed posts never link to a redirect, an archived post or a noindex page, or sell retired services', () => {
+test('listed posts never link to a redirect or a missing page, or sell retired services', () => {
   for (const [slug, source] of posts) {
-    if (archivedEditorialSlugs.has(slug) || publicRedirect(`/blog/${slug}/`)) continue
+    if (publicRedirect(`/blog/${slug}/`)) continue
     assert.doesNotMatch(source, /home.watch|CARE\+|CARE plan|GUARDEMAR HOSTING|holiday home checks/i, slug)
     for (const [, path] of source.matchAll(/\]\((\/[^)]*)\)/g)) {
       assert.ok(path.endsWith('/'), `${slug}: ${path}`)
@@ -36,9 +32,8 @@ test('listed posts never link to a redirect, an archived post or a noindex page,
       const bare = path.slice(1, -1)
       if (bare.startsWith('blog/')) {
         assert.ok(posts.has(bare.slice(5)), `${slug}: ${path}`)
-        assert.ok(!archivedEditorialSlugs.has(bare.slice(5)), `${slug}: ${path}`)
       } else if (bare.startsWith('areas/')) assert.ok(bare.slice(6) in areas, `${slug}: ${path}`)
-      else assert.ok((translatedSlugs as readonly string[]).includes(bare) && !unlistedPages.has(bare), `${slug}: ${path}`)
+      else assert.ok((translatedSlugs as readonly string[]).includes(bare), `${slug}: ${path}`)
     }
   }
 })

@@ -177,7 +177,7 @@ test('renovation contact requests include project scope, budget and timing in th
     sendConfirmation: async (message) => { confirmations.push(message) },
   })
   const response = await handler(request(validBody({
-    services: ['Renovations & Interiors'],
+    services: ['Renovation works'],
     project_type: 'Turnkey',
     property_size: '180 m²',
     project_timing: 'May 2027',
@@ -187,7 +187,7 @@ test('renovation contact requests include project scope, budget and timing in th
   assert.equal(response.status, 200)
   assert.equal(notifications[0].subject, 'New Guardemar renovation enquiry — Lagos')
   for (const value of ['Turnkey', '180 m²', 'May 2027', '€25,000', 'Paint the villa']) assert.ok(String(notifications[0].text).includes(value))
-  assert.match(String(confirmations[0].text), /renovation and interior design project/)
+  assert.match(String(confirmations[0].text), /renovation project/)
 })
 
 test('renovation requests require a project type and description', async () => {
@@ -196,7 +196,7 @@ test('renovation requests require a project type and description', async () => {
     sendNotification: async () => assert.fail('invalid request must not send'),
     sendConfirmation: async () => assert.fail('invalid request must not send'),
   })
-  const response = await handler(request(validBody({ services: ['Renovations & Interiors'], project_type: '', message: '' })))
+  const response = await handler(request(validBody({ services: ['Renovation works'], project_type: '', message: '' })))
   assert.equal(response.status, 400)
 })
 
@@ -204,7 +204,7 @@ test('the short page form is accepted without a property type and confirmed in t
   const confirmations: Array<Record<string, unknown>> = []
   const handler = createContactHandler({ now: () => now, sendNotification: async () => {}, sendConfirmation: async (message) => { confirmations.push(message) } })
   for (const [locale, subject] of [['pt', /Recebemos o seu pedido/], ['fr', /bien reçu/], ['de', /eingegangen/], ['xx', /We've received/]] as const) {
-    const response = await handler(request(validBody({ locale, property_type: '', services: ['Private villa management'] })))
+    const response = await handler(request(validBody({ locale, property_type: '', services: ['Property management'] })))
     assert.equal(response.status, 200)
     assert.match(String(confirmations.at(-1)!.subject), subject)
   }
@@ -212,6 +212,6 @@ test('the short page form is accepted without a property type and confirmed in t
 
 test('the short page form accepts a renovation enquiry with an undecided project type', async () => {
   const handler = createContactHandler({ now: () => now, sendNotification: async () => {}, sendConfirmation: async () => {} })
-  const response = await handler(request(validBody({ property_type: '', services: ['Renovations & Interiors'], project_type: 'Undecided', message: 'New kitchen' })))
+  const response = await handler(request(validBody({ property_type: '', services: ['Renovation works'], project_type: 'Undecided', message: 'New kitchen' })))
   assert.equal(response.status, 200)
 })

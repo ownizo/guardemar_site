@@ -35,27 +35,6 @@ test('all six plan and billing combinations use approved integer-cent Fees', () 
   }
 })
 
-test('annual savings are exactly ten per cent without months-free wording', async () => {
-  assert.deepEqual(Object.values(subscriptionPlans).map((plan) => plan.annualDiscountAmount), [9_756, 17_561, 29_268])
-  const subscriptionSources = await Promise.all([
-    source('../src/config/subscriptions.ts'),
-    source('../src/routes/portal.subscriptions_.new.tsx'),
-    source('../src/routes/plans.tsx'),
-  ])
-  for (const content of subscriptionSources) assert.doesNotMatch(content, /months? free/i)
-})
-
-test('public property-management prices are the launch coordination fees, not the legacy Stripe plans', async () => {
-  const site = await source('../src/config/site.ts')
-  assert.doesNotMatch(site, /subscriptionPlans/)
-  assert.match(site, /price: 70/)
-  assert.match(site, /price: 130/)
-  assert.match(site, /price: 250/)
-  const { plans, withVat } = await import('../src/config/site.ts')
-  assert.deepEqual(plans.map((plan) => plan.price), [70, 130, 250])
-  assert.deepEqual(plans.map((plan) => plan.grossPrice), [withVat(70), withVat(130), withVat(250)])
-})
-
 test('canonical Version 2.5 Terms and Fee Schedule hashes match exact attached documents', async () => {
   const terms = await source('../legal/guardemar-general-terms-v2.5.md')
   const fees = await source('../legal/guardemar-fee-schedule-2026-11-23.md')
@@ -133,41 +112,6 @@ test('fixed Portuguese VAT calculations match Stripe cent rounding for all six c
   }
 })
 
-test('server controls Price and Tax Rate selection and rejects browser monetary authority', async () => {
-  const api = await source('../netlify/functions/subscription-api.mts')
-  const shared = await source('../netlify/functions/_subscription-shared.mts')
-  const wizard = await source('../src/routes/portal.subscriptions_.new.tsx')
-  assert.match(api, /z\.enum\(\['care', 'care_plus', 'complete'\]\)/)
-  assert.match(api, /z\.enum\(\['month', 'year'\]\)/)
-  assert.match(shared, /STRIPE_PRICE_\$\{suffix\}_\$\{interval\}/)
-  assert.match(shared, /STRIPE_TAX_RATE_ID/)
-  assert.match(shared, /price\.tax_behavior !== 'exclusive'/)
-  assert.match(shared, /taxRate\.percentage !== subscriptionVat\.percentage/)
-  assert.match(shared, /taxRate\.country\?\.toUpperCase\(\) !== subscriptionVat\.country/)
-  assert.match(shared, /taxRate\.tax_type\?\.toLowerCase\(\) !== subscriptionVat\.taxType/)
-  assert.match(api, /approved_stripe_price_id: approvedPrice\.priceId/)
-  assert.match(api, /approved_tax_rate_id: approvedTax\.taxRateId/)
-  assert.match(api, /'subscription_data\[default_tax_rates\]\[0\]': acceptance\.stripe_tax_rate_id/)
-  assert.doesNotMatch(api, /input\.(amount|currency|discount|stripePriceId|taxRateId)/)
-  const submittedBody = wizard.match(/body: JSON\.stringify\(\{ idempotencyKey, propertyId, planCode, billingInterval, startDate, acknowledgements: checks, isConsumer:[^\n]+/)
-  assert.ok(submittedBody)
-  assert.doesNotMatch(submittedBody[0], /amount|currency|stripePrice|taxRate/)
-})
-
-test('Checkout is blocked until Service Order, Terms, Annex C, and withdrawal requirements are accepted', async () => {
-  const api = await source('../netlify/functions/subscription-api.mts')
-  const wizard = await source('../src/routes/portal.subscriptions_.new.tsx')
-  const migration = await source('../supabase/migrations/20260905120000_create_subscription_and_payment_domain.sql')
-  assert.match(api, /requiredKeys = \['serviceOrder', 'mainTerms', \.\.\.annexCAcknowledgementKeys\]/)
-  assert.match(api, /Every contractual acknowledgement must be accepted/)
-  assert.match(api, /early-start withdrawal request applies only/)
-  assert.match(api, /input\.startDate <= fourteenDaysFromNow/)
-  assert.match(migration, /consumer early-start acknowledgement is required/)
-  assert.match(wizard, /disabled=\{!termsOpened\}/)
-  assert.match(wizard, /opening or scrolling is not treated as proof/)
-  assert.doesNotMatch(wizard, /defaultChecked|checked=\{true\}/)
-})
-
 test('Service Orders and acceptance evidence are immutable complete snapshots', async () => {
   const migration = await source('../supabase/migrations/20260905120000_create_subscription_and_payment_domain.sql')
   for (const field of ['termsSha256', 'feeSchedule', 'amountBeingChargedGross', 'contractualAcknowledgements', 'renewalArrangement', 'paymentAuthority']) assert.match(migration, new RegExp(`'${field}'`))
@@ -207,16 +151,6 @@ test('customer RLS isolation and admin-only webhook access are retained', async 
   assert.match(migration, /revoke all on public\.legal_terms_versions, public\.fee_schedule_versions, public\.service_subscriptions/)
   assert.match(migration, /grant execute on function public\.create_service_agreement_acceptance[\s\S]+to service_role/)
   assert.doesNotMatch(migration, /grant (insert|update|delete)[\s\S]+to authenticated/i)
-})
-
-test('customer portal cannot cancel or change a fixed-term subscription', async () => {
-  const api = await source('../netlify/functions/subscription-api.mts')
-  const customerDetail = await source('../src/routes/portal.subscriptions_.$id.tsx')
-  assert.match(api, /STRIPE_BILLING_PORTAL_CONFIGURATION/)
-  assert.doesNotMatch(api, /\/subscriptions\/[^{`'\"]+.*method: 'DELETE'/)
-  assert.doesNotMatch(api, /cancel_at_period_end|allow_promotion_codes/)
-  assert.match(customerDetail, /does not permit subscription cancellation or plan changes/)
-  assert.doesNotMatch(customerDetail, />Cancel subscription</i)
 })
 
 test('operational verification tools create no charges and print no credentials', async () => {

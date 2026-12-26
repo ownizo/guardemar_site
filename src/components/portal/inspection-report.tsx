@@ -90,7 +90,7 @@ export function InspectionReport({ report, preview = false }: { report: ClientIn
 
   return <article className="inspection-report">
     {preview && <div className="preview-ribbon">Client preview — unpublished</div>}
-    <header className="report-header"><p className="private-eyebrow">GUARDEMAR · Property inspection</p><h2>{report.property.display_name}</h2><p>{report.property.locality} · {new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(report.scheduled_for))}</p><div className="report-overall"><span>Overall condition</span><StatusMark status={report.overall_condition} /></div></header>
+    <header className="report-header"><p className="private-eyebrow">GUARDEMAR · Property visit</p><h2>{report.property.display_name}</h2><p>{report.property.locality} · {new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(report.scheduled_for))}</p><div className="report-overall"><span>Overall condition</span><StatusMark status={report.overall_condition} /></div></header>
     {report.inspector && <section className="report-inspector">{report.inspector.profile_photo_path && !preview && <AuthorisedImage path={`${report.id}/inspector/display`} alt={report.inspector.display_name} />}<div><span>Inspected by</span><strong>{report.inspector.display_name}</strong><small>{report.inspector.role_title}</small></div></section>}
     <div className="report-areas">{report.areas.map((area) => <section className="report-area" key={area.id}><div className="report-area-heading"><div><small>{area.area_type}</small><h3>{area.custom_label}</h3></div><StatusMark status={area.status} /></div>
       <div className="report-items">{area.items.map((item) => <div className="report-item" key={item.id}><div><strong>{item.label}</strong>{item.observation && <p>{item.observation}</p>}{item.recommendation && <p><b>Recommendation:</b> {item.recommendation}</p>}</div><StatusMark status={item.status} /></div>)}</div>
@@ -105,7 +105,7 @@ export function InspectionReport({ report, preview = false }: { report: ClientIn
         </button>{item.caption && <figcaption>{item.caption}</figcaption>}<button className="photo-download" type="button" onClick={() => { void (isVideo ? downloadSignedMedia('inspection-photos', item.storage_path, `Guardemar-video-${item.id}.mp4`) : downloadPortalFile(`${report.id}/media/${item.id}/download`)) }}><Download />Download {isVideo ? 'video' : 'photo'}</button></figure>
       })}</div>}
     </section>)}</div>
-    {report.client_summary && <footer className="report-summary"><p className="private-eyebrow">Final Guardemar summary</p><p>{report.client_summary}</p><small>Guardemar provides visual property-care inspections. Specialist concerns may require assessment by a qualified third party.</small></footer>}
+    {report.client_summary && <footer className="report-summary"><p className="private-eyebrow">Final Guardemar summary</p><p>{report.client_summary}</p><small>Management visits are visual. Specialist concerns may require assessment by a qualified third party.</small></footer>}
     {selectedIndex !== null && <MediaLightbox report={report} entries={media} selectedIndex={selectedIndex} onSelect={setSelectedIndex} onClose={() => setSelectedIndex(null)} />}
   </article>
 }

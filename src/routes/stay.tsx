@@ -5,7 +5,7 @@ import { type FormEvent, useState } from 'react'
 import { PrivatePageFrame } from '@/components/portal/auth'
 import { business } from '@/config/site'
 
-// Guest stay page for villas managed by GUARDEMAR HOSTING. Guests sign in here with the
+// Guest stay page for villas managed by GUARDEMAR. Guests sign in here with the
 // booking access code and surname, so these details never pass through an AI assistant.
 export const Route = createFileRoute('/stay')({
   head: () => ({ meta: [{ title: 'Your stay | GUARDEMAR' }, { name: 'robots', content: 'noindex, nofollow' }] }),
@@ -63,7 +63,7 @@ function StayPage() {
   if (!data) return <PrivatePageFrame>
     <section className="auth-card" aria-labelledby="stay-title">
       <div className="auth-emblem"><KeyRound aria-hidden="true" /></div>
-      <p className="private-eyebrow">GUARDEMAR HOSTING · Your stay</p>
+      <p className="private-eyebrow">GUARDEMAR · Your stay</p>
       <h1 id="stay-title">Open your stay</h1>
       <p>Enter the access code Guardemar sent you and the surname on your booking.</p>
       <form className="private-form" onSubmit={open}>
@@ -79,7 +79,7 @@ function StayPage() {
   const { stay, guide } = data
   return <PrivatePageFrame>
     <section className="auth-card stay-card" aria-labelledby="stay-title">
-      <p className="private-eyebrow">GUARDEMAR HOSTING · Your stay</p>
+      <p className="private-eyebrow">GUARDEMAR · Your stay</p>
       <h1 id="stay-title">{stay.guestName ? `Welcome, ${stay.guestName}` : 'Welcome'} — {stay.property}</h1>
       <p>{stay.area} · {formatDate(stay.arrival)} → {formatDate(stay.departure)} · {stay.nights} nights</p>
       <p><strong>Check-in</strong> from {stay.checkInFrom}, in person with Guardemar{stay.expectedArrivalTime ? ` (your arrival time: ${stay.expectedArrivalTime})` : ''}. <strong>Check-out</strong> by {stay.checkOutBy}.</p>

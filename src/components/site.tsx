@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, Camera, CircleAlert, ClipboardCheck, Clock3, Home, LockKeyhole, MessageCircle, PaintRoller } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, LockKeyhole, MessageCircle, PaintRoller } from 'lucide-react'
 import type { ReactNode, Ref } from 'react'
 
 import { AssessmentForm } from '@/components/assessment-form'
@@ -37,11 +37,9 @@ export function AssessmentCta({ title, locale = 'en', service, location }: { tit
   return <section className="assessment-cta" id="enquiry"><div className="shell enquiry-grid"><div><p className="eyebrow">{ui.ctaEyebrow}</p><h2>{title ?? ui.ctaTitle}</h2><p>{ui.ctaText}</p><div className="button-row"><ButtonLink href={whatsappHref(catalogue(locale).chrome.whatsappMessage)} variant="text" parameters={{ page_language: locale }}>{ui.ctaWhatsapp} <ArrowRight size={16} /></ButtonLink></div></div><AssessmentForm locale={locale} compact defaultService={service} defaultLocation={location} /></div></section>
 }
 
-export function ReportPreview() { return <div className="report-card"><div className="report-top"><div><span>GUARDEMAR</span><strong>Property Visit Report</strong></div><span className="status-good">Good</span></div><div className="report-property"><div><span>Location</span><strong>Lagos · Villa</strong></div><div><span>Inspection</span><strong>04 September 2026 · 10:12</strong></div></div><div className="report-meta"><span><Clock3 size={14} /> Scheduled inspection</span><span><Camera size={14} /> 17 photographs</span></div><div className="report-row"><span>Security & access</span><strong className="status-good">Good</strong></div><div className="report-row"><span>Water & plumbing</span><strong className="status-attention">Attention</strong></div><div className="report-row"><span>Humidity</span><strong>61%</strong></div><div className="report-row"><span>Electrical</span><strong className="status-good">Good</strong></div><div className="report-row"><span>Pool</span><strong className="status-good">Good</strong></div><div className="report-row"><span>Garden</span><strong className="status-attention">Attention</strong></div><div className="report-observation"><CircleAlert size={18} /><div><strong>Observation</strong><p>Minor moisture detected beneath kitchen sink.</p><strong>Recommended action</strong><p>Owner informed. Plumbing inspection recommended.</p></div></div><div className="report-images" aria-label="Example report photographs"><span /><span /><span /></div></div> }
-
 export function AuthorCard({ compact = false, showPhoto = false }: { compact?: boolean; showPhoto?: boolean }) { return <aside className={`author-card ${compact ? 'compact' : ''}`}>{showPhoto ? <img className="author-photo" src="/hugo-goncalves.webp" alt="Hugo Gonçalves, founder of Guardemar" width="792" height="1056" loading="lazy" /> : <div className="author-monogram" aria-hidden="true">HG</div>}<div><p className="eyebrow">Written by</p><h2>{founder.name}</h2><strong>{founder.role}</strong><p>{founder.shortBio}</p><a href="/about/hugo-goncalves/">Read about Hugo <ArrowRight size={15} /></a></div></aside> }
 
-// FAQPage schema is emitted only where the full FAQ lives (the plans page),
+// FAQPage schema is emitted only where the full FAQ lives (the service pages),
 // so the same questions are not marked up on many URLs.
 export function FAQSection({ limit, items = faqs, withSchema = false, locale = 'en' }: { limit?: number; items?: ReadonlyArray<readonly [string, string]>; withSchema?: boolean; locale?: Locale }) {
   const visible = limit ? items.slice(0, limit) : items
@@ -55,13 +53,5 @@ export function TrustSection({ locale = 'en' }: { locale?: Locale }) {
   const ui = uiCopy(locale)
   return <section className="section trust-section"><div className="shell"><PageIntro eyebrow={ui.trustEyebrow} title={ui.trustTitle} text={ui.trustText} /><div className="trust-detail-grid">{ui.trust.map(({ title, text }, index) => { const Icon = trustIcons[index] ?? ClipboardCheck; return <article key={title}><Icon size={22}/><h3>{title}</h3><p>{text}</p></article> })}</div></div></section>
 }
-
-const differenceItems = [
-  { icon: Home, title: 'Property-first, not booking-first', text: 'Traditional holiday-rental management is organised around guests, turnovers and reviews. Guardemar is organised around the property itself — its condition, access, maintenance needs and readiness while the owner is elsewhere.' },
-  { icon: ClipboardCheck, title: 'A continuous record, not a single snapshot', text: 'Every visit adds to a documented history of the property, making a genuine change in condition easy to distinguish from how the home ordinarily looks.' },
-  { icon: CalendarClock, title: 'Built for absence, not occupancy', text: 'The service is designed around the weeks or months a property stands empty between stays, not the nights it happens to be occupied.' },
-] as const
-
-export function PropertyFocusSection() { return <section className="section shell property-focus"><PageIntro eyebrow="A different starting point" title="Designed around the property, not the booking." text="Traditional property management often focuses on guests and bookings. Guardemar focuses on the property itself." /><div className="difference-grid">{differenceItems.map(({ icon: Icon, title, text }) => <article key={title}><Icon size={22}/><h3>{title}</h3><p>{text}</p></article>)}</div></section> }
 
 export function ContentSection({ title, children }: { title: string; children: ReactNode }) { return <section className="content-block"><h2>{title}</h2>{children}</section> }

@@ -1,6 +1,6 @@
-# GUARDEMAR — Property care and Alojamento Local
+# GUARDEMAR — Property management, Alojamento Local and renovations
 
-Production website for GUARDEMAR. Property management and Alojamento Local for villas from Carvoeiro to Sagres, plus high-end renovations and interior design by written proposal. English, European Portuguese, French and German.
+Production website and backoffice for GUARDEMAR. Three services for villas from Carvoeiro to Sagres: property management, Alojamento Local management and renovation works, each by written proposal. English, European Portuguese, French and German.
 
 ## Technology
 
@@ -23,7 +23,6 @@ Netlify runs the production build configured in `netlify.toml` and publishes `di
 - `src/components/` contains shared layout, conversion, report, author and editorial components.
 - `src/config/site.ts` is the source of truth for business details, founder details, navigation, plans, FAQs and service areas.
 - `src/config/pages.ts` contains reusable standard and legal page content.
-- `src/config/services.ts` contains the deep standalone service-page content.
 - `content/posts/` contains Markdown articles.
 - `content-collections.ts` validates article frontmatter and calculates reading time.
 
@@ -31,7 +30,7 @@ Netlify runs the production build configured in `netlify.toml` and publishes `di
 
 Edit `business` in `src/config/site.ts` for the address, phone, email, WhatsApp link, territory and LocalBusiness schema. Edit `founder` there for Hugo Gonçalves’s short biography and Person schema.
 
-All monthly plan prices, plan labels and inclusions live in the `plans` array in `src/config/site.ts`. Do not duplicate prices in route components or editorial copy.
+No prices are published: every service is quoted in a written proposal. The CARE plans, on-demand services and their checkout were retired in December 2026. Their records stay in Supabase and `stripe-webhook.mts` still records any Stripe event for them.
 
 ## Adding an Area
 
@@ -39,11 +38,9 @@ Add a unique slug to `areas` in `src/config/site.ts`. Include a genuinely local 
 
 Add the canonical area URL to `public/sitemap.xml` after checking that the slug is unique.
 
-## Adding a Service Page
+## Service Pages
 
-Add the full service scope to `src/config/services.ts`, including who it is for, inclusions, exclusions, why it matters and a realistic scenario. Create a small route file in `src/routes/` that supplies the title, description and canonical URL to `DeepServicePage`.
-
-Regenerate `src/routeTree.gen.ts` through the TanStack Router generator used by the development tooling. Add the canonical URL to `public/sitemap.xml` and link it from the relevant service hub, area page or article.
+The three service pages take their copy from `src/i18n/` (`en`, `pt`, `fr`, `de` and `renovations.ts`). When a page is retired, add its address to `src/lib/public-redirects.ts` and `netlify.toml`.
 
 ## Adding a Blog Article
 
@@ -76,12 +73,12 @@ Inspect and request indexing for these priority URLs first:
 
 1. `/`
 2. `/property-management-algarve/`
-3. `/plans/`
+3. `/hosting/`
 4. `/areas/lagos/`
 5. `/areas/praia-da-luz/`
-6. `/home-watch-algarve/`
+6. `/renovations-interiors-algarve/`
 7. `/for-agents/`
-8. `/blog/second-home-management-western-algarve/`
+8. `/blog/`
 9. `/contact/`
 10. `/how-it-works/`
 
