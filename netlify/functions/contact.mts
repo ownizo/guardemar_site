@@ -42,7 +42,7 @@ const enquirySchema = z.object({
   utm_term: optionalText(200),
   started_at: z.coerce.number().int().positive(),
   bot_field: optionalText(200),
-}).refine((value) => !value.services.includes('Renovations & Interiors') || (['Refresh', 'Renovation', 'Interiors', 'Turnkey', 'Undecided'].includes(value.project_type) && value.message.length >= 5), { message: 'Please describe the renovation project.' })
+}).refine((value) => !value.services.includes('Renovation works') || (['Refresh', 'Renovation', 'Turnkey', 'Undecided'].includes(value.project_type) && value.message.length >= 5), { message: 'Please describe the renovation project.' })
 
 export type Enquiry = z.infer<typeof enquirySchema>
 
@@ -184,16 +184,16 @@ export function renderNotificationEmail(enquiry: Enquiry, submittedAt: string) {
     </tr>`).join('')
 
   return {
-    html: `<!doctype html><html><body style="margin:0;padding:0;background:#f4f6f8;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f6f8;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;background:#ffffff;border:1px solid #dfe5ea;"><tr><td style="background:#18252A;padding:24px 28px;"><div style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold;letter-spacing:2px;">GUARDEMAR</div><div style="color:#BB9467;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;margin-top:4px;">VILLA MANAGEMENT, RENOVATIONS AND INTERIORS</div></td></tr><tr><td style="padding:28px;"><div style="color:#8C6A42;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1.5px;">NEW WEBSITE ENQUIRY</div><h1 style="color:#18252A;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.25;margin:8px 0 20px;">New website enquiry</h1><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${htmlRows}</table><p style="border-top:1px solid #dfe5ea;color:#435064;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;margin:22px 0 0;padding-top:18px;">Reply directly to this email to contact the prospective customer.</p></td></tr></table></td></tr></table></body></html>`,
-    text: `GUARDEMAR\nVILLA MANAGEMENT, RENOVATIONS AND INTERIORS\n\nNEW WEBSITE ENQUIRY\n\n${rows.map(([label, value]) => `${label}:\n${value}`).join('\n\n')}\n\nReply directly to this email to contact the prospective customer.`,
+    html: `<!doctype html><html><body style="margin:0;padding:0;background:#f4f6f8;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f6f8;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;background:#ffffff;border:1px solid #dfe5ea;"><tr><td style="background:#18252A;padding:24px 28px;"><div style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold;letter-spacing:2px;">GUARDEMAR</div><div style="color:#BB9467;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;margin-top:4px;">PROPERTY MANAGEMENT, HOLIDAY LETTING AND RENOVATIONS</div></td></tr><tr><td style="padding:28px;"><div style="color:#8C6A42;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1.5px;">NEW WEBSITE ENQUIRY</div><h1 style="color:#18252A;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.25;margin:8px 0 20px;">New website enquiry</h1><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${htmlRows}</table><p style="border-top:1px solid #dfe5ea;color:#435064;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;margin:22px 0 0;padding-top:18px;">Reply directly to this email to contact the prospective customer.</p></td></tr></table></td></tr></table></body></html>`,
+    text: `GUARDEMAR\nPROPERTY MANAGEMENT, HOLIDAY LETTING AND RENOVATIONS\n\nNEW WEBSITE ENQUIRY\n\n${rows.map(([label, value]) => `${label}:\n${value}`).join('\n\n')}\n\nReply directly to this email to contact the prospective customer.`,
   }
 }
 
 type ConfirmationLocale = Enquiry['locale']
 
 const confirmationCopy: Record<ConfirmationLocale, { subject: string; greeting: (name: string) => string; received: string; next: string; renovation: string; tagline: string }> = {
-  en: { subject: "We've received your Guardemar enquiry", greeting: (name) => `Hello ${name},`, received: 'Thank you for contacting Guardemar. Your enquiry has reached us.', next: 'We will read what you sent about your villa and reply by email with the next step.', renovation: 'We will read what you sent and reply by email with the next steps for your renovation and interior design project.', tagline: 'Villa management, renovations and interiors' },
-  pt: { subject: 'Recebemos o seu pedido | Guardemar', greeting: (name) => `Olá ${name},`, received: 'Obrigado por contactar a Guardemar. O seu pedido chegou-nos.', next: 'Vamos ler o que nos enviou sobre a sua vivenda e responder por email com o passo seguinte.', renovation: 'Vamos ler o que nos enviou e responder por email com os próximos passos do seu projeto de remodelação e interiores.', tagline: 'Gestão de vivendas, remodelações e interiores' },
+  en: { subject: "We've received your Guardemar enquiry", greeting: (name) => `Hello ${name},`, received: 'Thank you for contacting Guardemar. Your enquiry has reached us.', next: 'We will read what you sent about your villa and reply by email with the next step.', renovation: 'We will read what you sent and reply by email with the next steps for your renovation project.', tagline: 'Property management, holiday letting and renovations' },
+  pt: { subject: 'Recebemos o seu pedido | Guardemar', greeting: (name) => `Olá ${name},`, received: 'Obrigado por contactar a Guardemar. O seu pedido chegou-nos.', next: 'Vamos ler o que nos enviou sobre a sua vivenda e responder por email com o passo seguinte.', renovation: 'Vamos ler o que nos enviou e responder por email com os próximos passos da sua obra de remodelação.', tagline: 'Gestão de propriedades, Alojamento Local e remodelações' },
   fr: { subject: 'Nous avons bien reçu votre demande | Guardemar', greeting: (name) => `Bonjour ${name},`, received: 'Merci d’avoir contacté Guardemar. Votre demande nous est bien parvenue.', next: 'Nous allons lire vos informations sur la villa et vous répondre par e-mail avec la suite.', renovation: 'Nous allons lire vos informations et vous répondre par e-mail avec la suite pour votre projet de rénovation et d’intérieur.', tagline: 'Gestion de villas, rénovation et intérieur' },
   de: { subject: 'Ihre Anfrage ist eingegangen | Guardemar', greeting: (name) => `Guten Tag ${name},`, received: 'vielen Dank für Ihre Nachricht an Guardemar. Ihre Anfrage ist bei uns eingegangen.', next: 'Wir lesen Ihre Angaben zur Villa und antworten Ihnen per E-Mail mit dem nächsten Schritt.', renovation: 'Wir lesen Ihre Angaben und antworten Ihnen per E-Mail mit den nächsten Schritten für Ihr Renovierungs- und Einrichtungsprojekt.', tagline: 'Villenverwaltung, Renovierung und Interieur' },
 }
@@ -255,7 +255,7 @@ export function createContactHandler(dependencies: ContactDependencies) {
     })
     const notification = renderNotificationEmail(enquiry, submittedAt)
     const propertyLocation = cleanSubjectValue(enquiry.property_location)
-    const renovation = enquiry.services.includes('Renovations & Interiors')
+    const renovation = enquiry.services.includes('Renovation works')
 
     try {
       await dependencies.sendNotification({

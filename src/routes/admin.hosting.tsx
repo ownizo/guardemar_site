@@ -7,7 +7,7 @@ import { EmptyState, PrivateShell } from '@/components/portal/shell'
 import { formatStayDate, hostingApi, hostingChannelLabels, type HostingListingSummary } from '@/lib/portal/hosting'
 import type { PortalProfile } from '@/lib/portal/types'
 
-export const Route = createFileRoute('/admin/hosting')({ head: () => ({ meta: [{ title: 'Hosting | GUARDEMAR' }, { name: 'robots', content: 'noindex, nofollow' }] }), component: Page })
+export const Route = createFileRoute('/admin/hosting')({ head: () => ({ meta: [{ title: 'AL listings | GUARDEMAR' }, { name: 'robots', content: 'noindex, nofollow' }] }), component: Page })
 function Page() { return <PrivateGuard area="admin">{(profile) => <HostingListings profile={profile} />}</PrivateGuard> }
 
 type AvailableProperty = { id: string; displayName: string; locality: string; bedrooms: number | null; propertyType: string; ownerName: string | null }
@@ -51,11 +51,11 @@ function HostingListings({ profile }: { profile: PortalProfile }) {
     } finally { setPending(false) }
   }
 
-  return <PrivateShell area="admin" profile={profile} title="Hosting" eyebrow="GUARDEMAR HOSTING listings" action={<button className="private-primary" onClick={() => setShowForm(!showForm)}><Plus />New listing</button>}>
+  return <PrivateShell area="admin" profile={profile} title="AL listings" eyebrow="Alojamento Local management" action={<button className="private-primary" onClick={() => setShowForm(!showForm)}><Plus />New listing</button>}>
     {notice && <div className={`portal-notice ${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}>{notice.message}</div>}
     {showForm && <section className="private-panel">
-      <div className="panel-heading"><div><h2>Add a property to Hosting</h2><p>The property must already exist under its owner in Properties. Give it a short code that will identify it on every booking.</p></div></div>
-      {available.length === 0 ? <p className="panel-empty">Every active property is already a hosting listing. <Link to="/admin/properties">Create the property first</Link>.</p> :
+      <div className="panel-heading"><div><h2>Add a villa to Alojamento Local management</h2><p>The property must already exist under its owner in Properties. Give it a short code that will identify it on every booking.</p></div></div>
+      {available.length === 0 ? <p className="panel-empty">Every active property is already an AL listing. <Link to="/admin/properties">Create the property first</Link>.</p> :
       <form className="admin-form hosting-form" onSubmit={create}>
         <label>Property<select name="propertyId" required>{available.map((property) => <option key={property.id} value={property.id}>{property.displayName} — {property.locality}{property.ownerName ? ` (${property.ownerName})` : ''}</option>)}</select></label>
         <label>Listing code<input name="code" required placeholder="GM-LAG-01" pattern="[A-Za-z0-9][A-Za-z0-9-]{1,19}" /></label>
@@ -70,7 +70,7 @@ function HostingListings({ profile }: { profile: PortalProfile }) {
         <div className="form-actions span-2"><button type="button" className="private-secondary" onClick={() => setShowForm(false)}>Cancel</button><button className="private-primary" disabled={pending}>{pending ? 'Creating…' : 'Create listing'}</button></div>
       </form>}
     </section>}
-    {listings === null ? <div className="private-panel">Loading listings…</div> : listings.length === 0 ? <EmptyState title="No hosting listings yet">Add a villa or quinta to start receiving bookings from its channels.</EmptyState> :
+    {listings === null ? <div className="private-panel">Loading listings…</div> : listings.length === 0 ? <EmptyState title="No AL listings yet">Add a villa or quinta to start receiving bookings from its channels.</EmptyState> :
       <div className="private-list">{listings.map((listing) => <Link to="/admin/hosting/$id" params={{ id: listing.id }} key={listing.id}>
         <div className="list-icon"><BedDouble /></div>
         <div><h2>{listing.code} · {listing.property?.displayName ?? 'Property'}</h2><p>{listing.property?.locality}{listing.property?.bedrooms ? ` · ${listing.property.bedrooms} bedrooms` : ''}{listing.ownerName ? ` · Owner: ${listing.ownerName}` : ''}<br /><span>{listing.channels?.length ? listing.channels.map((channel) => hostingChannelLabels[channel]).join(', ') : 'No channels connected'}{listing.nextArrival ? ` · Next arrival ${formatStayDate(listing.nextArrival)}` : ''}</span></p></div>

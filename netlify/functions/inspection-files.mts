@@ -171,17 +171,17 @@ async function createPdf(req: Request, authorised: AuthorisedInspection) {
     document.fillColor('#ffffff').font('Helvetica-Bold').fontSize(22).text(business.name, 48, 38)
   }
   document.fillColor('#d6e2e8').font('Helvetica-Bold').fontSize(8).text(business.descriptor.toUpperCase(), 48, 78, { characterSpacing: 1.5 })
-  document.fillColor('#ffffff').font('Helvetica').fontSize(27).text('Property Inspection Report', 48, 112)
+  document.fillColor('#ffffff').font('Helvetica').fontSize(27).text('Property Visit Report', 48, 112)
   document.fillColor('#ffffff').font('Helvetica-Bold').fontSize(14).text(report.property.display_name, 48, 153)
   document.fillColor('#d6e2e8').font('Helvetica').fontSize(9).text(displayDate(report.scheduled_for), 48, 177)
   document.y = 228
 
   const location = [report.property.address_line_1, report.property.address_line_2, report.property.postal_code, report.property.locality, report.property.municipality, report.property.country].filter(Boolean).join(', ')
   writeLabelValue(document, 'Property location', location || report.property.locality)
-  writeLabelValue(document, 'Inspection date', displayDate(report.scheduled_for))
+  writeLabelValue(document, 'Visit date', displayDate(report.scheduled_for))
   const startTime = displayTime(report.started_at)
   const completedTime = displayTime(report.completed_at)
-  if (startTime || completedTime) writeLabelValue(document, 'Inspection time', [startTime && `Started ${startTime}`, completedTime && `completed ${completedTime}`].filter(Boolean).join(' · '))
+  if (startTime || completedTime) writeLabelValue(document, 'Visit time', [startTime && `Started ${startTime}`, completedTime && `completed ${completedTime}`].filter(Boolean).join(' · '))
   if (report.inspector) writeLabelValue(document, 'Inspector', `${report.inspector.display_name} · ${report.inspector.role_title}`)
 
   document.moveDown(.8)
@@ -252,7 +252,7 @@ async function createPdf(req: Request, authorised: AuthorisedInspection) {
     const footerY = document.page.height - 62
     document.moveTo(48, footerY - 8).lineTo(document.page.width - 48, footerY - 8).strokeColor('#cad5da').stroke()
     document.fillColor('#405766').font('Helvetica-Bold').fontSize(7).text(`${business.name} · ${business.descriptor} · ${business.tagline}`, 48, footerY, { width: 320 })
-    document.fillColor('#60717c').font('Helvetica').fontSize(6.5).text('This report records a visual property-care inspection carried out by Guardemar. It is not a structural survey, engineering inspection or technical certification.', 48, footerY + 12, { width: 390 })
+    document.fillColor('#60717c').font('Helvetica').fontSize(6.5).text('This report records a visual management visit carried out by Guardemar. It is not a structural survey, engineering inspection or technical certification.', 48, footerY + 12, { width: 390 })
     document.fillColor('#60717c').font('Helvetica').fontSize(6.5).text(`guardemar.com · ${business.email} · ${business.phone}\nReport ${report.id} · Page ${pageIndex + 1} of ${pageRange.count}`, 420, footerY, { align: 'right', width: 126 })
   }
 

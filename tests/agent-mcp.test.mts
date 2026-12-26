@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFile } from 'node:fs/promises'
 
-import { agentTools, normaliseName, serviceAreaFor } from '../netlify/functions/_agent-tools.mts'
+import { agentTools, currentArguments, normaliseName, serviceAreaFor } from '../netlify/functions/_agent-tools.mts'
 import { handleRpc, toolList } from '../netlify/functions/mcp.mts'
 
 const noDatabase = () => { throw new Error('database must not be used') }
@@ -88,7 +88,7 @@ test('public tools answer without touching the database', async () => {
   assert.match(catalog.propertyManagement.pricing, /written proposal/i)
   assert.ok(!JSON.stringify(catalog).includes('monthlyPriceNet'))
   assert.deepEqual(catalog.services.map((service: { id: string }) => service.id), [
-    'property_management', 'alojamento_local', 'renovations_interiors',
+    'property_management', 'alojamento_local', 'renovations',
   ])
   assert.equal(JSON.stringify(catalog).includes('apartment'), false)
   assert.equal(JSON.stringify(catalog).includes('home_watch'), false)
@@ -99,21 +99,25 @@ test('public tools answer without touching the database', async () => {
     }).success, true, id)
   }
   const proposal = agentTools.find((tool) => tool.name === 'request_proposal')!
-  for (const service of ['booking_management', 'micro_services', 'renovations_interiors']) {
+  assert.deepEqual((toolList('main').find((tool) => tool.name === 'request_proposal')!.inputSchema as any).properties.service.enum, ['property_management', 'alojamento_local', 'renovations', 'other'])
+  // Assistants keep a copy of the tool schema, so an old service name must still reach Guardemar.
+  assert.deepEqual(currentArguments('request_proposal', { service: 'renovations_interiors' }), { service: 'renovations' })
+  assert.deepEqual(currentArguments('request_proposal', { service: 'booking_management' }), { service: 'alojamento_local' })
+  for (const service of ['property_management', 'alojamento_local', 'renovations']) {
     assert.equal(proposal.input.safeParse({
       service, name: 'Example Owner', email: 'owner@example.com',
       property_locality: 'Lagos', message: 'Test proposal request',
     }).success, true, service)
   }
   const area: any = await handleRpc({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'check_service_area', arguments: { locality: 'Praia da Luz' } } }, noDatabase)
-  assert.deepEqual({ propertyCare: area.result.structuredContent.propertyCare, hosting: area.result.structuredContent.hosting }, { propertyCare: true, hosting: true })
+  assert.deepEqual({ propertyManagement: area.result.structuredContent.propertyManagement, hosting: area.result.structuredContent.hosting }, { propertyManagement: true, hosting: true })
 })
 
 test('service areas: property management and Alojamento Local both run from Carvoeiro to Sagres', () => {
-  assert.deepEqual(serviceAreaFor('Carvoeiro'), { propertyCare: true, hosting: true, renovationsInteriors: true })
-  assert.deepEqual(serviceAreaFor('Vila do Bispo'), { propertyCare: true, hosting: true, renovationsInteriors: true })
-  assert.deepEqual(serviceAreaFor('Barão de São João'), { propertyCare: true, hosting: true, renovationsInteriors: true })
-  assert.deepEqual(serviceAreaFor('Lisboa'), { propertyCare: false, hosting: false, renovationsInteriors: false })
+  assert.deepEqual(serviceAreaFor('Carvoeiro'), { propertyManagement: true, hosting: true, renovations: true })
+  assert.deepEqual(serviceAreaFor('Vila do Bispo'), { propertyManagement: true, hosting: true, renovations: true })
+  assert.deepEqual(serviceAreaFor('Barão de São João'), { propertyManagement: true, hosting: true, renovations: true })
+  assert.deepEqual(serviceAreaFor('Lisboa'), { propertyManagement: false, hosting: false, renovations: false })
 })
 
 test('surname matching ignores accents, case and punctuation', () => {

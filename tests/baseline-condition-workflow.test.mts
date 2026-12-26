@@ -17,7 +17,6 @@ const propertiesRoutePath = new URL('../src/routes/portal.properties.tsx', impor
 const adminInspectionsRoutePath = new URL('../src/routes/admin.inspections.tsx', import.meta.url)
 const adminInspectionRoutePath = new URL('../src/routes/admin.inspections_.$id.tsx', import.meta.url)
 const subscriptionMigrationPath = new URL('../supabase/migrations/20260905120000_create_subscription_and_payment_domain.sql', import.meta.url)
-const subscriptionApiPath = new URL('../netlify/functions/subscription-api.mts', import.meta.url)
 const subscriptionSharedPath = new URL('../netlify/functions/_subscription-shared.mts', import.meta.url)
 
 const source = (path: URL) => readFile(path, 'utf8')
@@ -159,9 +158,8 @@ test('the Stripe/subscription domain is untouched by this migration and by porta
   assert.doesNotMatch(migration, /\b(create|alter|drop) (table|function|policy|trigger).*(stripe|checkout_session|service_agreement_acceptances|service_subscriptions)/i)
   assert.doesNotMatch(migration, /grant[\s\S]{0,80}(service_agreement_acceptances|service_subscriptions)/i)
   const subscriptionMigration = await source(subscriptionMigrationPath)
-  const subscriptionApi = await source(subscriptionApiPath)
   const subscriptionShared = await source(subscriptionSharedPath)
-  for (const file of [subscriptionMigration, subscriptionApi, subscriptionShared]) {
+  for (const file of [subscriptionMigration, subscriptionShared]) {
     assert.doesNotMatch(file, /baseline_condition|is_baseline|baseline_state/)
   }
 })

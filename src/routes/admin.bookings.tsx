@@ -65,12 +65,12 @@ function Bookings({ profile }: { profile: PortalProfile }) {
   const monthLabel = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(start)
   const dayIndex = (value: string) => Math.round((new Date(`${value}T00:00:00Z`).getTime() - start.getTime()) / 86_400_000)
 
-  return <PrivateShell area="admin" profile={profile} title="Bookings" eyebrow="GUARDEMAR HOSTING reservations" action={<button className="private-primary" onClick={() => setCreating(!creating)}><Plus />New booking</button>}>
+  return <PrivateShell area="admin" profile={profile} title="Bookings" eyebrow="Alojamento Local management" action={<button className="private-primary" onClick={() => setCreating(!creating)}><Plus />New booking</button>}>
     {notice && <div className={`portal-notice ${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}>{notice.message}</div>}
 
     {creating && <section className="private-panel">
       <div className="panel-heading"><div><h2>New direct booking</h2><p>Use this for direct bookings or a channel booking that could not arrive automatically. Channel bookings normally arrive by themselves.</p></div></div>
-      {listings.length === 0 ? <p className="panel-empty">Create a hosting listing first.</p> : <form className="admin-form hosting-form" onSubmit={create}>
+      {listings.length === 0 ? <p className="panel-empty">Create an AL listing first.</p> : <form className="admin-form hosting-form" onSubmit={create}>
         <label>Listing<select name="listingId" defaultValue={listingId || listings[0]?.id}>{listings.map((listing) => <option key={listing.id} value={listing.id}>{listing.code} · {listing.propertyName}</option>)}</select></label>
         <label>Channel<select name="channel" defaultValue="direct">{Object.entries(hostingChannelLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <label>Arrival<input name="arrivalDate" type="date" required /></label>
@@ -100,7 +100,7 @@ function Bookings({ profile }: { profile: PortalProfile }) {
         <label>Listing<select value={listingId} onChange={(event) => setListingId(event.target.value)}><option value="">All listings</option>{listings.map((listing) => <option key={listing.id} value={listing.id}>{listing.code}</option>)}</select></label>
         <label>Show<select value={status} onChange={(event) => setStatus(event.target.value as typeof status)}><option value="active">Active bookings</option><option value="cancelled">Cancelled</option><option value="all">All</option></select></label>
       </div>
-      {!data ? <p>Loading calendar…</p> : visibleListings.length === 0 ? <p className="panel-empty">No hosting listings yet.</p> :
+      {!data ? <p>Loading calendar…</p> : visibleListings.length === 0 ? <p className="panel-empty">No AL listings yet.</p> :
         <div className="hosting-calendar" style={{ ['--days' as string]: days.length }}>
           <div className="hosting-calendar-row head"><span className="hosting-calendar-label" />{days.map((day) => <span key={day.toISOString()} className={`hosting-day ${[0, 6].includes(day.getUTCDay()) ? 'weekend' : ''} ${iso(day) === iso(new Date()) ? 'today' : ''}`}>{day.getUTCDate()}</span>)}</div>
           {visibleListings.map((listing) => <div className="hosting-calendar-row" key={listing.id}>

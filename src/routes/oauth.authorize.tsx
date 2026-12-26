@@ -16,7 +16,7 @@ export const Route = createFileRoute('/oauth/authorize')({
 type Request = { client_id: string; redirect_uri: string; response_type: string; code_challenge: string; code_challenge_method: string; state?: string; scope?: string; resource?: string }
 type Stage = 'loading' | 'invalid' | 'signin' | 'consent' | 'redirecting'
 
-const permissions = ['See your Guardemar properties, care plans and hosting status', 'Read your published visit reports', 'Send service requests and report issues on your behalf', 'See holiday-let bookings and income, and block dates for your own stays']
+const permissions = ['See your Guardemar properties and their Alojamento Local status', 'Read your published visit reports', 'Send service requests and report issues on your behalf', 'See holiday-let bookings and income, and block dates for your own stays']
 
 function AuthorizePage() {
   const [stage, setStage] = useState<Stage>('loading')

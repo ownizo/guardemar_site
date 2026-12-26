@@ -11,7 +11,7 @@ author: "Hugo Gonçalves"
 
 Most Algarve second homes already have someone for the pool, someone for the garden, and often a cleaner. Those relationships are worth keeping. They are also a common source of confusion: each provider sees their own slice of the property, keys circulate, and the owner still has no single picture of the house.
 
-Guardemar’s role in that mix is coordination and an independent visual overview — not a replacement pool technician.
+Guardemar’s role in that mix is coordination and follow-up — not a replacement pool technician.
 
 ## Keep the specialists. Give them a single access story.
 
@@ -34,7 +34,7 @@ A short note is enough:
 - pool company: water treatment and equipment, on stated days
 - gardener: irrigation and planting, on stated days
 - cleaner: which rooms, which products if that matters to you, whether they lock as instructed
-- Guardemar: scheduled visual inspections, access, reporting, and calling the relevant person when something visible is wrong
+- Guardemar: coordination, access, agreed visits with a photo report, and calling the relevant person when something is wrong
 
 If two people both think the other is checking the bathrooms, nobody is.
 

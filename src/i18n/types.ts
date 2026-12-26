@@ -103,16 +103,10 @@ export type Catalogue = {
   chrome: ChromeCopy
   home: HomeCopy
   form: FormCopy
-  billingNote: string
-  tierNames: [string, string, string]
-  planCta: string
   pages: {
     property: ArticleCopy
     hosting: ArticleCopy
     renovations: ArticleCopy
-    booking: ArticleCopy
-    plans: ArticleCopy
-    services: ArticleCopy
     how: ArticleCopy
     areas: ArticleCopy
     about: ArticleCopy
@@ -120,11 +114,6 @@ export type Catalogue = {
     contact: ArticleCopy
     thanks: ArticleCopy
     agents: ArticleCopy
-    checklist: ArticleCopy
-    handover: ArticleCopy
-    arrival: ArticleCopy
-    storm: ArticleCopy
-    contractor: ArticleCopy
   }
   areaPage: AreaCopy
   faqs: Array<[string, string]>

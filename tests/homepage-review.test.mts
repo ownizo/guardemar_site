@@ -1,40 +1,57 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { plans } from '../src/config/site.ts'
 import { catalogue } from '../src/i18n/index.ts'
-import { staticPages, buildSitemap } from '../src/lib/sitemap-document.ts'
-import { localizedHead } from '../src/lib/seo.ts'
-import { archivedEditorialSlugs } from '../src/lib/editorial-policy.ts'
-const locales = ['en','pt','fr','de'] as const
-test('two core premium service paths in every locale, preserving original contracted price data', () => {
-  assert.deepEqual(plans.map(plan => plan.price), [70,130,250])
+import { enquiryServices } from '../src/i18n/enquiry.ts'
+import { publicRedirect } from '../src/lib/public-redirects.ts'
+import { buildSitemap } from '../src/lib/sitemap-document.ts'
+
+const locales = ['en', 'pt', 'fr', 'de'] as const
+const services = ['/property-management-algarve/', '/hosting/', '/renovations-interiors-algarve/']
+const read = (path: string) => readFile(new URL(path, import.meta.url), 'utf8')
+
+test('the homepage and the menu present exactly three services in every language', () => {
   for (const locale of locales) {
     const { home, chrome } = catalogue(locale)
-    assert.deepEqual(home.cards.map(card=>card.href), ['/property-management-algarve/','/renovations-interiors-algarve/'])
+    assert.deepEqual(home.cards.map((card) => card.href), services)
+    assert.deepEqual(chrome.nav.map((item) => item.href), [...services, '/areas/'])
     assert.equal(home.howSteps.length, 3)
-    assert.ok(chrome.nav.some(item=>item.href==='/hosting/'))
-    assert.ok(!chrome.nav.some(item=>['/plans/','/services/','/booking-management/'].includes(item.href)))
-    assert.doesNotMatch(JSON.stringify(home), /70 €|€70|250 €|€250|home.watch|micro.services|vehicle care/i)
-    assert.ok(home.metaTitle.length<=60)
-    assert.ok(home.metaDescription.length>=120&&home.metaDescription.length<=160)
   }
+  assert.deepEqual([...enquiryServices], ['Property management', 'Alojamento Local management', 'Renovation works', 'Not sure yet'])
 })
-test('homepage leads with the two services and a clear enquiry, not plans and micro-services', async () => {
-  const page=await readFile(new URL('../src/components/marketing/pages.tsx',import.meta.url),'utf8')
-  const home=page.slice(page.indexOf('export function HomeView'),page.indexOf('export function ArticleView'))
-  assert.match(home,/property-services/)
-  assert.match(home,/AssessmentCta/)
-  assert.match(home,/localePath\(locale, '\/contact\/'\)/)
-  assert.doesNotMatch(home,/PlanCards|home-prices|home-complement|micro-services|inspection-checklist/)
-})
-test('low-intent support destinations are unlisted and noindex, with core services still indexed', () => {
+
+test('public copy no longer sells interior design, home watch, plans or on-demand extras', async () => {
   for (const locale of locales) {
-    for(const path of ['/plans/','/services/','/inspection-checklist/']){
-      assert.ok(!staticPages.includes(path))
-      assert.ok(localizedHead(locale,'Title','Description',path).meta.some(m=>m.name==='robots'&&m.content==='noindex, follow'))
-    }
+    assert.doesNotMatch(JSON.stringify(catalogue(locale)), /interior design|design de interiores|décoration intérieure|Inneneinrichtung|home.?staging|home.?watch|CARE\+/i, locale)
   }
-  assert.ok(buildSitemap([]).includes('/renovations-interiors-algarve/'))
-  assert.ok(archivedEditorialSlugs.has('leaving-car-portugal-while-abroad'))
+  for (const file of ['../src/config/site.ts', '../src/config/pages.ts', '../src/config/legal.ts', '../src/routes/llms[.]txt.ts', '../netlify/functions/_agent-tools.mts', '../server.json']) {
+    assert.doesNotMatch(await read(file), /interior design|Renovations & Interiors|home.?watch|CARE\+|GUARDEMAR HOSTING/i, file)
+  }
+})
+
+test('retired pages and articles redirect once, straight to a page that exists', () => {
+  const sitemap = buildSitemap([])
+  for (const prefix of ['', '/pt', '/fr', '/de']) {
+    for (const page of ['plans', 'services']) assert.equal(publicRedirect(`${prefix}/${page}/`), `${prefix}/property-management-algarve/`)
+  }
+  for (const slug of ['leaving-car-portugal-while-abroad', 'keeping-home-presentable-while-for-sale', 'insurance-holiday-let-villa-portugal']) {
+    const target = publicRedirect(`/blog/${slug}/`)
+    assert.ok(target && sitemap.includes(`<loc>https://guardemar.com${target}</loc>`), slug)
+    assert.equal(publicRedirect(target), null)
+  }
+})
+
+test('every redirect in the site is also served by Netlify', async () => {
+  const { publicRedirects } = await import('../src/lib/public-redirects.ts')
+  const netlify = await read('../netlify.toml')
+  for (const [from, to] of Object.entries(publicRedirects)) {
+    for (const source of [from, `${from}/`]) assert.ok(netlify.includes(`from = "${source}"\n  to = "${to}"`), source)
+  }
+})
+
+test('the article folder holds only articles that are published', async () => {
+  for (const file of await readdir(new URL('../content/posts/', import.meta.url))) {
+    const slug = (await read(`../content/posts/${file}`)).match(/^slug: "?([^"\n]+)"?/m)![1]
+    assert.equal(publicRedirect(`/blog/${slug}/`), null, slug)
+  }
 })

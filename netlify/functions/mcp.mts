@@ -10,12 +10,12 @@
 import type { Config } from '@netlify/functions'
 import { z } from 'zod'
 
-import { AgentError, agentTools, AuthRequiredError, serverInstructions, type AgentTool, type ToolContext } from './_agent-tools.mts'
+import { AgentError, agentTools, currentArguments, AuthRequiredError, serverInstructions, type AgentTool, type ToolContext } from './_agent-tools.mts'
 import { MCP_RESOURCE, OWNER_SCOPE, OWNERS_RESOURCE, resourceMetadataUrl, verifyAccessToken } from './_oauth-shared.mts'
 import { serviceDatabase } from './_subscription-shared.mts'
 
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
-const SERVER_INFO = { name: 'guardemar', title: 'GUARDEMAR — Private villa management & interiors', version: '1.6.0', websiteUrl: 'https://guardemar.com/' }
+const SERVER_INFO = { name: 'guardemar', title: 'GUARDEMAR — Property management, AL & renovations', version: '1.7.0', websiteUrl: 'https://guardemar.com/' }
 
 type JsonRpcRequest = { jsonrpc: '2.0'; id?: string | number | null; method: string; params?: Record<string, any> }
 export type Endpoint = 'main' | 'public' | 'owners' | 'guests'
@@ -80,7 +80,7 @@ export async function handleRpc(message: JsonRpcRequest, context: () => ToolCont
     case 'tools/call': {
       const tool = toolsFor(endpoint).find((item) => item.name === message.params?.name)
       if (!tool) return failure(message.id, -32602, `Unknown tool: ${message.params?.name}`)
-      const parsed = tool.input.safeParse(message.params?.arguments ?? {})
+      const parsed = tool.input.safeParse(currentArguments(tool.name, message.params?.arguments ?? {}))
       if (!parsed.success) {
         const issues = parsed.error.issues.map((issue) => `${issue.path.join('.') || 'input'}: ${issue.message}`).join('; ')
         return result(message.id, { content: [{ type: 'text', text: `Invalid arguments — ${issues}` }], isError: true })

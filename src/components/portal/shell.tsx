@@ -1,38 +1,49 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { BedDouble, Building2, CalendarDays, ClipboardCheck, CreditCard, Home, LayoutDashboard, LogOut, Menu, MessageSquare, Sparkles, UserRound, Users, X } from 'lucide-react'
+import { BedDouble, Building2, CalendarDays, ClipboardCheck, Home, LayoutDashboard, LogOut, Menu, MessageSquare, PaintRoller, UserRound, Users, X } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 
 import { getPrivateLoginPath, getRoleLabel, type PrivateArea } from '@/lib/portal/access'
 import { getPortalSupabase } from '@/lib/portal/supabase'
 import type { PortalProfile } from '@/lib/portal/types'
 
-const portalLinks = [
-  { to: '/portal' as const, label: 'Overview', icon: LayoutDashboard },
-  { to: '/portal/properties' as const, label: 'Properties', icon: Home },
-  { to: '/portal/inspections' as const, label: 'Inspections', icon: ClipboardCheck },
-  { to: '/portal/services' as const, label: 'Services', icon: Sparkles },
-  { to: '/portal/subscriptions' as const, label: 'Subscriptions', icon: CreditCard },
-  { to: '/portal/account' as const, label: 'Account', icon: UserRound },
-]
+type NavLink = { to: string; label: string; icon: typeof Home; search?: Record<string, string> }
+type NavGroup = { heading?: string; links: NavLink[] }
 
-const adminLinks = [
-  { to: '/admin' as const, label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/admin/clients' as const, label: 'Clients', icon: Users },
-  { to: '/admin/properties' as const, label: 'Properties', icon: Building2 },
-  { to: '/admin/hosting' as const, label: 'Hosting', icon: BedDouble },
-  { to: '/admin/bookings' as const, label: 'Bookings', icon: CalendarDays },
-  { to: '/admin/agent-requests' as const, label: 'Agent requests', icon: MessageSquare },
-  { to: '/admin/inspections' as const, label: 'Inspections', icon: ClipboardCheck },
-  { to: '/admin/services' as const, label: 'Services', icon: Sparkles },
-  { to: '/admin/add-on-payments' as const, label: 'Add-on Payments', icon: CreditCard },
-  { to: '/admin/subscriptions' as const, label: 'Subscriptions', icon: CreditCard },
-  { to: '/admin/team' as const, label: 'Team', icon: UserRound },
+const portalGroups: NavGroup[] = [{ links: [
+  { to: '/portal', label: 'Overview', icon: LayoutDashboard },
+  { to: '/portal/properties', label: 'Properties', icon: Home },
+  { to: '/portal/inspections', label: 'Visit reports', icon: ClipboardCheck },
+  { to: '/portal/account', label: 'Account', icon: UserRound },
+] }]
+
+// The backoffice follows the three services Guardemar sells. Add a link here
+// only if it serves one of them, or the clients and team behind all three.
+const adminGroups: NavGroup[] = [
+  { links: [
+    { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/admin/agent-requests', label: 'Requests', icon: MessageSquare },
+    { to: '/admin/clients', label: 'Clients', icon: Users },
+    { to: '/admin/properties', label: 'Properties', icon: Building2 },
+  ] },
+  { heading: 'Property management', links: [
+    { to: '/admin/inspections', label: 'Visits', icon: ClipboardCheck },
+  ] },
+  { heading: 'Alojamento Local', links: [
+    { to: '/admin/hosting', label: 'Listings', icon: BedDouble },
+    { to: '/admin/bookings', label: 'Bookings', icon: CalendarDays },
+  ] },
+  { heading: 'Renovations', links: [
+    { to: '/admin/agent-requests', label: 'Renovation requests', icon: PaintRoller, search: { service: 'renovations' } },
+  ] },
+  { heading: 'Settings', links: [
+    { to: '/admin/team', label: 'Team', icon: UserRound },
+  ] },
 ]
 
 export function PrivateShell({ area, profile, title, eyebrow, children, action }: { area: PrivateArea; profile: PortalProfile; title: string; eyebrow?: string; children: ReactNode; action?: ReactNode }) {
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
-  const links = area === 'admin' ? adminLinks : portalLinks
+  const groups = area === 'admin' ? adminGroups : portalGroups
   const displayName = [profile.firstName, profile.lastName].filter(Boolean).join(' ') || (area === 'admin' ? 'Guardemar' : 'Guardemar client')
   const roleLabel = getRoleLabel(profile.role)
 
@@ -47,7 +58,10 @@ export function PrivateShell({ area, profile, title, eyebrow, children, action }
       <div className="private-sidebar-head"><Link to="/" className="private-app-logo"><img src="/guardemar-logo.svg" alt="GUARDEMAR" /></Link><button className="private-close" onClick={() => setOpen(false)} aria-label="Close navigation"><X /></button></div>
       <div className="private-area-label">{area === 'admin' ? 'Operations' : 'Client portal'}</div>
       <nav aria-label={area === 'admin' ? 'Backoffice navigation' : 'Portal navigation'}>
-        {links.map(({ to, label, icon: Icon }) => <Link key={to} to={to} onClick={() => setOpen(false)} activeProps={{ className: 'active' }}><Icon aria-hidden="true" />{label}</Link>)}
+        {groups.map((group, index) => <div className="private-nav-group" key={group.heading ?? index}>
+          {group.heading && <p className="private-nav-heading">{group.heading}</p>}
+          {group.links.map(({ to, label, icon: Icon, search }) => <Link key={label} to={to as '/admin'} search={(search ?? {}) as never} activeOptions={{ exact: to === '/admin' || to === '/portal' || to === '/admin/agent-requests', includeSearch: to === '/admin/agent-requests' }} onClick={() => setOpen(false)} activeProps={{ className: 'active' }}><Icon aria-hidden="true" />{label}</Link>)}
+        </div>)}
       </nav>
       <div className="private-user"><span>{displayName}</span><small>{roleLabel}</small><button onClick={logout}><LogOut aria-hidden="true" />Log out</button></div>
     </aside>

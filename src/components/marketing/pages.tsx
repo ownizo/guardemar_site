@@ -1,4 +1,4 @@
-import { ArrowRight, House, PaintRoller } from 'lucide-react'
+import { ArrowRight, BedDouble, House, PaintRoller } from 'lucide-react'
 
 import { AssessmentForm } from '@/components/assessment-form'
 import { AnalyticsLink, AssessmentCta, Breadcrumbs, ButtonLink, FAQSection, PageHero, TrustSection } from '@/components/site'
@@ -8,10 +8,9 @@ import { areaGuides, areaLocal, guideCopy, guides, renovationGuides, type GuideK
 import { articleFor, catalogue, fillArea, pagePaths, type PageKey } from '@/i18n/index'
 import { renovationFormCopy } from '@/i18n/renovations'
 import { localePath, type Locale } from '@/lib/i18n'
-import { archivedEditorialSlugs } from '@/lib/editorial-policy'
 import { redirectedBlogSlugs } from '@/lib/public-redirects'
 
-const icons = [House, PaintRoller]
+const icons = [House, BedDouble, PaintRoller]
 
 export function HomeView({ locale }: { locale: Locale }) {
   const copy = catalogue(locale)
@@ -190,8 +189,8 @@ export function ArticleView({ locale, page }: { locale: Locale; page: PageKey })
         </div>
       )}
       {page === 'hugo' && <section className="section shell"><img className="author-photo large" src="/hugo-goncalves.webp" alt="Hugo Gonçalves" width="792" height="1056" /></section>}
-      {(page === 'plans' || page === 'property' || page === 'hosting') && <FAQSection locale={locale} items={locale === 'en' ? faqs : copy.faqs} />}
-      {page !== 'thanks' && page !== 'contact' && page !== 'renovations' && <AssessmentCta locale={locale} service={page === 'property' ? 'Private villa management' : page === 'hosting' ? 'Alojamento Local management' : undefined} />}
+      {(page === 'property' || page === 'hosting') && <FAQSection locale={locale} items={locale === 'en' ? faqs : copy.faqs} />}
+      {page !== 'thanks' && page !== 'contact' && page !== 'renovations' && <AssessmentCta locale={locale} service={page === 'property' ? 'Property management' : page === 'hosting' ? 'Alojamento Local management' : undefined} />}
     </>
   )
 }
@@ -230,7 +229,7 @@ function GuideLinks({ locale, keys }: { locale: Locale; keys: readonly GuideKey[
 }
 
 function listedGuide(guide: { slug: string; title: string }) {
-  return !archivedEditorialSlugs.has(guide.slug) && !redirectedBlogSlugs.has(guide.slug)
+  return !redirectedBlogSlugs.has(guide.slug)
 }
 
 export function pageSchema(locale: Locale, page: PageKey) {

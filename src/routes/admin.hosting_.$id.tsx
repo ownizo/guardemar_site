@@ -8,7 +8,7 @@ import { PrivateShell } from '@/components/portal/shell'
 import { formatMoney, formatStayDate, guestName, hostingApi, hostingChannelLabels, hostingMethodLabels, type HostingBlock, type HostingBookingSummary, type HostingChannelConnection, type HostingListingSummary } from '@/lib/portal/hosting'
 import type { PortalProfile } from '@/lib/portal/types'
 
-export const Route = createFileRoute('/admin/hosting_/$id')({ head: () => ({ meta: [{ title: 'Hosting listing | GUARDEMAR' }, { name: 'robots', content: 'noindex, nofollow' }] }), component: Page })
+export const Route = createFileRoute('/admin/hosting_/$id')({ head: () => ({ meta: [{ title: 'AL listing | GUARDEMAR' }, { name: 'robots', content: 'noindex, nofollow' }] }), component: Page })
 function Page() { return <PrivateGuard area="admin">{(profile) => <ListingDetail profile={profile} />}</PrivateGuard> }
 
 type Detail = { listing: HostingListingSummary; channels: HostingChannelConnection[]; bookings: HostingBookingSummary[]; blocks: HostingBlock[] }
@@ -55,7 +55,7 @@ function ListingDetail({ profile }: { profile: PortalProfile }) {
     void run(() => hostingApi(`listings/${id}/blocks`, { method: 'POST', body: JSON.stringify({ startDate: form.get('startDate'), endDate: form.get('endDate'), reason: form.get('reason'), notes: form.get('notes') }) }).then(() => setAddingBlock(false)), 'Dates blocked.')
   }
 
-  if (!detail) return <PrivateShell area="admin" profile={profile} title="Hosting listing">{notice ? <div className="portal-notice error" role="alert">{notice.message}</div> : <div className="private-panel">Loading listing…</div>}</PrivateShell>
+  if (!detail) return <PrivateShell area="admin" profile={profile} title="AL listing">{notice ? <div className="portal-notice error" role="alert">{notice.message}</div> : <div className="private-panel">Loading listing…</div>}</PrivateShell>
   const { listing, channels, bookings, blocks } = detail
   const hhmm = (value: string) => value?.slice(0, 5)
 

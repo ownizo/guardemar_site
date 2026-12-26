@@ -29,7 +29,7 @@ A deep clean goes further: inside cupboards and appliances, behind furniture, wi
 - before a property is photographed or shown for sale
 - after a calima episode that leaves fine dust everywhere
 
-See [Saharan dust and calima on Algarve homes](/blog/saharan-dust-calima-algarve-homes/) and [keeping a home presentable while it is for sale](/blog/keeping-home-presentable-while-for-sale/).
+See [Saharan dust and calima on Algarve homes](/blog/saharan-dust-calima-algarve-homes/).
 
 ## Post-works cleaning
 

@@ -15,9 +15,6 @@ export const pagePaths = {
   property: '/property-management-algarve/',
   hosting: '/hosting/',
   renovations: '/renovations-interiors-algarve/',
-  booking: '/booking-management/',
-  plans: '/plans/',
-  services: '/services/',
   how: '/how-it-works/',
   areas: '/areas/',
   about: '/about/',
@@ -25,11 +22,6 @@ export const pagePaths = {
   contact: '/contact/',
   thanks: '/contact/thank-you/',
   agents: '/for-agents/',
-  checklist: '/inspection-checklist/',
-  handover: '/property-handover-algarve/',
-  arrival: '/arrival-preparation-algarve/',
-  storm: '/storm-property-checks-algarve/',
-  contractor: '/contractor-access-algarve/',
 } as const
 
 export type PageKey = keyof typeof pagePaths

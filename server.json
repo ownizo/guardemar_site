@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ownizo/guardemar",
-  "title": "GUARDEMAR — Private villa management & interiors",
-  "description": "Algarve villa management, holiday letting, high-end renovations & interiors by proposal.",
-  "version": "1.6.0",
+  "title": "GUARDEMAR — Property management, AL & renovations",
+  "description": "Algarve villas: property management, Alojamento Local management and renovation works by proposal.",
+  "version": "1.7.0",
   "websiteUrl": "https://guardemar.com/ai-assistants/",
   "icons": [
     {

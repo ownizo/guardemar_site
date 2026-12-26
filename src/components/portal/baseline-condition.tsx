@@ -36,7 +36,7 @@ function ConditionRow({ inspectionId, area, comments, onCommentSubmitted }: { in
   const areaComments = comments.filter((comment) => comment.inspectionAreaId === area.id)
   return <article className="baseline-condition-row">
     <div className="baseline-condition-heading"><div><small>{area.area_type}</small><strong>{area.custom_label}</strong></div><span className={`baseline-condition-status status-${area.status}`}>{area.status === 'good' ? <ShieldCheck /> : <AlertTriangle />}{area.status.replaceAll('_', ' ')}</span></div>
-    {area.observation && <p className="baseline-condition-observation"><strong>Observed during the initial Guardemar inspection:</strong> {area.observation}</p>}
+    {area.observation && <p className="baseline-condition-observation"><strong>Observed during the initial Guardemar visit:</strong> {area.observation}</p>}
     {mediaForArea(area).length > 0 && <p className="baseline-condition-photo-count">{mediaForArea(area).length} media item{mediaForArea(area).length === 1 ? '' : 's'} attached to this report.</p>}
     {areaComments.map((comment) => <div className="baseline-comment-existing" key={comment.id}><p>“{comment.commentText}”</p><small>Submitted {new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date(comment.createdAt))}</small>{comment.staffResponseText && <div className="baseline-comment-response"><strong>Guardemar response</strong><p>{comment.staffResponseText}</p></div>}</div>)}
     {!showForm ? <button type="button" className="private-secondary compact" onClick={() => setShowForm(true)}><MessageSquarePlus />Add a comment / request correction</button> : <BaselineCommentForm inspectionId={inspectionId} areaId={area.id} onDone={async () => { setShowForm(false); await onCommentSubmitted() }} />}
